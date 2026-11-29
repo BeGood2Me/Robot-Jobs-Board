@@ -143,7 +143,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <span className="font-semibold text-foreground">Newsletter data</span>, such as your email address when
-              you subscribe for occasional robotics hiring updates. We send these via Buttondown when we choose to
+              you subscribe for occasional robotics hiring updates. We send these via Kit when we choose to
               email the list; you can unsubscribe from any message.
             </li>
             <li>
@@ -225,7 +225,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <span className="font-semibold text-foreground">Communications</span> — if you subscribe to our email
-              list, to send occasional robotics hiring updates and related service messages via Buttondown. We do not
+              list, to send occasional robotics hiring updates and related service messages via Kit. We do not
               commit to a fixed send schedule. You can unsubscribe at any time using the link in those emails or by
               contacting us.
             </li>
@@ -259,7 +259,7 @@ export default function PrivacyPage() {
             operational needs. Open jobs remain listed while they appear on the source board and pass our filters. When
             a job disappears from an employer ATS feed, we delete it from our database on the next successful sync and
             its page returns 404. Emails you send are kept only as long as needed to handle the request. Newsletter
-            subscription addresses are kept until you unsubscribe or ask us to delete them, subject to Buttondown&apos;s
+            subscription addresses are kept until you unsubscribe or ask us to delete them, subject to Kit&apos;s
             retention for delivery and compliance. Analytics and
             server logs follow each provider&apos;s retention settings. When we no longer need personal information, we
             delete, anonymize, or isolate it from further processing.
@@ -272,7 +272,7 @@ export default function PrivacyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <span className="font-semibold text-foreground">Service providers</span> that help us operate the Service —
-              including Vercel (hosting and analytics), Neon (database), Buttondown (newsletter delivery), and Google
+              including Vercel (hosting and analytics), Neon (database), Kit (newsletter delivery), and Google
               (Google Analytics).
             </li>
             <li>
@@ -301,7 +301,7 @@ export default function PrivacyPage() {
             <li>
               Unsubscribe from hiring update emails using the link in any message we send, or email
               hello@robotjobsboard.com to request removal from the list. Newsletter addresses are stored and processed
-              by Buttondown under their privacy terms as our email provider.
+              by Kit under their privacy terms as our email provider.
             </li>
             <li>Clear saved jobs by clearing site data in your browser.</li>
             <li>
@@ -348,7 +348,7 @@ export default function PrivacyPage() {
         <section id="international" className="scroll-mt-28">
           <h2 className="text-xl font-semibold text-foreground">International data transfer</h2>
           <p className="mt-3">
-            We are established in Ireland. Some of our service providers (including Vercel, Neon, Buttondown, and Google)
+            We are established in Ireland. Some of our service providers (including Vercel, Neon, Kit, and Google)
             process data in the United States or other countries outside Ireland and the EEA. Where we transfer personal
             data from the EEA or UK to countries without an adequacy decision, we use appropriate safeguards such as the
             European Commission&apos;s Standard Contractual Clauses (and the UK international data transfer addendum
