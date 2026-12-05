@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-05T07:07:27.116Z",
+  "siteUrl": "https://www.robotjobsboard.com",
+  "jobCount": 2361,
+  "companyCount": 52,
+  "boardIncludesDescriptions": false,
+  "bodiesFile": "bodies.json.gz",
+  "bodiesShardCount": 64,
+  "bodiesShardsDir": "bodies/shards"
+}
