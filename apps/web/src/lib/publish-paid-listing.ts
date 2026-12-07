@@ -29,6 +29,7 @@ function featuredWindow(from = new Date()) {
 export type PublishResult = {
   jobId: string;
   jobSlug: string;
+  companySlug: string;
   title: string;
   extended: boolean;
 };
@@ -61,6 +62,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
       return {
         jobId: existingBoost.jobId,
         jobSlug: existingBoost.jobSlug,
+        companySlug: companySlugFromName(listing.companyName),
         title: existingBoost.title,
         extended: listing.isExtension,
       };
@@ -81,9 +83,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
     const featuredUntil = extendFeaturedUntil(currentEnd, now);
     const featuredAt = existingBoost?.featuredAt ?? neonJob?.featuredAt ?? now;
     const jobSlug =
-      listing.targetJobSlug?.trim() ||
-      existingBoost?.jobSlug ||
-      jobSlugFromTitle(listing.title);
+      listing.targetJobSlug?.trim() || existingBoost?.jobSlug || jobSlugFromTitle(listing.title);
 
     // Atomic claim: only one worker applies a given stripeSessionId.
     if (existingBoost && listing.stripeSessionId) {
@@ -114,6 +114,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
         return {
           jobId: boost.jobId,
           jobSlug: boost.jobSlug,
+          companySlug: companySlugFromName(listing.companyName),
           title: boost.title,
           extended: listing.isExtension,
         };
@@ -169,6 +170,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
     return {
       jobId: boost.jobId,
       jobSlug: boost.jobSlug,
+      companySlug: companySlugFromName(listing.companyName),
       title: boost.title,
       extended: listing.isExtension,
     };
@@ -191,12 +193,13 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
   if (listing.jobId) {
     const existing = await prisma.job.findUnique({
       where: { id: listing.jobId },
-      select: { id: true, slug: true, title: true },
+      select: { id: true, slug: true, title: true, company: { select: { slug: true } } },
     });
     if (existing) {
       return {
         jobId: existing.id,
         jobSlug: existing.slug,
+        companySlug: existing.company.slug,
         title: existing.title,
         extended: false,
       };
@@ -208,7 +211,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     where: {
       sourceSystem_externalId: { sourceSystem: 'direct', externalId: listing.id },
     },
-    select: { id: true, slug: true, title: true },
+    select: { id: true, slug: true, title: true, company: { select: { slug: true } } },
   });
   if (byExternal) {
     await prisma.paidListing.update({
@@ -222,6 +225,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     return {
       jobId: byExternal.id,
       jobSlug: byExternal.slug,
+      companySlug: byExternal.company.slug,
       title: byExternal.title,
       extended: false,
     };
@@ -361,5 +365,11 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     },
   });
 
-  return { jobId: job.id, jobSlug: job.slug, title: job.title, extended: false };
+  return {
+    jobId: job.id,
+    jobSlug: job.slug,
+    companySlug: company.slug,
+    title: job.title,
+    extended: false,
+  };
 }

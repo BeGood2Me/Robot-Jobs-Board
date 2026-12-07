@@ -11,6 +11,7 @@ import {
   stripBlockedCompanyRows,
 } from '@robot-jobs-board/snapshot';
 import type { PublicBoardSnapshot, SnapshotJobBody } from '@robot-jobs-board/snapshot';
+import { applyFeaturedOverlayToSnapshot, loadFeaturedOverlay } from '@/lib/featured-overlay';
 import { applyLiveManualFeaturedToSnapshot } from '@/lib/manual-featured-board';
 import { PUBLIC_REVALIDATE_SECONDS } from '@/lib/site';
 
@@ -166,7 +167,8 @@ export const loadPublicSnapshot = cache(async (): Promise<PublicBoardSnapshot | 
     jobs: stripBlockedCompanies(base.jobs),
     companies: stripBlockedCompanyRows(base.companies),
   };
-  return applyLiveManualFeaturedToSnapshot(filtered);
+  const withFeatured = applyFeaturedOverlayToSnapshot(filtered, await loadFeaturedOverlay());
+  return applyLiveManualFeaturedToSnapshot(withFeatured);
 });
 
 async function loadBodyFromShard(id: string): Promise<SnapshotJobBody | null> {
@@ -216,8 +218,7 @@ export async function readStaticSnapshotFile(name: string): Promise<string | nul
   return fetchTextFile(name);
 }
 
-const BINARY_SNAPSHOT_RE =
-  /^(board\.json\.gz|bodies\.json\.gz|bodies\/shards\/\d+\.json\.gz)$/;
+const BINARY_SNAPSHOT_RE = /^(board\.json\.gz|bodies\.json\.gz|bodies\/shards\/\d+\.json\.gz)$/;
 
 export async function getSnapshotBinary(name: string): Promise<Buffer | null> {
   if (!BINARY_SNAPSHOT_RE.test(name)) return null;

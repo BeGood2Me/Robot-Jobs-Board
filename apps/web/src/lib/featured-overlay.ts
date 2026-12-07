@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { getCache } from '@vercel/functions';
 import { prisma } from '@robot-jobs-board/db';
-import type { SnapshotJob } from '@robot-jobs-board/snapshot';
+import type { PublicBoardSnapshot, SnapshotCompany, SnapshotJob } from '@robot-jobs-board/snapshot';
 
 /**
  * Tiny Neon read for active Featured jobs/boosts. Allowed even when SNAPSHOT_ONLY=1
@@ -271,7 +271,10 @@ export async function loadFeaturedBoosts(): Promise<FeaturedBoostStamp[]> {
 }
 
 /** Stamp Featured windows from boosts onto matching snapshot jobs. */
-export function applyFeaturedBoosts(jobs: SnapshotJob[], boosts: FeaturedBoostStamp[]): SnapshotJob[] {
+export function applyFeaturedBoosts(
+  jobs: SnapshotJob[],
+  boosts: FeaturedBoostStamp[],
+): SnapshotJob[] {
   if (!boosts.length) return jobs;
   const byId = new Map(boosts.map((b) => [b.jobId, b]));
   return jobs.map((job) => {
@@ -286,7 +289,9 @@ export function applyFeaturedBoosts(jobs: SnapshotJob[], boosts: FeaturedBoostSt
 }
 
 /** Stable rotation so unlimited Featured share the top without always the same winner. */
-export function rotateFeatured<T extends { id: string; featuredAt?: string | null }>(jobs: T[]): T[] {
+export function rotateFeatured<T extends { id: string; featuredAt?: string | null }>(
+  jobs: T[],
+): T[] {
   if (jobs.length <= 1) return jobs;
   const day = Math.floor(Date.now() / 86_400_000);
   const sorted = [...jobs].sort((a, b) => {
@@ -312,6 +317,51 @@ export function mergeFeaturedIntoJobs(base: SnapshotJob[], featured: SnapshotJob
       : neonJob;
   });
   return [...rotateFeatured(mergedFeatured), ...rest];
+}
+
+/**
+ * Paid posts intentionally bypass the daily snapshot export so they can go live
+ * immediately after checkout. Add their company rows too, otherwise their job
+ * detail links to a company page that does not exist until the next export.
+ */
+export function applyFeaturedOverlayToSnapshot(
+  snapshot: PublicBoardSnapshot,
+  overlay: FeaturedOverlayPayload,
+): PublicBoardSnapshot {
+  const jobs = mergeFeaturedIntoJobs(
+    applyFeaturedBoosts(snapshot.jobs, overlay.boosts),
+    overlay.jobs,
+  );
+  if (!overlay.jobs.length) return { ...snapshot, jobs };
+
+  const openJobCounts = new Map<string, number>();
+  const representativeJobs = new Map<string, SnapshotJob>();
+  for (const job of jobs) {
+    if (!job.isActive || job.isHidden) continue;
+    openJobCounts.set(job.companyId, (openJobCounts.get(job.companyId) ?? 0) + 1);
+    if (!representativeJobs.has(job.companyId)) representativeJobs.set(job.companyId, job);
+  }
+
+  const companiesById = new Map(snapshot.companies.map((company) => [company.id, company]));
+  for (const [companyId, job] of representativeJobs) {
+    const existing = companiesById.get(companyId);
+    const openJobCount = openJobCounts.get(companyId) ?? 0;
+    const company: SnapshotCompany = existing
+      ? { ...existing, openJobCount }
+      : {
+          id: companyId,
+          name: job.company.name,
+          slug: job.company.slug,
+          website: job.company.website,
+          logoUrl: job.company.logoUrl,
+          description: `${job.company.name} jobs on Robot Jobs Board.`,
+          seoIntro: `${job.company.name} jobs on Robot Jobs Board.`,
+          openJobCount,
+        };
+    companiesById.set(companyId, company);
+  }
+
+  return { ...snapshot, jobs, companies: [...companiesById.values()] };
 }
 
 export { isJobFeatured } from './is-featured';
