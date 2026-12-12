@@ -1,3 +1,9 @@
+import {
+  defaultCurrencyForCountry,
+  isCompensationCurrencyCode,
+  normalizeCompensationForStorage,
+  type CompensationCurrencyCode,
+} from '@/lib/compensation';
 import { slugify } from '@/lib/site';
 
 export const FEATURED_PRICE_CENTS = 14900;
@@ -61,6 +67,7 @@ export type FeaturedListingInput = {
   isRemote: boolean;
   employmentType: FeaturedEmploymentType;
   compensationText: string;
+  compensationCurrency: CompensationCurrencyCode;
   buyerEmail: string;
 };
 
@@ -102,8 +109,10 @@ export function validateFeaturedListing(raw: unknown): {
   const city = typeof body.city === 'string' ? body.city.trim() : '';
   const country = typeof body.country === 'string' ? body.country.trim() : '';
   const isRemote = Boolean(body.isRemote);
-  const compensationText =
+  const compensationRaw =
     typeof body.compensationText === 'string' ? body.compensationText.trim() : '';
+  const currencyRaw =
+    typeof body.compensationCurrency === 'string' ? body.compensationCurrency.trim().toUpperCase() : '';
   const buyerEmail = typeof body.buyerEmail === 'string' ? body.buyerEmail.trim().toLowerCase() : '';
   const employmentRaw = typeof body.employmentType === 'string' ? body.employmentType : 'FULL_TIME';
 
@@ -150,9 +159,21 @@ export function validateFeaturedListing(raw: unknown): {
     errors.buyerEmail = 'Enter a valid email for your receipt.';
   }
 
-  if (compensationText && looksLikeUrlOrEmail(compensationText)) {
-    errors.compensationText = 'Use pay text here (e.g. $120k–$150k) — not a link.';
+  if (compensationRaw && looksLikeUrlOrEmail(compensationRaw)) {
+    errors.compensationText = 'Use pay text here (e.g. 120k–150k) — not a link.';
   }
+
+  const resolvedCountry = isRemote ? country || '' : country;
+  const compensationCurrency: CompensationCurrencyCode = isCompensationCurrencyCode(currencyRaw)
+    ? currencyRaw
+    : defaultCurrencyForCountry(resolvedCountry);
+  if (compensationRaw && currencyRaw && !isCompensationCurrencyCode(currencyRaw)) {
+    errors.compensationCurrency = 'Pick a currency.';
+  }
+
+  const compensationText = compensationRaw
+    ? normalizeCompensationForStorage(compensationRaw, compensationCurrency)
+    : '';
 
   if (Object.keys(errors).length) return { errors };
 
@@ -163,10 +184,11 @@ export function validateFeaturedListing(raw: unknown): {
       applyUrl,
       description,
       city: isRemote ? '' : city,
-      country: isRemote ? country || '' : country,
+      country: resolvedCountry,
       isRemote,
       employmentType: employmentRaw as FeaturedEmploymentType,
       compensationText,
+      compensationCurrency,
       buyerEmail,
     },
   };

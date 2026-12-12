@@ -1,4 +1,5 @@
 import { prisma } from '@robot-jobs-board/db';
+import { defaultCurrencyForCountry } from '@/lib/compensation';
 import {
   FEATURED_DURATION_DAYS,
   companySlugFromName,
@@ -241,6 +242,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     isRemote: listing.isRemote,
     employmentType: listing.employmentType,
     compensationText: listing.compensationText ?? '',
+    compensationCurrency: defaultCurrencyForCountry(listing.country),
     buyerEmail: listing.buyerEmail,
   };
 

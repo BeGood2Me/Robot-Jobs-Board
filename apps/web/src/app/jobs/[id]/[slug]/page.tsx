@@ -8,6 +8,7 @@ import { JobCard } from '@/components/job-card';
 import { jobPostingJsonLd } from '@/lib/jsonld';
 import { getJobById, getGoneJobById, getGoneJobBySlug, relatedJobs } from '@/lib/jobs';
 import { sanitizeJobHtml } from '@/lib/sanitize';
+import { formatCompensationDisplay } from '@/lib/compensation';
 import { jobPageDescription, jobPagePath, jobPageTitle } from '@/lib/seo';
 import {
   isEmployerFeaturedUpsellEligible,
@@ -85,6 +86,9 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]/[s
     companyName: job.company.name,
     sponsored: partnerListing,
   };
+  const compensationLabel = formatCompensationDisplay(job.compensationText, {
+    country: job.country,
+  });
   const facts = [
     job.locationRaw,
     workplaceLabel(job.workplaceType, job.isRemote),
@@ -116,8 +120,8 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]/[s
       {partnerListing ? <PartnerSponsoredDisclosure className="mt-2" /> : null}
       <h1 className="mt-4 max-w-[680px] text-4xl font-semibold">{job.title}</h1>
       <p className="mt-4 text-muted">{facts.join(' · ')}</p>
-      {job.compensationText ? (
-        <p className="mt-2 text-base font-medium text-foreground">{job.compensationText}</p>
+      {compensationLabel ? (
+        <p className="mt-2 text-base font-medium text-foreground">{compensationLabel}</p>
       ) : null}
       <p className="mt-2 font-mono text-xs text-muted">{formatJobListedAt(job)}</p>
       <div className="mt-6 flex flex-wrap gap-2">

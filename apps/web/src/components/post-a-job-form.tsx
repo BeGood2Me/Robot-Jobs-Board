@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { COMPENSATION_CURRENCIES, formatCompensationDisplay } from '@/lib/compensation';
 import { FEATURED_COUNTRIES, type FeaturedListingErrors } from '@/lib/featured-listing';
 
 type FormState = {
@@ -16,6 +17,7 @@ type FormState = {
   isRemote: boolean;
   employmentType: string;
   compensationText: string;
+  compensationCurrency: string;
   buyerEmail: string;
 };
 
@@ -30,6 +32,7 @@ const INITIAL: FormState = {
   isRemote: false,
   employmentType: 'FULL_TIME',
   compensationText: '',
+  compensationCurrency: 'USD',
   buyerEmail: '',
 };
 
@@ -65,6 +68,10 @@ export function PostAJobForm() {
       ? `Remote · ${countryValue}`
       : 'Remote'
     : [form.city, countryValue].filter(Boolean).join(', ') || 'Location';
+  const previewCompensation = formatCompensationDisplay(form.compensationText, {
+    currencyCode: form.compensationCurrency,
+    country: countryValue,
+  });
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -291,6 +298,45 @@ export function PostAJobForm() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <p className={labelClass}>Compensation <span className="font-normal text-muted">(optional)</span></p>
+            <p className={helpClass}>Salary or range. We format it with the currency you choose.</p>
+            <div className="mt-2 grid gap-4 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
+              <div>
+                <label htmlFor="compensationCurrency" className="sr-only">
+                  Currency
+                </label>
+                <select
+                  id="compensationCurrency"
+                  name="compensationCurrency"
+                  className={inputClass}
+                  value={form.compensationCurrency}
+                  onChange={(e) => update('compensationCurrency', e.target.value)}
+                >
+                  {COMPENSATION_CURRENCIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                <FieldError message={errors.compensationCurrency} />
+              </div>
+              <div>
+                <label htmlFor="compensationText" className="sr-only">
+                  Pay range or amount
+                </label>
+                <input
+                  id="compensationText"
+                  name="compensationText"
+                  className={inputClass}
+                  value={form.compensationText}
+                  onChange={(e) => update('compensationText', e.target.value)}
+                  placeholder="140000-180000 or 140k–180k + equity"
+                />
+                <FieldError message={errors.compensationText} />
+              </div>
+            </div>
+          </div>
           <div>
             <label htmlFor="employmentType" className={labelClass}>
               Employment type
@@ -309,20 +355,6 @@ export function PostAJobForm() {
               <option value="TEMPORARY">Temporary</option>
             </select>
             <FieldError message={errors.employmentType} />
-          </div>
-          <div>
-            <label htmlFor="compensationText" className={labelClass}>
-              Compensation <span className="font-normal text-muted">(optional)</span>
-            </label>
-            <input
-              id="compensationText"
-              name="compensationText"
-              className={inputClass}
-              value={form.compensationText}
-              onChange={(e) => update('compensationText', e.target.value)}
-              placeholder="$140k–$180k + equity"
-            />
-            <FieldError message={errors.compensationText} />
           </div>
         </div>
 
@@ -365,6 +397,9 @@ export function PostAJobForm() {
           </h2>
           <p className="mt-1 text-sm text-muted">{form.companyName.trim() || 'Company'}</p>
           <p className="mt-3 text-sm text-muted">{previewLocation}</p>
+          {previewCompensation ? (
+            <p className="mt-2 text-sm font-medium text-foreground">{previewCompensation}</p>
+          ) : null}
         </article>
         <p className="mt-4 text-xs text-muted">
           $149 · 30 days near the top · candidates apply on your ATS only

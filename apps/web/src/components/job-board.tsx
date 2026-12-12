@@ -14,17 +14,17 @@ import {
   searchJobs,
 } from '@/lib/jobs';
 import { homePageJsonLd } from '@/lib/jsonld';
-import { getHomeMarginReferralOffer } from '@/lib/margin-referral';
-import { MarginReferralAd } from '@/components/margin-referral-ad';
+import { getHomeEmployerPromo } from '@/lib/home-employer-promo';
+import { HomeEmployerPromoAd } from '@/components/home-employer-promo-ad';
 import { PAGE_SIZE } from '@/lib/site';
 
 export async function JobBoard({
   params,
-  showHomeMarginReferral = false,
+  showHomeEmployerPromo = false,
 }: {
   params: Record<string, string | string[] | undefined>;
-  /** Homepage hero referral, desktop only (env-gated). */
-  showHomeMarginReferral?: boolean;
+  /** Homepage employer promo (hero + mobile). */
+  showHomeEmployerPromo?: boolean;
 }) {
   const filters = filtersFromSearchParams(params);
   const [{ jobs, total, page }, taxonomy, countries, tags] = await Promise.all([
@@ -42,8 +42,7 @@ export async function JobBoard({
   };
   const href = jobBoardHref(filters);
   const initialQuery = href.includes('?') ? href.slice(href.indexOf('?') + 1) : '';
-  const marginReferral =
-    showHomeMarginReferral ? getHomeMarginReferralOffer() : null;
+  const employerPromo = showHomeEmployerPromo ? getHomeEmployerPromo() : null;
 
   return (
     <div className="mx-auto max-w-6xl px-6 pt-8 pb-32 md:pt-16 md:pb-24">
@@ -73,8 +72,9 @@ export async function JobBoard({
               Companies
             </Link>
           </nav>
+          {employerPromo ? <HomeEmployerPromoAd promo={employerPromo} layout="mobileHero" /> : null}
         </div>
-        {marginReferral ? <MarginReferralAd offer={marginReferral} layout="hero" /> : null}
+        {employerPromo ? <HomeEmployerPromoAd promo={employerPromo} layout="hero" /> : null}
       </div>
 
       <NewsletterSignup source="homepage" variant="hero" />
@@ -86,9 +86,6 @@ export async function JobBoard({
               ? jobs.map((job) => <JobCard key={job.id} job={job} />)
               : null}
             <JobPagination page={page} pages={pages} hrefFor={(target) => jobBoardHref(filters, target)} />
-            {marginReferral && pages > 1 ? (
-              <MarginReferralAd offer={marginReferral} layout="mobileFooter" />
-            ) : null}
           </JobBoardShell>
         }
       >
@@ -97,7 +94,6 @@ export async function JobBoard({
           initialFilters={filters}
           initialResult={{ jobs, total, page }}
           filterOptions={filterOptions}
-          marginReferral={marginReferral}
         />
       </Suspense>
     </div>

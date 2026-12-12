@@ -256,7 +256,7 @@ function isPartnerFeatured(job: SnapshotJob): boolean {
   return job.featuredSource === 'partner';
 }
 
-/** Unlimited Featured share the top via stable daily rotation. */
+/** Paid and partner Featured share the top via stable daily rotation (fair for equal-price buyers). */
 function rotateFeaturedJobs(jobs: SnapshotJob[]): SnapshotJob[] {
   if (jobs.length <= 1) return jobs;
   const day = Math.floor(Date.now() / 86_400_000);

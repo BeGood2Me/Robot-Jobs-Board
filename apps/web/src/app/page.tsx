@@ -23,5 +23,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Default board listing — no searchParams so Vercel can ISR-cache `/`. */
 export default async function HomePage() {
-  return <JobBoard params={{}} showHomeMarginReferral />;
+  return <JobBoard params={{}} showHomeEmployerPromo />;
 }

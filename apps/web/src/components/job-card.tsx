@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Clock, MapPin } from '@phosphor-icons/react/ssr';
 import { isJobFeatured, isPaidFeatured } from '@/lib/is-featured';
 import type { JobCardData } from '@/lib/jobs';
+import { formatCompensationDisplay } from '@/lib/compensation';
 import { employmentLabel, formatJobListedAt } from '@/lib/site';
 import { JobListingBadge } from './job-listing-badge';
 import { SaveJobButton } from './save-job-button';
@@ -18,6 +19,9 @@ export function JobCard({ job }: { job: JobCardData }) {
     ]
       .filter(Boolean)
       .join(', ') || job.locationRaw;
+  const compensationLabel = formatCompensationDisplay(job.compensationText, {
+    country: job.country,
+  });
   const typeLabel = [
     employmentLabel(job.employmentType),
     job.workplaceType === 'HYBRID' && !job.isRemote ? 'Hybrid' : null,
@@ -54,8 +58,8 @@ export function JobCard({ job }: { job: JobCardData }) {
               <Clock size={16} className="text-accent" />
               {typeLabel}
             </span>
-            {job.compensationText ? (
-              <span className="inline-flex items-center gap-2 font-medium text-foreground">{job.compensationText}</span>
+            {compensationLabel ? (
+              <span className="inline-flex items-center gap-2 font-medium text-foreground">{compensationLabel}</span>
             ) : null}
           </div>
         </div>
