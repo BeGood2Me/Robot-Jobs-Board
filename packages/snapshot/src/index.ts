@@ -8,8 +8,10 @@ export * from './filter';
 export * from './featured-placement';
 export {
   applyManualFeaturedToSnapshot,
+  isLegacyPartnerFeaturedJob,
   mergeManualFeaturedJobsIntoList,
   manualFeaturedJobs,
+  stripLegacyPartnerFeaturedJobs,
 } from './manual-featured';
 export {
   MICRO1_MANUAL_POST_ID,

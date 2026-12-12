@@ -22,6 +22,7 @@ import type { PublicBoardSnapshot, SnapshotGoneJob, SnapshotJob, SnapshotJobBody
 import { SNAPSHOT_BODIES_FILE, SNAPSHOT_JOBS_DIR } from './types';
 import { writePublicSnapshotFiles } from './write-snapshot';
 import { mergeManualFeaturedJobsIntoListLive } from './manual-featured-live';
+import { stripLegacyPartnerFeaturedJobs } from './manual-featured';
 import { stripBlockedCompanies, stripBlockedCompanyRows } from './blocked-companies';
 
 const classifier = new RuleBasedClassifier();
@@ -610,6 +611,7 @@ export async function exportPublicSnapshotFromFeeds(options: {
   jobs = applyWorkdayPostedAtPrimed(jobs, workdayPostedAtPrimed);
   jobs = await backfillWorkdaySnapshotJobs(jobs);
   jobs = await mergeManualFeaturedJobsIntoListLive(jobs);
+  jobs = stripLegacyPartnerFeaturedJobs(jobs);
   jobs = stripBlockedCompanies(jobs);
 
   jobs.sort((a, b) => {

@@ -1,5 +1,15 @@
 import type { PublicBoardSnapshot, SnapshotJob } from './types';
 
+/** Snapshot-only referral slots (not paid Featured). */
+export function isLegacyPartnerFeaturedJob(job: SnapshotJob): boolean {
+  return job.sourceSystem === 'direct' && job.featuredSource === 'partner';
+}
+
+/** Drop baked-in partner referral rows (e.g. retired micro1) from CDN snapshot data. */
+export function stripLegacyPartnerFeaturedJobs(jobs: SnapshotJob[]): SnapshotJob[] {
+  return jobs.filter((job) => !isLegacyPartnerFeaturedJob(job));
+}
+
 /** Partner Featured rows injected at snapshot build/load (no Neon). Empty until a paid sidebar partner is added. */
 export function manualFeaturedJobs(): SnapshotJob[] {
   if (process.env.DISABLE_MANUAL_FEATURED === '1') return [];

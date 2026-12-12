@@ -1,5 +1,5 @@
 /** Employers removed from ingest — still filter so stale CDN rows never surface on the board. */
-export const BLOCKED_COMPANY_SLUGS = new Set<string>(['autostore']);
+export const BLOCKED_COMPANY_SLUGS = new Set<string>(['autostore', 'micro1']);
 
 export function stripBlockedCompanies<T extends { company: { slug: string } }>(
   jobs: T[],

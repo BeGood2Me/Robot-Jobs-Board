@@ -13,6 +13,7 @@ import {
 import type { PublicBoardSnapshot, SnapshotJobBody } from '@robot-jobs-board/snapshot';
 import { applyFeaturedOverlayToSnapshot, loadFeaturedOverlay } from '@/lib/featured-overlay';
 import { applyLiveManualFeaturedToSnapshot } from '@/lib/manual-featured-board';
+import { stripLegacyPartnerFeaturedJobs } from '@robot-jobs-board/snapshot';
 import { PUBLIC_REVALIDATE_SECONDS } from '@/lib/site';
 
 /** Used by /api/revalidate for path busting after ingest. */
@@ -164,7 +165,7 @@ export const loadPublicSnapshot = cache(async (): Promise<PublicBoardSnapshot | 
   if (!base) return null;
   const filtered: PublicBoardSnapshot = {
     ...base,
-    jobs: stripBlockedCompanies(base.jobs),
+    jobs: stripBlockedCompanies(stripLegacyPartnerFeaturedJobs(base.jobs)),
     companies: stripBlockedCompanyRows(base.companies),
   };
   const withFeatured = applyFeaturedOverlayToSnapshot(filtered, await loadFeaturedOverlay());

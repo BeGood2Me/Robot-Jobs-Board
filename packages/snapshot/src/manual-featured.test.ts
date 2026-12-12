@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { sortJobsNewest } from './filter';
-import { manualFeaturedJobs, mergeManualFeaturedJobsIntoList } from './manual-featured';
+import {
+  manualFeaturedJobs,
+  mergeManualFeaturedJobsIntoList,
+  stripLegacyPartnerFeaturedJobs,
+} from './manual-featured';
 import type { SnapshotJob } from './types';
 
 function featuredJob(id: string, source: SnapshotJob['featuredSource']): SnapshotJob {
@@ -59,6 +63,15 @@ describe('sortJobsNewest featured precedence', () => {
 describe('manualFeaturedJobs', () => {
   it('returns no partner slots by default', () => {
     expect(manualFeaturedJobs()).toEqual([]);
+  });
+});
+
+describe('stripLegacyPartnerFeaturedJobs', () => {
+  it('removes baked-in partner referral rows from snapshot jobs', () => {
+    const partner = featuredJob('legacy', 'partner');
+    const paid = featuredJob('paid', null);
+    paid.featuredSource = null;
+    expect(stripLegacyPartnerFeaturedJobs([partner, paid])).toEqual([paid]);
   });
 });
 
