@@ -20,10 +20,17 @@ function uniqueSlug(base: string, existing: Set<string>): string {
   return `${base}-${Date.now()}`;
 }
 
-function featuredWindow(from = new Date()) {
+function listingDurationDays(durationDays: number | null | undefined): number {
+  const days = durationDays ?? FEATURED_DURATION_DAYS;
+  if (days !== 30 && days !== 60 && days !== 90) return FEATURED_DURATION_DAYS;
+  return days;
+}
+
+function featuredWindow(durationDays: number, from = new Date()) {
+  const days = listingDurationDays(durationDays);
   return {
     now: from,
-    featuredUntil: new Date(from.getTime() + FEATURED_DURATION_DAYS * 86_400_000),
+    featuredUntil: new Date(from.getTime() + days * 86_400_000),
   };
 }
 
@@ -33,6 +40,7 @@ export type PublishResult = {
   companySlug: string;
   title: string;
   extended: boolean;
+  durationDays: number;
 };
 
 /**
@@ -60,12 +68,14 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           data: { status: 'paid', paidAt: listing.paidAt ?? new Date() },
         });
       }
+      const durationDays = listingDurationDays(listing.durationDays);
       return {
         jobId: existingBoost.jobId,
         jobSlug: existingBoost.jobSlug,
         companySlug: companySlugFromName(listing.companyName),
         title: existingBoost.title,
         extended: listing.isExtension,
+        durationDays,
       };
     }
 
@@ -81,7 +91,8 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
         : neonJob?.featuredUntil && neonJob.featuredUntil > now
           ? neonJob.featuredUntil
           : null;
-    const featuredUntil = extendFeaturedUntil(currentEnd, now);
+    const durationDays = listingDurationDays(listing.durationDays);
+    const featuredUntil = extendFeaturedUntil(currentEnd, now, durationDays);
     const featuredAt = existingBoost?.featuredAt ?? neonJob?.featuredAt ?? now;
     const jobSlug =
       listing.targetJobSlug?.trim() || existingBoost?.jobSlug || jobSlugFromTitle(listing.title);
@@ -118,6 +129,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           companySlug: companySlugFromName(listing.companyName),
           title: boost.title,
           extended: listing.isExtension,
+          durationDays,
         };
       }
     } else {
@@ -174,6 +186,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
       companySlug: companySlugFromName(listing.companyName),
       title: boost.title,
       extended: listing.isExtension,
+      durationDays,
     };
   });
 }
@@ -203,6 +216,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
         companySlug: existing.company.slug,
         title: existing.title,
         extended: false,
+        durationDays: listingDurationDays(listing.durationDays),
       };
     }
   }
@@ -229,9 +243,11 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
       companySlug: byExternal.company.slug,
       title: byExternal.title,
       extended: false,
+      durationDays: listingDurationDays(listing.durationDays),
     };
   }
 
+  const durationDays = listingDurationDays(listing.durationDays);
   const input: FeaturedListingInput = {
     title: listing.title,
     companyName: listing.companyName,
@@ -291,7 +307,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     ).map((j) => j.slug),
   );
   const jobSlug = uniqueSlug(jobBase, takenJobSlugs);
-  const { now, featuredUntil } = featuredWindow();
+  const { now, featuredUntil } = featuredWindow(durationDays);
   const plain = input.description;
   const html = descriptionHtmlFromPlain(plain);
 
@@ -373,5 +389,6 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     companySlug: company.slug,
     title: job.title,
     extended: false,
+    durationDays,
   };
 }

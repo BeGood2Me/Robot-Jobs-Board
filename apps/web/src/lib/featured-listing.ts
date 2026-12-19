@@ -6,14 +6,18 @@ import {
 } from '@/lib/compensation';
 import { slugify } from '@/lib/site';
 
-export const FEATURED_PRICE_CENTS = 14900;
-export const FEATURED_DURATION_DAYS = 30;
+import { getFeaturedPlan } from '@/lib/featured-plans';
+
+const DEFAULT_PLAN = getFeaturedPlan('featured_30');
+
+export const FEATURED_PRICE_CENTS = DEFAULT_PLAN.priceCents;
+export const FEATURED_DURATION_DAYS = DEFAULT_PLAN.durationDays;
 
 /** Stack another billing period from now, or from the current end if still Featured. */
 export function extendFeaturedUntil(
   currentEnd: Date | string | null | undefined,
   from = new Date(),
-  durationDays = FEATURED_DURATION_DAYS,
+  durationDays: number = FEATURED_DURATION_DAYS,
 ): Date {
   const currentMs =
     currentEnd == null

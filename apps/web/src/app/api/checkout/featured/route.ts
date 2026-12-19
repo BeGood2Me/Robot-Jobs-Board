@@ -7,6 +7,11 @@ import {
   workplaceFromInput,
 } from '@/lib/featured-listing';
 import { assertHomepageFeaturedSlotAvailable } from '@/lib/featured-slots';
+import {
+  DEFAULT_FEATURED_PLAN_ID,
+  getFeaturedPlan,
+  parseFeaturedPlanId,
+} from '@/lib/featured-plans';
 import { createFeaturedCheckoutSession } from '@/lib/stripe-checkout';
 
 export const dynamic = 'force-dynamic';
@@ -41,12 +46,16 @@ export async function POST(request: Request) {
     );
   }
 
+  const planId = parseFeaturedPlanId((body as { featuredPlan?: string }).featuredPlan) ?? DEFAULT_FEATURED_PLAN_ID;
+  const plan = getFeaturedPlan(planId);
+
   try {
     await assertHomepageFeaturedSlotAvailable();
 
     const listing = await prisma.paidListing.create({
       data: {
         status: 'draft',
+        durationDays: plan.durationDays,
         title: data.title,
         companyName: data.companyName,
         applyUrl: data.applyUrl,
@@ -68,6 +77,7 @@ export async function POST(request: Request) {
       productDescription: `${data.title} at ${data.companyName}`,
       successPath: '/post-a-job/success',
       cancelUrl: '/post-a-job?canceled=1',
+      planId,
     });
 
     await prisma.paidListing.update({

@@ -13,6 +13,7 @@ export default async function PostAJobSuccessPage({ searchParams }: Props) {
   let jobHref: string | null = null;
   let title: string | null = null;
   let extended = false;
+  let durationDays = 30;
   let error: string | null = null;
 
   if (!sessionId) {
@@ -35,6 +36,7 @@ export default async function PostAJobSuccessPage({ searchParams }: Props) {
         jobHref = `/jobs/${published.jobId}/${published.jobSlug}`;
         title = published.title;
         extended = published.extended;
+        durationDays = published.durationDays;
       }
     } catch (err) {
       error = err instanceof Error ? err.message : 'Could not confirm payment.';
@@ -51,8 +53,8 @@ export default async function PostAJobSuccessPage({ searchParams }: Props) {
           <p className="mt-4 text-lg text-muted">
             <span className="text-foreground">{title}</span>
             {extended
-              ? ' stays near the top of the board for another 30 days.'
-              : ' is near the top of the board for 30 days.'}
+              ? ` stays near the top of the board for another ${durationDays} days.`
+              : ` is near the top of the board for ${durationDays} days.`}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

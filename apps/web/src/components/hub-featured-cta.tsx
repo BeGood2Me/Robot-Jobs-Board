@@ -5,7 +5,8 @@ export function HubFeaturedCta() {
     <aside className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 px-6 py-5">
       <p className="text-sm font-semibold text-foreground">Hiring for robotics?</p>
       <p className="mt-1 text-sm text-muted">
-        Pin your role near the top of the board — <span className="text-foreground">$149 / 30 days</span>. Candidates
+        Pin your role near the top of the board —{' '}
+        <span className="text-foreground">from $149 · 30–90 days</span>. Candidates
         apply on your career page.
       </p>
       <Link

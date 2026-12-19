@@ -21,7 +21,7 @@ export function getHomeEmployerPromo(): HomeEmployerPromo | null {
     placement: 'home-post-a-job',
     title: 'Hiring for robotics?',
     description:
-      'Pin your role near the top of the board — $149 / 30 days. Candidates apply on your career page.',
+      'Pin your role near the top of the board — from $149 (30, 60, or 90 days). Candidates apply on your career page.',
     cta: 'Post a Featured job',
   };
 }

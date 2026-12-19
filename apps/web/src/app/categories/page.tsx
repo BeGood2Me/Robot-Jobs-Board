@@ -161,7 +161,7 @@ export default async function CategoriesPage() {
       <aside className="mt-14 rounded-2xl border border-accent/30 bg-accent/5 px-6 py-5">
         <p className="text-sm font-semibold">Employers</p>
         <p className="mt-1 text-sm text-muted">
-          Feature your robotics role for $149 / 30 days — live checkout, no sales call.
+          Feature your robotics role for 30, 60, or 90 days — live checkout, no sales call.
         </p>
         <Link href="/post-a-job" className="mt-4 inline-block text-sm font-semibold text-accent underline">
           Post a Featured job →

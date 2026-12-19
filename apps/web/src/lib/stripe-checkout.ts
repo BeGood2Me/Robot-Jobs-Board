@@ -1,4 +1,8 @@
-import { FEATURED_PRICE_CENTS } from '@/lib/featured-listing';
+import {
+  getFeaturedPlan,
+  resolveStripePriceId,
+  type FeaturedPlanId,
+} from '@/lib/featured-plans';
 import { getSiteOrigin, getStripe } from '@/lib/stripe';
 
 export async function createFeaturedCheckoutSession(options: {
@@ -7,16 +11,22 @@ export async function createFeaturedCheckoutSession(options: {
   productDescription: string;
   successPath: string;
   cancelUrl: string;
+  planId: FeaturedPlanId;
 }): Promise<{ url: string; sessionId: string }> {
   const origin = getSiteOrigin();
   const stripe = getStripe();
-  const priceId = process.env.STRIPE_FEATURED_PRICE_ID?.trim();
+  const plan = getFeaturedPlan(options.planId);
+  const priceId = resolveStripePriceId(plan);
 
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     customer_email: options.buyerEmail,
     client_reference_id: options.paidListingId,
-    metadata: { paidListingId: options.paidListingId },
+    metadata: {
+      paidListingId: options.paidListingId,
+      featuredPlanId: plan.id,
+      durationDays: String(plan.durationDays),
+    },
     success_url: `${origin}${options.successPath}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: options.cancelUrl.startsWith('http')
       ? options.cancelUrl
@@ -30,10 +40,10 @@ export async function createFeaturedCheckoutSession(options: {
             quantity: 1,
             price_data: {
               currency: 'usd',
-              unit_amount: FEATURED_PRICE_CENTS,
+              unit_amount: plan.priceCents,
               tax_behavior: 'inclusive',
               product_data: {
-                name: 'Featured robotics job — 30 days',
+                name: plan.checkoutName,
                 description: options.productDescription,
                 tax_code: 'txcd_10000000',
               },

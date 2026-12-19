@@ -2,6 +2,11 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@robot-jobs-board/db';
 import { apiRateLimitResponse } from '@/lib/api-rate-limit';
 import { assertHomepageFeaturedSlotAvailable } from '@/lib/featured-slots';
+import {
+  DEFAULT_FEATURED_PLAN_ID,
+  getFeaturedPlan,
+  parseFeaturedPlanId,
+} from '@/lib/featured-plans';
 import { createFeaturedCheckoutSession } from '@/lib/stripe-checkout';
 import { getJobById } from '@/lib/jobs';
 import { isPartnerFeatured, isPaidFeatured } from '@/lib/is-featured';
@@ -23,7 +28,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
   }
 
-  let body: { jobId?: string; buyerEmail?: string };
+  let body: { jobId?: string; buyerEmail?: string; featuredPlan?: string };
   try {
     body = await request.json();
   } catch {
@@ -54,6 +59,8 @@ export async function POST(request: Request) {
   }
 
   const extending = isPaidFeatured(job);
+  const planId = parseFeaturedPlanId(body.featuredPlan) ?? DEFAULT_FEATURED_PLAN_ID;
+  const plan = getFeaturedPlan(planId);
 
   try {
     if (!extending) {
@@ -63,6 +70,7 @@ export async function POST(request: Request) {
     const listing = await prisma.paidListing.create({
       data: {
         status: 'draft',
+        durationDays: plan.durationDays,
         title: job.title,
         companyName: job.company.name,
         applyUrl: job.url,
@@ -90,6 +98,7 @@ export async function POST(request: Request) {
       productDescription: `${label}: ${job.title} at ${job.company.name}`,
       successPath: '/post-a-job/success',
       cancelUrl: cancelPath,
+      planId,
     });
 
     await prisma.paidListing.update({

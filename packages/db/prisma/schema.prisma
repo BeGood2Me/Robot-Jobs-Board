@@ -110,10 +110,11 @@ model Job {
   @@index([featuredUntil])
 }
 
-/// Draft → paid self-serve Featured listing ($149 / 30 days).
+/// Draft → paid self-serve Featured listing (30 / 60 / 90 days).
 model PaidListing {
   id              String            @id @default(cuid())
   status          PaidListingStatus @default(draft)
+  durationDays    Int               @default(30)
   title           String
   companyName     String
   applyUrl        String

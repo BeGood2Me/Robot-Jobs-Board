@@ -1,6 +1,13 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { FeaturedPlanPicker } from '@/components/featured-plan-picker';
+import {
+  DEFAULT_FEATURED_PLAN_ID,
+  formatFeaturedPrice,
+  getFeaturedPlan,
+  type FeaturedPlanId,
+} from '@/lib/featured-plans';
 
 type Props = {
   jobId: string;
@@ -12,13 +19,15 @@ type Props = {
 export function FeatureJobButton({ jobId, jobTitle, companyName, alreadyFeatured }: Props) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
+  const [featuredPlan, setFeaturedPlan] = useState<FeaturedPlanId>(DEFAULT_FEATURED_PLAN_ID);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const selectedPlan = getFeaturedPlan(featuredPlan);
 
   const actionLabel = alreadyFeatured ? 'Extend Featured' : 'Feature this job';
   const payLabel = alreadyFeatured
-    ? 'Pay $149 — extend 30 days'
-    : 'Pay $149 — Feature for 30 days';
+    ? `Pay ${formatFeaturedPrice(selectedPlan.priceCents)} — add ${selectedPlan.durationDays} days`
+    : `Pay ${formatFeaturedPrice(selectedPlan.priceCents)} — Feature for ${selectedPlan.durationDays} days`;
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -28,7 +37,7 @@ export function FeatureJobButton({ jobId, jobTitle, companyName, alreadyFeatured
         const res = await fetch('/api/checkout/feature-existing', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ jobId, buyerEmail: email }),
+          body: JSON.stringify({ jobId, buyerEmail: email, featuredPlan }),
         });
         const data = (await res.json()) as { url?: string; error?: string };
         if (!res.ok) {
@@ -52,14 +61,12 @@ export function FeatureJobButton({ jobId, jobTitle, companyName, alreadyFeatured
       <p className="mt-2 text-sm text-muted">
         {alreadyFeatured ? (
           <>
-            <span className="text-foreground">{jobTitle}</span> is Featured. Add another 30 days near
-            the top of the board.
+            <span className="text-foreground">{jobTitle}</span> is Featured. Add more time near the top of the board.
           </>
         ) : (
           <>
             Feature <span className="text-foreground">{jobTitle}</span> at{' '}
-            <span className="text-foreground">{companyName}</span> near the top of the board for 30
-            days.
+            <span className="text-foreground">{companyName}</span> near the top of the board.
           </>
         )}
       </p>
@@ -70,10 +77,11 @@ export function FeatureJobButton({ jobId, jobTitle, companyName, alreadyFeatured
           onClick={() => setOpen(true)}
           className="mt-4 inline-flex h-10 items-center justify-center rounded-lg border border-line px-4 text-sm font-semibold transition-opacity hover:border-accent/40 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent"
         >
-          {actionLabel} — $149
+          {actionLabel} — from {formatFeaturedPrice(getFeaturedPlan('featured_30').priceCents)}
         </button>
       ) : (
-        <form onSubmit={onSubmit} className="mt-4 space-y-3" noValidate>
+        <form onSubmit={onSubmit} className="mt-4 space-y-4" noValidate>
+          <FeaturedPlanPicker value={featuredPlan} onChange={setFeaturedPlan} extending={alreadyFeatured} />
           <div>
             <label htmlFor={`feature-email-${jobId}`} className="block text-sm font-semibold">
               Your email

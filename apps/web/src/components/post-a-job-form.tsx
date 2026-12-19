@@ -2,7 +2,14 @@
 
 import { useState, useTransition } from 'react';
 import { COMPENSATION_CURRENCIES, formatCompensationDisplay } from '@/lib/compensation';
+import { FeaturedPlanPicker } from '@/components/featured-plan-picker';
 import { FEATURED_COUNTRIES, type FeaturedListingErrors } from '@/lib/featured-listing';
+import {
+  DEFAULT_FEATURED_PLAN_ID,
+  formatFeaturedPrice,
+  getFeaturedPlan,
+  type FeaturedPlanId,
+} from '@/lib/featured-plans';
 
 type FormState = {
   title: string;
@@ -50,7 +57,9 @@ export function PostAJobForm() {
   const [form, setForm] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<FeaturedListingErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [featuredPlan, setFeaturedPlan] = useState<FeaturedPlanId>(DEFAULT_FEATURED_PLAN_ID);
   const [pending, startTransition] = useTransition();
+  const selectedPlan = getFeaturedPlan(featuredPlan);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -82,7 +91,11 @@ export function PostAJobForm() {
         const res = await fetch('/api/checkout/featured', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...rest, country: resolvedCountry(form) }),
+          body: JSON.stringify({
+            ...rest,
+            country: resolvedCountry(form),
+            featuredPlan,
+          }),
         });
         const data = (await res.json()) as {
           url?: string;
@@ -377,6 +390,8 @@ export function PostAJobForm() {
           <FieldError message={errors.buyerEmail} />
         </div>
 
+        <FeaturedPlanPicker value={featuredPlan} onChange={setFeaturedPlan} />
+
         {formError ? <p className="text-sm text-red-400">{formError}</p> : null}
 
         <button
@@ -384,7 +399,9 @@ export function PostAJobForm() {
           disabled={pending}
           className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 sm:w-auto"
         >
-          {pending ? 'Starting checkout…' : 'Pay $149 — post Featured for 30 days'}
+          {pending
+            ? 'Starting checkout…'
+            : `Pay ${formatFeaturedPrice(selectedPlan.priceCents)} — Featured for ${selectedPlan.durationDays} days`}
         </button>
       </form>
 
@@ -402,7 +419,8 @@ export function PostAJobForm() {
           ) : null}
         </article>
         <p className="mt-4 text-xs text-muted">
-          $149 · 30 days near the top · candidates apply on your ATS only
+          {formatFeaturedPrice(selectedPlan.priceCents)} · {selectedPlan.durationDays} days near the top · candidates
+          apply on your ATS only
         </p>
       </aside>
     </div>
