@@ -193,14 +193,19 @@ export async function fetchWorkdayJobList(
   return postings;
 }
 
-export async function fetchWorkdayJobs(board: WorkdayBoard): Promise<NormalizedJob[]> {
-  const postings = await fetchWorkdayJobList(board);
+export async function fetchWorkdayJobs(
+  board: WorkdayBoard,
+  options?: { listAttempts?: number; detailDelayMs?: number },
+): Promise<NormalizedJob[]> {
+  const listAttempts = options?.listAttempts ?? 8;
+  const detailDelayMs = options?.detailDelayMs ?? 100;
+  const postings = await fetchWorkdayJobList(board, { listAttempts });
 
   const mapped: NormalizedJob[] = [];
   for (const posting of postings) {
     const detail = await fetchWorkdayDetail(board, posting.externalPath);
     mapped.push(mapWorkdayJob(board, posting, detail));
-    await sleep(75);
+    await sleep(detailDelayMs);
   }
   return mapped;
 }

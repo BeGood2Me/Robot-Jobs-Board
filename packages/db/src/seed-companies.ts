@@ -463,6 +463,21 @@ export const seedCompanies: SeedCompany[] = [
     config: { site: 'https://jobs.neura-robotics.com' },
   },
   {
+    name: 'AutoStore',
+    slug: 'autostore',
+    website: 'https://www.autostoresystem.com',
+    description: 'AutoStore builds cube storage robots and software for dense warehouse fulfillment.',
+    seoIntro:
+      'AutoStore jobs and careers span warehouse robotics, electronics, product, and deployment roles in Norway, the US, and Europe. Browse live AutoStore openings on Robot Jobs Board from their public Workday careers board.',
+    sourceSystem: SourceSystem.workday,
+    sourceIdentifier: 'autostore',
+    config: {
+      host: 'autostore.wd3.myworkdayjobs.com',
+      tenant: 'autostore',
+      site: 'autostore',
+    },
+  },
+  {
     name: 'Boston Dynamics',
     slug: 'boston-dynamics',
     website: 'https://bostondynamics.com',

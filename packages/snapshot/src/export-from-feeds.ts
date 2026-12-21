@@ -24,9 +24,18 @@ import { writePublicSnapshotFiles } from './write-snapshot';
 import { mergeManualFeaturedJobsIntoListLive } from './manual-featured-live';
 import { stripLegacyPartnerFeaturedJobs } from './manual-featured';
 import { stripBlockedCompanies, stripBlockedCompanyRows } from './blocked-companies';
+import { filterPublishableWorkdaySnapshotJobs } from './workday-snapshot';
 
 const classifier = new RuleBasedClassifier();
 const MAX_GONE_JOBS = 3000;
+const WORKDAY_FEED_PAUSE_MS = 3000;
+
+/** Pull Workday boards before other ATS so CI is less likely to hit 429 late in the run. */
+function snapshotFeedCompanies(): typeof seedCompanies {
+  const workday = seedCompanies.filter((company) => company.sourceSystem === 'workday');
+  const other = seedCompanies.filter((company) => company.sourceSystem !== 'workday');
+  return [...workday, ...other];
+}
 
 function workdayBoardFromCompany(company: (typeof seedCompanies)[number]): WorkdayBoard | null {
   if (company.sourceSystem !== 'workday') return null;
@@ -63,7 +72,7 @@ async function primeWorkdayPostedAtFromPrevious(
   if (!previous) return primed;
 
   const ref = new Date();
-  for (const company of seedCompanies) {
+  for (const company of snapshotFeedCompanies()) {
     const board = workdayBoardFromCompany(company);
     if (!board) continue;
     const slug = company.slug;
@@ -116,7 +125,7 @@ async function backfillWorkdaySnapshotJobs(jobs: SnapshotJob[]): Promise<Snapsho
   let next = [...jobs];
   const ref = new Date();
 
-  for (const company of seedCompanies) {
+  for (const company of snapshotFeedCompanies()) {
     const board = workdayBoardFromCompany(company);
     if (!board) continue;
     const slug = company.slug;
@@ -389,6 +398,18 @@ function mergeCarriedJobs(jobs: SnapshotJob[], carried: SnapshotJob[], seen: Set
   return added;
 }
 
+function carryForwardPublishableCompanyJobs(
+  previous: PublicBoardSnapshot | null,
+  company: (typeof seedCompanies)[number],
+  outDir: string,
+): SnapshotJob[] {
+  const carried = capJobsPerCompany(carryForwardCompanyJobs(previous, company.slug, outDir));
+  if (company.sourceSystem === 'workday') {
+    return filterPublishableWorkdaySnapshotJobs(carried);
+  }
+  return carried;
+}
+
 /** Paid /post-a-job listings — never drop them when rebuilding from ATS feeds. */
 async function carryForwardDirectJobs(
   previous: PublicBoardSnapshot | null,
@@ -481,7 +502,7 @@ export async function exportPublicSnapshotFromFeeds(options: {
   const seen = new Set<string>();
   const retainedCompanySlugs = new Set<string>();
 
-  for (const company of seedCompanies) {
+  for (const company of snapshotFeedCompanies()) {
     const previousCount = previousCountByCompany.get(company.slug) ?? 0;
     try {
       const fetched = await jobsForFeed(company.sourceSystem, company.config);
@@ -496,9 +517,9 @@ export async function exportPublicSnapshotFromFeeds(options: {
 
       // Empty success after a non-empty board usually means a broken/blocked feed, not a mass layoff.
       if (fetched.length === 0 && previousCount > 0) {
-        const carried = capJobsPerCompany(carryForwardCompanyJobs(previous, company.slug, options.outDir));
+        const carried = carryForwardPublishableCompanyJobs(previous, company, options.outDir);
         const added = mergeCarriedJobs(jobs, carried, seen);
-        retainedCompanySlugs.add(company.slug);
+        if (added > 0) retainedCompanySlugs.add(company.slug);
         console.warn(
           JSON.stringify({
             event: 'snapshot.feed.retained',
@@ -550,8 +571,12 @@ export async function exportPublicSnapshotFromFeeds(options: {
           ),
         );
       }
+
+      if (company.sourceSystem === 'workday') {
+        await sleep(WORKDAY_FEED_PAUSE_MS);
+      }
     } catch (error) {
-      const carried = capJobsPerCompany(carryForwardCompanyJobs(previous, company.slug, options.outDir));
+      const carried = carryForwardPublishableCompanyJobs(previous, company, options.outDir);
       const added = mergeCarriedJobs(jobs, carried, seen);
       if (added > 0) retainedCompanySlugs.add(company.slug);
       console.warn(
@@ -610,6 +635,7 @@ export async function exportPublicSnapshotFromFeeds(options: {
 
   jobs = applyWorkdayPostedAtPrimed(jobs, workdayPostedAtPrimed);
   jobs = await backfillWorkdaySnapshotJobs(jobs);
+  jobs = filterPublishableWorkdaySnapshotJobs(jobs);
   jobs = await mergeManualFeaturedJobsIntoListLive(jobs);
   jobs = stripLegacyPartnerFeaturedJobs(jobs);
   jobs = stripBlockedCompanies(jobs);
