@@ -32,6 +32,7 @@ export default async function CompaniesPage() {
   const snapshot = await loadPublicSnapshot();
   const companies = snapshot
     ? [...snapshot.companies]
+        .filter((company) => company.openJobCount > 0)
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((company) => ({
           id: company.id,

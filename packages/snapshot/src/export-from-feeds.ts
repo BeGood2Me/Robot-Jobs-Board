@@ -25,10 +25,14 @@ import { mergeManualFeaturedJobsIntoListLive } from './manual-featured-live';
 import { stripLegacyPartnerFeaturedJobs } from './manual-featured';
 import { stripBlockedCompanies, stripBlockedCompanyRows } from './blocked-companies';
 import { filterPublishableWorkdaySnapshotJobs } from './workday-snapshot';
+import { fetchCdnJobBody } from './cdn-job-body';
 
 const classifier = new RuleBasedClassifier();
 const MAX_GONE_JOBS = 3000;
-const WORKDAY_FEED_PAUSE_MS = 3000;
+const WORKDAY_FEED_PAUSE_MS = 4000;
+const WORKDAY_COLD_START_PAUSE_MS = 20_000;
+const WORKDAY_RETRY_PAUSE_MS = 90_000;
+const WORKDAY_FEED_OPTIONS = { listAttempts: 14, detailDelayMs: 150 } as const;
 
 /** Pull Workday boards before other ATS so CI is less likely to hit 429 late in the run. */
 function snapshotFeedCompanies(): typeof seedCompanies {
@@ -234,24 +238,31 @@ function readJobBody(outDir: string, jobId: string, bodies?: Record<string, Snap
 }
 
 /** Rehydrate index rows with description bodies so a rewrite does not wipe them. */
-export function carryForwardCompanyJobs(
+export async function carryForwardCompanyJobs(
   previous: PublicBoardSnapshot | null,
   companySlug: string,
   outDir: string,
-): SnapshotJob[] {
+): Promise<SnapshotJob[]> {
   if (!previous) return [];
   const bodies = readBodiesMap(outDir);
-  return previous.jobs
-    .filter((job) => job.company.slug === companySlug)
-    .map((job) => {
-      if (job.descriptionHtml != null && job.descriptionPlain != null) return job;
-      const body = readJobBody(outDir, job.id, bodies);
-      return {
-        ...job,
-        descriptionHtml: body?.descriptionHtml ?? job.descriptionHtml ?? '',
-        descriptionPlain: body?.descriptionPlain ?? job.descriptionPlain ?? '',
-      };
+  const rows = previous.jobs.filter((job) => job.company.slug === companySlug);
+  const carried: SnapshotJob[] = [];
+  for (const job of rows) {
+    if (job.descriptionHtml != null && job.descriptionPlain?.trim()) {
+      carried.push(job);
+      continue;
+    }
+    let body = readJobBody(outDir, job.id, bodies);
+    if (!body?.descriptionPlain?.trim()) {
+      body = (await fetchCdnJobBody(job.id)) ?? body;
+    }
+    carried.push({
+      ...job,
+      descriptionHtml: body?.descriptionHtml ?? job.descriptionHtml ?? '',
+      descriptionPlain: body?.descriptionPlain ?? job.descriptionPlain ?? '',
     });
+  }
+  return carried;
 }
 
 /**
@@ -398,12 +409,12 @@ function mergeCarriedJobs(jobs: SnapshotJob[], carried: SnapshotJob[], seen: Set
   return added;
 }
 
-function carryForwardPublishableCompanyJobs(
+async function carryForwardPublishableCompanyJobs(
   previous: PublicBoardSnapshot | null,
   company: (typeof seedCompanies)[number],
   outDir: string,
-): SnapshotJob[] {
-  const carried = capJobsPerCompany(carryForwardCompanyJobs(previous, company.slug, outDir));
+): Promise<SnapshotJob[]> {
+  const carried = capJobsPerCompany(await carryForwardCompanyJobs(previous, company.slug, outDir));
   if (company.sourceSystem === 'workday') {
     return filterPublishableWorkdaySnapshotJobs(carried);
   }
@@ -501,11 +512,21 @@ export async function exportPublicSnapshotFromFeeds(options: {
   let jobs: SnapshotJob[] = [];
   const seen = new Set<string>();
   const retainedCompanySlugs = new Set<string>();
+  let workdayColdStarted = false;
+  const workdaySlugsNeedingJobs = new Set<string>();
 
-  for (const company of snapshotFeedCompanies()) {
+  async function ingestOneCompany(company: (typeof seedCompanies)[number]): Promise<void> {
     const previousCount = previousCountByCompany.get(company.slug) ?? 0;
     try {
-      const fetched = await jobsForFeed(company.sourceSystem, company.config);
+      if (company.sourceSystem === 'workday') {
+        if (!workdayColdStarted) {
+          workdayColdStarted = true;
+          await sleep(WORKDAY_COLD_START_PAUSE_MS);
+        }
+        workdaySlugsNeedingJobs.add(company.slug);
+      }
+      const feedOptions = company.sourceSystem === 'workday' ? { workday: WORKDAY_FEED_OPTIONS } : undefined;
+      const fetched = await jobsForFeed(company.sourceSystem, company.config, feedOptions);
       console.log(
         JSON.stringify({
           event: 'snapshot.feed',
@@ -517,9 +538,12 @@ export async function exportPublicSnapshotFromFeeds(options: {
 
       // Empty success after a non-empty board usually means a broken/blocked feed, not a mass layoff.
       if (fetched.length === 0 && previousCount > 0) {
-        const carried = carryForwardPublishableCompanyJobs(previous, company, options.outDir);
+        const carried = await carryForwardPublishableCompanyJobs(previous, company, options.outDir);
         const added = mergeCarriedJobs(jobs, carried, seen);
-        if (added > 0) retainedCompanySlugs.add(company.slug);
+        if (added > 0) {
+          retainedCompanySlugs.add(company.slug);
+          if (company.sourceSystem === 'workday') workdaySlugsNeedingJobs.delete(company.slug);
+        }
         console.warn(
           JSON.stringify({
             event: 'snapshot.feed.retained',
@@ -530,7 +554,7 @@ export async function exportPublicSnapshotFromFeeds(options: {
             previousCount,
           }),
         );
-        continue;
+        return;
       }
 
       const companyId = stableEntityId('company', company.slug);
@@ -572,13 +596,20 @@ export async function exportPublicSnapshotFromFeeds(options: {
         );
       }
 
+      if (capped.length > 0 && company.sourceSystem === 'workday') {
+        workdaySlugsNeedingJobs.delete(company.slug);
+      }
+
       if (company.sourceSystem === 'workday') {
         await sleep(WORKDAY_FEED_PAUSE_MS);
       }
     } catch (error) {
-      const carried = carryForwardPublishableCompanyJobs(previous, company, options.outDir);
+      const carried = await carryForwardPublishableCompanyJobs(previous, company, options.outDir);
       const added = mergeCarriedJobs(jobs, carried, seen);
-      if (added > 0) retainedCompanySlugs.add(company.slug);
+      if (added > 0) {
+        retainedCompanySlugs.add(company.slug);
+        if (company.sourceSystem === 'workday') workdaySlugsNeedingJobs.delete(company.slug);
+      }
       console.warn(
         JSON.stringify({
           event: 'snapshot.feed.error',
@@ -590,6 +621,24 @@ export async function exportPublicSnapshotFromFeeds(options: {
         }),
       );
     }
+  }
+
+  for (const company of snapshotFeedCompanies()) {
+    await ingestOneCompany(company);
+  }
+
+  for (const slug of [...workdaySlugsNeedingJobs]) {
+    const company = seedCompanies.find((row) => row.slug === slug);
+    if (!company || company.sourceSystem !== 'workday') continue;
+    console.warn(
+      JSON.stringify({
+        event: 'snapshot.workday.retry',
+        company: company.name,
+        pauseMs: WORKDAY_RETRY_PAUSE_MS,
+      }),
+    );
+    await sleep(WORKDAY_RETRY_PAUSE_MS);
+    await ingestOneCompany(company);
   }
 
   const directCarried = await carryForwardDirectJobs(previous, options.outDir);

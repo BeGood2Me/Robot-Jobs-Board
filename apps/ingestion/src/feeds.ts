@@ -25,7 +25,13 @@ export function matchesFeedKeyword(
     .some((needle) => hay.includes(needle));
 }
 
-export async function jobsForFeed(sourceSystem: SourceSystem, config: FeedConfigJson): Promise<NormalizedJob[]> {
+export type WorkdayFeedOptions = { listAttempts?: number; detailDelayMs?: number };
+
+export async function jobsForFeed(
+  sourceSystem: SourceSystem,
+  config: FeedConfigJson,
+  options?: { workday?: WorkdayFeedOptions },
+): Promise<NormalizedJob[]> {
   let jobs: NormalizedJob[];
   switch (sourceSystem) {
     case 'ashby': {
@@ -51,7 +57,7 @@ export async function jobsForFeed(sourceSystem: SourceSystem, config: FeedConfig
       const tenant = config.tenant;
       const site = config.site ?? config.boardToken;
       if (!host || !tenant || !site) throw new Error('Workday feed missing host, tenant, or site');
-      jobs = await fetchWorkdayJobs({ host, tenant, site });
+      jobs = await fetchWorkdayJobs({ host, tenant, site }, options?.workday);
       break;
     }
     case 'workable': {

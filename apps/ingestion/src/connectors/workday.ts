@@ -101,7 +101,7 @@ async function fetchWorkdayWithRetry(url: string, init: RequestInit, attempts = 
     last = response;
     if (i < attempts - 1) {
       const fromHeader = retryAfterMs(response);
-      const backoff = fromHeader ?? 800 * 2 ** i + Math.floor(Math.random() * 400);
+      const backoff = fromHeader ?? Math.min(90_000, 1500 * 2 ** i + Math.floor(Math.random() * 600));
       await sleep(backoff);
     }
   }
