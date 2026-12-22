@@ -191,7 +191,14 @@ async function queryActiveFeaturedOverlay(): Promise<FeaturedOverlayPayload> {
       where: {
         isActive: true,
         isHidden: false,
-        featuredUntil: { gt: now },
+        OR: [
+          { featuredUntil: { gt: now } },
+          {
+            sourceSystem: 'direct',
+            featuredUntil: null,
+            OR: [{ expiresAt: { gt: now } }, { expiresAt: null }],
+          },
+        ],
       },
       select: featuredSelect,
       orderBy: [{ featuredAt: 'asc' }, { id: 'asc' }],
@@ -328,10 +335,22 @@ export function applyFeaturedOverlayToSnapshot(
   snapshot: PublicBoardSnapshot,
   overlay: FeaturedOverlayPayload,
 ): PublicBoardSnapshot {
-  const jobs = mergeFeaturedIntoJobs(
-    applyFeaturedBoosts(snapshot.jobs, overlay.boosts),
-    overlay.jobs,
+  const now = Date.now();
+  const featuredNeon = overlay.jobs.filter(
+    (j) => j.featuredUntil && Date.parse(j.featuredUntil) > now,
   );
+  const standardDirect = overlay.jobs.filter((j) => !j.featuredUntil);
+  const boosted = applyFeaturedBoosts(snapshot.jobs, overlay.boosts);
+  let jobs = mergeFeaturedIntoJobs(boosted, featuredNeon);
+  if (standardDirect.length) {
+    const ids = new Set(jobs.map((j) => j.id));
+    for (const job of standardDirect) {
+      if (!ids.has(job.id)) {
+        jobs.push(job);
+        ids.add(job.id);
+      }
+    }
+  }
   if (!overlay.jobs.length) return { ...snapshot, jobs };
 
   const openJobCounts = new Map<string, number>();

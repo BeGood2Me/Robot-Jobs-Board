@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@robot-jobs-board/db';
 import { apiRateLimitResponse } from '@/lib/api-rate-limit';
-import { assertHomepageFeaturedSlotAvailable } from '@/lib/featured-slots';
 import {
   DEFAULT_FEATURED_PLAN_ID,
   getFeaturedPlan,
@@ -63,13 +62,10 @@ export async function POST(request: Request) {
   const plan = getFeaturedPlan(planId);
 
   try {
-    if (!extending) {
-      await assertHomepageFeaturedSlotAvailable();
-    }
-
     const listing = await prisma.paidListing.create({
       data: {
         status: 'draft',
+        tier: 'featured',
         durationDays: plan.durationDays,
         title: job.title,
         companyName: job.company.name,
@@ -116,7 +112,7 @@ export async function POST(request: Request) {
     console.error('feature-existing checkout failed', error);
     return NextResponse.json(
       { error: message },
-      { status: error instanceof Error && message.includes('slots') ? 409 : 502 },
+      { status: 502 },
     );
   }
 }

@@ -1,10 +1,13 @@
 import { prisma } from '@robot-jobs-board/db';
 import { defaultCurrencyForCountry } from '@/lib/compensation';
+import { evaluateFeaturedSlotClaim } from '@/lib/featured-slot-claim';
+import { enqueueFeaturedWaitlist } from '@/lib/featured-waitlist';
 import {
   FEATURED_DURATION_DAYS,
   companySlugFromName,
   descriptionHtmlFromPlain,
   extendFeaturedUntil,
+  featuredWindow,
   jobSlugFromTitle,
   locationRawFromInput,
   workplaceFromInput,
@@ -26,14 +29,6 @@ function listingDurationDays(durationDays: number | null | undefined): number {
   return days;
 }
 
-function featuredWindow(durationDays: number, from = new Date()) {
-  const days = listingDurationDays(durationDays);
-  return {
-    now: from,
-    featuredUntil: new Date(from.getTime() + days * 86_400_000),
-  };
-}
-
 export type PublishResult = {
   jobId: string;
   jobSlug: string;
@@ -41,7 +36,22 @@ export type PublishResult = {
   title: string;
   extended: boolean;
   durationDays: number;
+  tier: 'featured';
+  waitlisted: boolean;
 };
+
+function logPaidListingFulfilled(result: PublishResult & { paidListingId: string }) {
+  console.log(
+    JSON.stringify({
+      event: 'paid_listing.fulfilled',
+      paidListingId: result.paidListingId,
+      jobId: result.jobId,
+      tier: result.tier,
+      waitlisted: result.waitlisted,
+      extended: result.extended,
+    }),
+  );
+}
 
 /**
  * Feature or extend an existing board job.
@@ -51,6 +61,25 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
   return prisma.$transaction(async (tx) => {
     const listing = await tx.paidListing.findUnique({ where: { id: paidListingId } });
     if (!listing?.targetJobId) throw new Error(`PaidListing ${paidListingId} has no targetJobId`);
+
+    const existingWaitlist = await tx.featuredWaitlist.findUnique({
+      where: { paidListingId: listing.id },
+    });
+    if (existingWaitlist && listing.status === 'paid') {
+      const durationDays = listingDurationDays(listing.durationDays);
+      const jobSlug =
+        listing.targetJobSlug?.trim() || jobSlugFromTitle(listing.title);
+      return {
+        jobId: listing.targetJobId,
+        jobSlug,
+        companySlug: companySlugFromName(listing.companyName),
+        title: listing.title,
+        extended: false,
+        durationDays,
+        tier: 'featured' as const,
+        waitlisted: existingWaitlist.status === 'waiting',
+      };
+    }
 
     const existingBoost = await tx.featuredBoost.findUnique({
       where: { jobId: listing.targetJobId },
@@ -69,14 +98,18 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
         });
       }
       const durationDays = listingDurationDays(listing.durationDays);
-      return {
+      const out = {
         jobId: existingBoost.jobId,
         jobSlug: existingBoost.jobSlug,
         companySlug: companySlugFromName(listing.companyName),
         title: existingBoost.title,
         extended: listing.isExtension,
         durationDays,
+        tier: 'featured' as const,
+        waitlisted: false,
       };
+      logPaidListingFulfilled({ paidListingId: listing.id, ...out });
+      return out;
     }
 
     const now = new Date();
@@ -92,10 +125,39 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           ? neonJob.featuredUntil
           : null;
     const durationDays = listingDurationDays(listing.durationDays);
-    const featuredUntil = extendFeaturedUntil(currentEnd, now, durationDays);
-    const featuredAt = existingBoost?.featuredAt ?? neonJob?.featuredAt ?? now;
     const jobSlug =
       listing.targetJobSlug?.trim() || existingBoost?.jobSlug || jobSlugFromTitle(listing.title);
+
+    const claim = await evaluateFeaturedSlotClaim(tx, listing.targetJobId, {
+      isExtension: listing.isExtension,
+    });
+
+    if (claim === 'cap_full') {
+      await enqueueFeaturedWaitlist(tx, {
+        paidListingId: listing.id,
+        jobId: listing.targetJobId,
+        durationDays,
+      });
+      await tx.paidListing.update({
+        where: { id: listing.id },
+        data: { status: 'paid', paidAt: listing.paidAt ?? now },
+      });
+      const out = {
+        jobId: listing.targetJobId,
+        jobSlug,
+        companySlug: companySlugFromName(listing.companyName),
+        title: listing.title,
+        extended: false,
+        durationDays,
+        tier: 'featured' as const,
+        waitlisted: true,
+      };
+      logPaidListingFulfilled({ paidListingId: listing.id, ...out });
+      return out;
+    }
+
+    const featuredUntil = extendFeaturedUntil(currentEnd, now, durationDays);
+    const featuredAt = existingBoost?.featuredAt ?? neonJob?.featuredAt ?? now;
 
     // Atomic claim: only one worker applies a given stripeSessionId.
     if (existingBoost && listing.stripeSessionId) {
@@ -123,14 +185,18 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           where: { id: listing.id },
           data: { status: 'paid', paidAt: listing.paidAt ?? now },
         });
-        return {
+        const out = {
           jobId: boost.jobId,
           jobSlug: boost.jobSlug,
           companySlug: companySlugFromName(listing.companyName),
           title: boost.title,
           extended: listing.isExtension,
           durationDays,
+          tier: 'featured' as const,
+          waitlisted: false,
         };
+        logPaidListingFulfilled({ paidListingId: listing.id, ...out });
+        return out;
       }
     } else {
       await tx.featuredBoost.upsert({
@@ -180,15 +246,19 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
       where: { jobId: listing.targetJobId },
     });
 
-    return {
+    const out = {
       jobId: boost.jobId,
       jobSlug: boost.jobSlug,
       companySlug: companySlugFromName(listing.companyName),
       title: boost.title,
       extended: listing.isExtension,
       durationDays,
+      tier: 'featured' as const,
+      waitlisted: false,
     };
-  });
+    logPaidListingFulfilled({ paidListingId: listing.id, ...out });
+    return out;
+  }, { isolationLevel: 'Serializable' });
 }
 
 /**
@@ -210,14 +280,17 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
       select: { id: true, slug: true, title: true, company: { select: { slug: true } } },
     });
     if (existing) {
-      return {
+      const out = {
         jobId: existing.id,
         jobSlug: existing.slug,
         companySlug: existing.company.slug,
         title: existing.title,
         extended: false,
         durationDays: listingDurationDays(listing.durationDays),
+        tier: 'featured' as const,
+        waitlisted: listing.onFeaturedWaitlist,
       };
+      return out;
     }
   }
 
@@ -244,6 +317,8 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
       title: byExternal.title,
       extended: false,
       durationDays: listingDurationDays(listing.durationDays),
+      tier: 'featured' as const,
+      waitlisted: listing.onFeaturedWaitlist,
     };
   }
 
@@ -307,7 +382,9 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     ).map((j) => j.slug),
   );
   const jobSlug = uniqueSlug(jobBase, takenJobSlugs);
-  const { now, featuredUntil } = featuredWindow(durationDays);
+  const now = new Date();
+  /** Featured while waitlisted: no end date until promoted — then full plan window from promotion day. */
+  const expiresAt = null;
   const plain = input.description;
   const html = descriptionHtmlFromPlain(plain);
 
@@ -331,12 +408,12 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
         employmentType: input.employmentType,
         compensationText: input.compensationText || null,
         postedAt: now,
-        expiresAt: featuredUntil,
+        expiresAt,
         lastSeenAt: now,
         isActive: true,
         isHidden: false,
-        featuredAt: now,
-        featuredUntil,
+        featuredAt: null,
+        featuredUntil: null,
       },
     });
   } catch {
@@ -350,45 +427,74 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
     job = recovered;
   }
 
-  await prisma.featuredBoost.upsert({
-    where: { jobId: job.id },
-    create: {
-      jobId: job.id,
-      jobSlug: job.slug,
-      title: job.title,
-      companyName: listing.companyName,
-      buyerEmail: listing.buyerEmail,
-      featuredAt: now,
-      featuredUntil,
-      stripeSessionId: listing.stripeSessionId,
-      paidListingId: listing.id,
-    },
-    update: {
-      jobSlug: job.slug,
-      featuredUntil,
-      buyerEmail: listing.buyerEmail,
-      stripeSessionId: listing.stripeSessionId,
-      paidListingId: listing.id,
-      title: job.title,
-      companyName: listing.companyName,
-    },
-  });
+  return prisma.$transaction(
+    async (tx) => {
+      const claim = await evaluateFeaturedSlotClaim(tx, job.id, { isExtension: false });
 
-  await prisma.paidListing.update({
-    where: { id: listing.id },
-    data: {
-      status: 'paid',
-      jobId: job.id,
-      paidAt: listing.paidAt ?? now,
-    },
-  });
+      if (claim !== 'cap_full') {
+        const { featuredUntil } = featuredWindow(durationDays, now);
+        await tx.featuredBoost.upsert({
+          where: { jobId: job.id },
+          create: {
+            jobId: job.id,
+            jobSlug: job.slug,
+            title: job.title,
+            companyName: listing.companyName,
+            buyerEmail: listing.buyerEmail,
+            featuredAt: now,
+            featuredUntil,
+            stripeSessionId: listing.stripeSessionId,
+            paidListingId: listing.id,
+          },
+          update: {
+            jobSlug: job.slug,
+            featuredUntil,
+            buyerEmail: listing.buyerEmail,
+            stripeSessionId: listing.stripeSessionId,
+            paidListingId: listing.id,
+            title: job.title,
+            companyName: listing.companyName,
+          },
+        });
+        await tx.job.update({
+          where: { id: job.id },
+          data: { featuredAt: now, featuredUntil, expiresAt: featuredUntil },
+        });
+      } else {
+        await enqueueFeaturedWaitlist(tx, {
+          paidListingId: listing.id,
+          jobId: job.id,
+          durationDays,
+        });
+        await tx.job.update({
+          where: { id: job.id },
+          data: { expiresAt: null, featuredAt: null, featuredUntil: null },
+        });
+      }
 
-  return {
-    jobId: job.id,
-    jobSlug: job.slug,
-    companySlug: company.slug,
-    title: job.title,
-    extended: false,
-    durationDays,
-  };
+      await tx.paidListing.update({
+        where: { id: listing.id },
+        data: {
+          status: 'paid',
+          jobId: job.id,
+          paidAt: listing.paidAt ?? now,
+        },
+      });
+
+      const waitlisted = claim === 'cap_full';
+      const out = {
+        jobId: job.id,
+        jobSlug: job.slug,
+        companySlug: company.slug,
+        title: job.title,
+        extended: false,
+        durationDays,
+        tier: 'featured' as const,
+        waitlisted,
+      };
+      logPaidListingFulfilled({ paidListingId: listing.id, ...out });
+      return out;
+    },
+    { isolationLevel: 'Serializable' },
+  );
 }

@@ -24,6 +24,7 @@ export async function createFeaturedCheckoutSession(options: {
     client_reference_id: options.paidListingId,
     metadata: {
       paidListingId: options.paidListingId,
+      listingTier: 'featured',
       featuredPlanId: plan.id,
       durationDays: String(plan.durationDays),
     },

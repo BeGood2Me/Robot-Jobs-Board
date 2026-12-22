@@ -16,6 +16,7 @@
     "lint": "echo \"no lint\""
   },
   "dependencies": {
+    "@robot-jobs-board/config": "workspace:*",
     "@robot-jobs-board/db": "workspace:*",
     "@robot-jobs-board/ingestion": "workspace:*",
     "@robot-jobs-board/taxonomy": "workspace:*",

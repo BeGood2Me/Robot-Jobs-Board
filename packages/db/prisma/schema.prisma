@@ -25,6 +25,17 @@ enum PaidListingStatus {
   expired
 }
 
+enum PaidListingTier {
+  featured
+  standard
+}
+
+enum FeaturedWaitlistStatus {
+  waiting
+  promoted
+  cancelled
+}
+
 enum WorkplaceType {
   ONSITE
   REMOTE
@@ -110,10 +121,13 @@ model Job {
   @@index([featuredUntil])
 }
 
-/// Draft → paid self-serve Featured listing (30 / 60 / 90 days).
+/// Draft → paid self-serve post (Featured 30/60/90 or Standard).
 model PaidListing {
   id              String            @id @default(cuid())
   status          PaidListingStatus @default(draft)
+  tier            PaidListingTier   @default(featured)
+  /// Paid for Featured but slotted as standard until a homepage pin opens.
+  onFeaturedWaitlist Boolean        @default(false)
   durationDays    Int               @default(30)
   title           String
   companyName     String
@@ -140,10 +154,26 @@ model PaidListing {
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
   featuredBoost   FeaturedBoost?
+  waitlistEntry   FeaturedWaitlist?
 
   @@index([status])
   @@index([buyerEmail])
   @@index([targetJobId])
+  @@index([tier])
+}
+
+/// FIFO queue when all homepage Featured slots are taken (job is live as standard meanwhile).
+model FeaturedWaitlist {
+  id              String                 @id @default(cuid())
+  paidListingId   String                 @unique
+  paidListing     PaidListing            @relation(fields: [paidListingId], references: [id], onDelete: Cascade)
+  jobId           String                 @unique
+  durationDays    Int
+  status          FeaturedWaitlistStatus @default(waiting)
+  queuedAt        DateTime               @default(now())
+  promotedAt      DateTime?
+
+  @@index([status, queuedAt])
 }
 
 /// Pins an existing board job (usually snapshot/ATS) as Featured without duplicating the listing.

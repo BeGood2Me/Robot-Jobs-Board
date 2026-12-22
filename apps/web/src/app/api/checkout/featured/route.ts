@@ -6,7 +6,6 @@ import {
   validateFeaturedListing,
   workplaceFromInput,
 } from '@/lib/featured-listing';
-import { assertHomepageFeaturedSlotAvailable } from '@/lib/featured-slots';
 import {
   DEFAULT_FEATURED_PLAN_ID,
   getFeaturedPlan,
@@ -50,11 +49,10 @@ export async function POST(request: Request) {
   const plan = getFeaturedPlan(planId);
 
   try {
-    await assertHomepageFeaturedSlotAvailable();
-
     const listing = await prisma.paidListing.create({
       data: {
         status: 'draft',
+        tier: 'featured',
         durationDays: plan.durationDays,
         title: data.title,
         companyName: data.companyName,
@@ -91,7 +89,7 @@ export async function POST(request: Request) {
     console.error('Stripe checkout.sessions.create failed', error);
     return NextResponse.json(
       { error: message },
-      { status: error instanceof Error && message.includes('slots') ? 409 : 502 },
+      { status: 502 },
     );
   }
 }

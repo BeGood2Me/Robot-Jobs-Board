@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { prisma } from '@robot-jobs-board/db';
+import { promoteNextWaitlisted } from '@/lib/featured-waitlist';
 import { publishPaidListing } from '@/lib/publish-paid-listing';
 import { revalidateFeaturedSurfaces } from '@/lib/revalidate-featured';
 import { getStripe } from '@/lib/stripe';
@@ -29,7 +30,11 @@ async function fulfillCheckoutSession(session: Stripe.Checkout.Session) {
 
   const published = await publishPaidListing(paidListingId);
   await revalidateFeaturedSurfaces(published);
-  return { received: true as const, ...published };
+  const promoted = await promoteNextWaitlisted();
+  if (promoted > 0) {
+    console.log(JSON.stringify({ event: 'featured.waitlist.promoted_batch', count: promoted }));
+  }
+  return { received: true as const, ...published, waitlistPromoted: promoted };
 }
 
 export async function POST(request: Request) {

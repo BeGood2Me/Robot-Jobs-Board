@@ -29,6 +29,17 @@ export function extendFeaturedUntil(
   return new Date(baseMs + durationDays * 86_400_000);
 }
 
+export function featuredWindow(durationDays: number, from = new Date()) {
+  return {
+    now: from,
+    featuredUntil: new Date(from.getTime() + durationDays * 86_400_000),
+  };
+}
+
+export function listingExpiresAt(durationDays: number, from = new Date()): Date {
+  return new Date(from.getTime() + durationDays * 86_400_000);
+}
+
 export type FeaturedEmploymentType =
   | 'FULL_TIME'
   | 'PART_TIME'

@@ -1,7 +1,7 @@
+import { HOMEPAGE_FEATURED_CAP } from '../../config/src/paid-posting';
 import type { SnapshotJob } from './types';
 
-/** RemoteOK-style cap — max concurrent paid pins on the homepage board. */
-export const HOMEPAGE_FEATURED_CAP = 5;
+export { HOMEPAGE_FEATURED_CAP };
 
 function featuredStableRank(a: SnapshotJob, b: SnapshotJob): number {
   const aKey = `${a.featuredAt ?? ''}:${a.id}`;

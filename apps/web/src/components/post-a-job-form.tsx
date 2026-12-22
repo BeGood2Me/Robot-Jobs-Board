@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { COMPENSATION_CURRENCIES, formatCompensationDisplay } from '@/lib/compensation';
 import { FeaturedPlanPicker } from '@/components/featured-plan-picker';
 import { FEATURED_COUNTRIES, type FeaturedListingErrors } from '@/lib/featured-listing';
@@ -10,6 +10,13 @@ import {
   getFeaturedPlan,
   type FeaturedPlanId,
 } from '@/lib/featured-plans';
+import type { HomepageSlotAvailability } from '@/lib/featured-slots';
+import {
+  featuredAvailabilityBannerText,
+  featuredCheckoutButtonLabel,
+  featuredPreviewFinePrint,
+  shouldShowFeaturedAvailabilityBanner,
+} from '@/lib/post-a-job-availability-copy';
 
 type FormState = {
   title: string;
@@ -53,13 +60,32 @@ function FieldError({ message }: { message?: string }) {
   return <p className="mt-1 text-sm text-red-400">{message}</p>;
 }
 
-export function PostAJobForm() {
+type PostAJobFormProps = {
+  /** Server-loaded so the slot banner shows on first paint (client refetches in background). */
+  initialSlots?: HomepageSlotAvailability;
+};
+
+export function PostAJobForm({ initialSlots }: PostAJobFormProps) {
   const [form, setForm] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<FeaturedListingErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [featuredPlan, setFeaturedPlan] = useState<FeaturedPlanId>(DEFAULT_FEATURED_PLAN_ID);
+  const [slots, setSlots] = useState<HomepageSlotAvailability | null>(initialSlots ?? null);
   const [pending, startTransition] = useTransition();
   const selectedPlan = getFeaturedPlan(featuredPlan);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch('/api/post-a-job/availability')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: HomepageSlotAvailability | null) => {
+        if (!cancelled && data) setSlots(data);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -126,6 +152,23 @@ export function PostAJobForm() {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
       <form onSubmit={onSubmit} className="space-y-6" noValidate>
+        {slots && shouldShowFeaturedAvailabilityBanner(slots) ? (
+          <div
+            className="rounded-xl border border-line bg-card px-4 py-3 text-sm"
+            role="status"
+          >
+            {(() => {
+              const copy = featuredAvailabilityBannerText(slots, selectedPlan.durationDays);
+              return (
+                <>
+                  <p className="font-semibold text-foreground">{copy.title}</p>
+                  {copy.body ? <p className="mt-2 text-muted">{copy.body}</p> : null}
+                </>
+              );
+            })()}
+          </div>
+        ) : null}
+
         <div>
           <label htmlFor="title" className={labelClass}>
             Job title
@@ -399,9 +442,12 @@ export function PostAJobForm() {
           disabled={pending}
           className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 sm:w-auto"
         >
-          {pending
-            ? 'Starting checkout…'
-            : `Pay ${formatFeaturedPrice(selectedPlan.priceCents)} — Featured for ${selectedPlan.durationDays} days`}
+          {featuredCheckoutButtonLabel({
+            pending,
+            slots,
+            priceLabel: formatFeaturedPrice(selectedPlan.priceCents),
+            durationDays: selectedPlan.durationDays,
+          })}
         </button>
       </form>
 
@@ -419,8 +465,11 @@ export function PostAJobForm() {
           ) : null}
         </article>
         <p className="mt-4 text-xs text-muted">
-          {formatFeaturedPrice(selectedPlan.priceCents)} · {selectedPlan.durationDays} days near the top · candidates
-          apply on your ATS only
+          {featuredPreviewFinePrint({
+            slots,
+            priceLabel: formatFeaturedPrice(selectedPlan.priceCents),
+            durationDays: selectedPlan.durationDays,
+          })}
         </p>
       </aside>
     </div>

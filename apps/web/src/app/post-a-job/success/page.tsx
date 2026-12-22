@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { postAJobSuccessCopy } from '@/lib/post-a-job-availability-copy';
 import { publishPaidListing } from '@/lib/publish-paid-listing';
 import { revalidateFeaturedSurfaces } from '@/lib/revalidate-featured';
 import { getStripe } from '@/lib/stripe';
@@ -14,6 +15,7 @@ export default async function PostAJobSuccessPage({ searchParams }: Props) {
   let title: string | null = null;
   let extended = false;
   let durationDays = 30;
+  let waitlisted = false;
   let error: string | null = null;
 
   if (!sessionId) {
@@ -37,24 +39,23 @@ export default async function PostAJobSuccessPage({ searchParams }: Props) {
         title = published.title;
         extended = published.extended;
         durationDays = published.durationDays;
+        waitlisted = published.waitlisted;
       }
     } catch (err) {
       error = err instanceof Error ? err.message : 'Could not confirm payment.';
     }
   }
 
+  const successCopy = postAJobSuccessCopy({ waitlisted, extended, durationDays });
+
   return (
     <div className="mx-auto max-w-xl px-6 py-16">
       {jobHref && title ? (
         <>
-          <h1 className="text-4xl font-semibold">
-            {extended ? 'Featured extended' : 'Your job is Featured'}
-          </h1>
+          <h1 className="text-4xl font-semibold">{successCopy.heading}</h1>
           <p className="mt-4 text-lg text-muted">
             <span className="text-foreground">{title}</span>
-            {extended
-              ? ` stays near the top of the board for another ${durationDays} days.`
-              : ` is near the top of the board for ${durationDays} days.`}
+            {successCopy.detailSuffix}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

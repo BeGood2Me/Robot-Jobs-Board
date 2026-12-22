@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/ingest",
       "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/promote-featured-waitlist",
+      "schedule": "15 * * * *"
     }
   ]
 }
