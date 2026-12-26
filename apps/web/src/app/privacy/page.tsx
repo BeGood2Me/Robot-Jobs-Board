@@ -196,9 +196,10 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-foreground">Tracking and other technologies</h2>
           <p className="mt-3">
             Some automatic collection uses cookies or similar technologies. We use{' '}
-            <span className="font-semibold text-foreground">Vercel Analytics</span> and{' '}
+            <span className="font-semibold text-foreground">Vercel Analytics</span>,{' '}
+            <span className="font-semibold text-foreground">Vercel Speed Insights</span>, and{' '}
             <span className="font-semibold text-foreground">Google Analytics 4</span> (measurement ID G-6H8HLRSJ6J) to
-            understand traffic and improve the Service. We do not use these tools to sell advertising on the site or to
+            understand traffic, measure site performance, and improve the Service. We do not use these tools to sell advertising on the site or to
             build advertising profiles for third-party ad networks.
           </p>
           <p className="mt-3">
@@ -231,7 +232,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <span className="font-semibold text-foreground">Service improvement and analytics</span> — to understand
-              usage, fix issues, and improve the Service (including via Vercel Analytics and Google Analytics).
+              usage, fix issues, and improve the Service (including via Vercel Analytics, Vercel Speed Insights, and Google Analytics).
             </li>
             <li>
               <span className="font-semibold text-foreground">Compliance and protection</span> — to comply with law,
@@ -272,7 +273,7 @@ export default function PrivacyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <span className="font-semibold text-foreground">Service providers</span> that help us operate the Service —
-              including Vercel (hosting and analytics), Neon (database), Kit (newsletter delivery), and Google
+              including Vercel (hosting, analytics, and performance metrics), Neon (database), Kit (newsletter delivery), and Google
               (Google Analytics).
             </li>
             <li>
