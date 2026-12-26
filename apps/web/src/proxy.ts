@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-/** Scrapers that amplify ISR/CPU without meaningful referral traffic. */
+/** Training scrapers and SEO bots — edge WAF also denies many of these. */
 const BLOCKED_BOTS =
-  /GPTBot|ChatGPT-User|CCBot|anthropic-ai|ClaudeBot|Claude-Web|Bytespider|DataForSeoBot|AhrefsBot|SemrushBot|DotBot|PetalBot|Amazonbot|meta-externalagent|ImagesiftBot|magpie-crawler|SeekportBot|BLEXBot|MJ12bot|AhrefsSiteAudit|SemrushBot-BA|AwarioBot|Diffbot|omgili|YouBot/i;
+  /GPTBot|CCBot|anthropic-ai|ClaudeBot|Claude-Web|Bytespider|DataForSeoBot|AhrefsBot|SemrushBot|DotBot|PetalBot|Amazonbot|meta-externalagent|ImagesiftBot|magpie-crawler|SeekportBot|BLEXBot|MJ12bot|AhrefsSiteAudit|SemrushBot-BA|AwarioBot|Diffbot|omgili|YouBot/i;
 
-/** Never apply scraper blocks to major search crawlers (GSC / indexing). */
+/** Search indexing + AI answer discovery (allow recommendations; Vercel verified-bot exempt). */
 const VERIFIED_SEARCH_CRAWLER =
-  /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|Google-Site-Verification|bingbot|Applebot|DuckDuckBot/i;
+  /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|Google-Site-Verification|bingbot|Applebot|DuckDuckBot|OAI-SearchBot|ChatGPT-User|PerplexityBot/i;
 
 /** Query keys that make `/` a filtered board (must not share the ISR cache with bare `/`). */
 const BOARD_FILTER_KEY =

@@ -7,10 +7,24 @@ Allow: /
 Disallow: /admin
 Disallow: /board
 
-User-agent: GPTBot
-Disallow: /
+# Search + answer-engine discovery (allow indexing for Google and AI recommendations)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Training / bulk SEO scrapers (disallow — also blocked at edge where configured)
+User-agent: GPTBot
 Disallow: /
 
 User-agent: CCBot
