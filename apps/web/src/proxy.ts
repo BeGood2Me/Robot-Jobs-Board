@@ -57,12 +57,14 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Crawl-heavy HTML + public JSON APIs only.
-     * Skip low-traffic static pages (/privacy|/terms|/post-a-job|/mcp|/guides)
-     * and /api/mcp (MCP clients use UAs that match BLOCKED_BOTS; route still rate-limits).
+     * Crawl-heavy HTML + public JSON APIs.
+     * Skip /privacy|/terms|/mcp (MCP clients may match BLOCKED_BOTS; /api/mcp bypasses WAF).
      */
     '/',
     '/board',
+    '/guides',
+    '/guides/:path*',
+    '/post-a-job',
     '/jobs',
     '/jobs/:path*',
     '/companies',
