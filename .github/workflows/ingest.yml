@@ -25,7 +25,8 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Feed export often finishes in ~18m; slow ATS responses have hit the old 20m limit.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
