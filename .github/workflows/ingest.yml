@@ -16,7 +16,8 @@ on:
 
 concurrency:
   group: ingest-jobs
-  cancel-in-progress: true
+  # Queue overlapping triggers (Vercel dispatch + delayed schedule cron) instead of killing a long export.
+  cancel-in-progress: false
 
 permissions:
   contents: write
