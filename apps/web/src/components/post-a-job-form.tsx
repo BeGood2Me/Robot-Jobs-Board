@@ -11,9 +11,18 @@ import {
   type FeaturedPlanId,
 } from '@/lib/featured-plans';
 import type { HomepageSlotAvailability } from '@/lib/featured-slots';
+import { FeaturedBoardPreviewCard } from '@/components/featured-board-preview-card';
+import {
+  FeaturedPresentationExtras,
+  INITIAL_PRESENTATION_EXTRAS,
+  type FeaturedPresentationExtrasState,
+} from '@/components/featured-presentation-extras';
+import {
+  featuredCheckoutTotalCents,
+  parseFeaturedCheckoutExtras,
+} from '@/lib/checkout-featured-extras';
 import {
   featuredAvailabilityBannerText,
-  featuredCheckoutButtonLabel,
   featuredPreviewFinePrint,
   shouldShowFeaturedAvailabilityBanner,
 } from '@/lib/post-a-job-availability-copy';
@@ -70,9 +79,20 @@ export function PostAJobForm({ initialSlots }: PostAJobFormProps) {
   const [errors, setErrors] = useState<FeaturedListingErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [featuredPlan, setFeaturedPlan] = useState<FeaturedPlanId>(DEFAULT_FEATURED_PLAN_ID);
+  const [presentationExtras, setPresentationExtras] =
+    useState<FeaturedPresentationExtrasState>(INITIAL_PRESENTATION_EXTRAS);
   const [slots, setSlots] = useState<HomepageSlotAvailability | null>(initialSlots ?? null);
   const [pending, startTransition] = useTransition();
   const selectedPlan = getFeaturedPlan(featuredPlan);
+  const checkoutExtras = parseFeaturedCheckoutExtras({
+    addBrandHighlight: presentationExtras.addBrandHighlight,
+    brandHighlightId: presentationExtras.brandHighlightId,
+    addFrameStyle: presentationExtras.addFrameStyle,
+    frameStyleId: presentationExtras.frameStyleId,
+    addMotion: presentationExtras.addMotion,
+    motionEffectId: presentationExtras.motionEffectId,
+  });
+  const checkoutTotalCents = featuredCheckoutTotalCents(selectedPlan.priceCents, checkoutExtras);
 
   useEffect(() => {
     let cancelled = false;
@@ -121,6 +141,12 @@ export function PostAJobForm({ initialSlots }: PostAJobFormProps) {
             ...rest,
             country: resolvedCountry(form),
             featuredPlan,
+            addBrandHighlight: presentationExtras.addBrandHighlight,
+            brandHighlightId: presentationExtras.brandHighlightId,
+            addFrameStyle: presentationExtras.addFrameStyle,
+            frameStyleId: presentationExtras.frameStyleId,
+            addMotion: presentationExtras.addMotion,
+            motionEffectId: presentationExtras.motionEffectId,
           }),
         });
         const data = (await res.json()) as {
@@ -150,8 +176,34 @@ export function PostAJobForm({ initialSlots }: PostAJobFormProps) {
     'mt-2 w-full rounded-lg border border-line bg-card px-3 py-2.5 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <form onSubmit={onSubmit} className="space-y-6" noValidate>
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,320px)]">
+      <aside className="order-first lg:order-2 lg:sticky lg:top-20 lg:self-start">
+        <p className="text-xs font-semibold tracking-wide text-muted uppercase">Board preview</p>
+        <div className="mt-3 min-h-[10rem]">
+          <FeaturedBoardPreviewCard
+            title={form.title.trim() || 'Job title'}
+            companyName={form.companyName.trim() || 'Company'}
+            locationLine={previewLocation}
+            compensationLine={previewCompensation}
+            addBrandHighlight={presentationExtras.addBrandHighlight}
+            brandHighlightId={presentationExtras.brandHighlightId}
+            addFrameStyle={presentationExtras.addFrameStyle}
+            frameStyleId={presentationExtras.frameStyleId}
+            motionEffect={
+              presentationExtras.addMotion ? presentationExtras.motionEffectId : null
+            }
+          />
+        </div>
+        <p className="mt-4 text-xs text-muted">
+          {featuredPreviewFinePrint({
+            slots,
+            priceLabel: formatFeaturedPrice(selectedPlan.priceCents),
+            durationDays: selectedPlan.durationDays,
+          })}
+        </p>
+      </aside>
+
+      <form onSubmit={onSubmit} className="order-2 space-y-6 lg:order-1" noValidate>
         {slots && shouldShowFeaturedAvailabilityBanner(slots) ? (
           <div
             className="rounded-xl border border-line bg-card px-4 py-3 text-sm"
@@ -435,6 +487,8 @@ export function PostAJobForm({ initialSlots }: PostAJobFormProps) {
 
         <FeaturedPlanPicker value={featuredPlan} onChange={setFeaturedPlan} />
 
+        <FeaturedPresentationExtras value={presentationExtras} onChange={setPresentationExtras} />
+
         {formError ? <p className="text-sm text-red-400">{formError}</p> : null}
 
         <button
@@ -442,36 +496,13 @@ export function PostAJobForm({ initialSlots }: PostAJobFormProps) {
           disabled={pending}
           className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 sm:w-auto"
         >
-          {featuredCheckoutButtonLabel({
-            pending,
-            slots,
-            priceLabel: formatFeaturedPrice(selectedPlan.priceCents),
-            durationDays: selectedPlan.durationDays,
-          })}
+          {pending
+            ? 'Starting checkout…'
+            : slots?.full
+              ? `Pay ${formatFeaturedPrice(checkoutTotalCents)} — Featured (live now, pin when a slot opens)`
+              : `Pay ${formatFeaturedPrice(checkoutTotalCents)} — Featured for ${selectedPlan.durationDays} days`}
         </button>
       </form>
-
-      <aside className="lg:pt-1">
-        <p className="text-xs font-semibold tracking-wide text-muted uppercase">Board preview</p>
-        <article className="mt-3 rounded-2xl border border-line bg-card p-5">
-          <p className="text-xs font-semibold text-accent">Featured</p>
-          <h2 className="mt-2 text-lg font-semibold text-balance">
-            {form.title.trim() || 'Job title'}
-          </h2>
-          <p className="mt-1 text-sm text-muted">{form.companyName.trim() || 'Company'}</p>
-          <p className="mt-3 text-sm text-muted">{previewLocation}</p>
-          {previewCompensation ? (
-            <p className="mt-2 text-sm font-medium text-foreground">{previewCompensation}</p>
-          ) : null}
-        </article>
-        <p className="mt-4 text-xs text-muted">
-          {featuredPreviewFinePrint({
-            slots,
-            priceLabel: formatFeaturedPrice(selectedPlan.priceCents),
-            durationDays: selectedPlan.durationDays,
-          })}
-        </p>
-      </aside>
     </div>
   );
 }

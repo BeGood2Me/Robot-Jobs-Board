@@ -6,6 +6,7 @@ import {
   getFeaturedPlan,
   parseFeaturedPlanId,
 } from '@/lib/featured-plans';
+import { parseFeaturedCheckoutExtras } from '@/lib/checkout-featured-extras';
 import { createFeaturedCheckoutSession } from '@/lib/stripe-checkout';
 import { getJobById } from '@/lib/jobs';
 import { isPartnerFeatured, isPaidFeatured } from '@/lib/is-featured';
@@ -60,6 +61,7 @@ export async function POST(request: Request) {
   const extending = isPaidFeatured(job);
   const planId = parseFeaturedPlanId(body.featuredPlan) ?? DEFAULT_FEATURED_PLAN_ID;
   const plan = getFeaturedPlan(planId);
+  const extras = parseFeaturedCheckoutExtras(body);
 
   try {
     const listing = await prisma.paidListing.create({
@@ -82,6 +84,9 @@ export async function POST(request: Request) {
         targetJobId: job.id,
         targetJobSlug: job.slug,
         isExtension: extending,
+        brandHighlightId: extras.brandHighlightId,
+        frameStyleId: extras.frameStyleId,
+        motionEffectId: extras.motionEffectId,
       },
     });
 
@@ -95,6 +100,7 @@ export async function POST(request: Request) {
       successPath: '/post-a-job/success',
       cancelUrl: cancelPath,
       planId,
+      extras,
     });
 
     await prisma.paidListing.update({

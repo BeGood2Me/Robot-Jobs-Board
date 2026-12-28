@@ -46,6 +46,9 @@ export type JobCardData = Omit<
   'createdAt'
 > & {
   featuredSource?: FeaturedSource | null;
+  brandHighlightId?: string | null;
+  frameStyleId?: string | null;
+  motionEffectId?: string | null;
   createdAt?: Date | string | null;
 };
 

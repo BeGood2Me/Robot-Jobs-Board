@@ -21,6 +21,9 @@ export type FeaturedBoostStamp = {
   jobSlug: string;
   featuredUntil: string;
   featuredAt: string;
+  brandHighlightId?: string | null;
+  frameStyleId?: string | null;
+  motionEffectId?: string | null;
 };
 
 export type FeaturedOverlayPayload = {
@@ -82,6 +85,9 @@ const featuredSelect = {
   companyId: true,
   featuredUntil: true,
   featuredAt: true,
+  brandHighlightId: true,
+  frameStyleId: true,
+  motionEffectId: true,
   company: {
     select: { name: true, slug: true, website: true, logoUrl: true, sourceIdentifier: true },
   },
@@ -131,6 +137,9 @@ function toSnapshotJob(
     seniorities: job.seniorities,
     featuredUntil: job.featuredUntil?.toISOString() ?? null,
     featuredAt: job.featuredAt?.toISOString() ?? null,
+    brandHighlightId: job.brandHighlightId,
+    frameStyleId: job.frameStyleId,
+    motionEffectId: job.motionEffectId,
   };
 }
 
@@ -206,7 +215,15 @@ async function queryActiveFeaturedOverlay(): Promise<FeaturedOverlayPayload> {
     }),
     prisma.featuredBoost.findMany({
       where: { featuredUntil: { gt: now } },
-      select: { jobId: true, jobSlug: true, featuredUntil: true, featuredAt: true },
+      select: {
+        jobId: true,
+        jobSlug: true,
+        featuredUntil: true,
+        featuredAt: true,
+        brandHighlightId: true,
+        frameStyleId: true,
+        motionEffectId: true,
+      },
       orderBy: [{ featuredAt: 'asc' }, { jobId: 'asc' }],
       take: 50,
     }),
@@ -218,6 +235,9 @@ async function queryActiveFeaturedOverlay(): Promise<FeaturedOverlayPayload> {
       jobSlug: row.jobSlug,
       featuredUntil: row.featuredUntil.toISOString(),
       featuredAt: row.featuredAt.toISOString(),
+      brandHighlightId: row.brandHighlightId,
+      frameStyleId: row.frameStyleId,
+      motionEffectId: row.motionEffectId,
     })),
   };
 }
@@ -291,6 +311,9 @@ export function applyFeaturedBoosts(
       ...job,
       featuredUntil: boost.featuredUntil,
       featuredAt: boost.featuredAt,
+      brandHighlightId: boost.brandHighlightId ?? job.brandHighlightId,
+      frameStyleId: boost.frameStyleId ?? job.frameStyleId,
+      motionEffectId: boost.motionEffectId ?? job.motionEffectId,
     };
   });
 }
@@ -320,7 +343,14 @@ export function mergeFeaturedIntoJobs(base: SnapshotJob[], featured: SnapshotJob
   const mergedFeatured = featured.map((neonJob) => {
     const fromBase = featuredFromBase.find((j) => j.id === neonJob.id);
     return fromBase
-      ? { ...fromBase, featuredUntil: neonJob.featuredUntil, featuredAt: neonJob.featuredAt }
+      ? {
+          ...fromBase,
+          featuredUntil: neonJob.featuredUntil,
+          featuredAt: neonJob.featuredAt,
+          brandHighlightId: neonJob.brandHighlightId ?? fromBase.brandHighlightId,
+          frameStyleId: neonJob.frameStyleId ?? fromBase.frameStyleId,
+          motionEffectId: neonJob.motionEffectId ?? fromBase.motionEffectId,
+        }
       : neonJob;
   });
   return [...rotateFeatured(mergedFeatured), ...rest];

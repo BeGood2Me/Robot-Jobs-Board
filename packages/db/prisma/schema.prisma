@@ -100,6 +100,12 @@ model Job {
   /// Paid Featured placement end (null = not featured). Overlay + board pin while active.
   featuredUntil     DateTime?
   featuredAt        DateTime?
+  /// Paid extra: highlight color (`teal` | `amber` | `sky`).
+  brandHighlightId  String?
+  /// Paid extra: card frame (`classic` | `glow` | `brackets`).
+  frameStyleId      String?
+  /// Paid extra: in-frame motion (`shimmer` | `scanline` | `breathing-border`).
+  motionEffectId    String?
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
   robotDomains      JobRobotDomain[]
@@ -150,6 +156,9 @@ model PaidListing {
   targetJobSlug   String?
   /// True when checkout was an extend of an already-Featured listing.
   isExtension     Boolean           @default(false)
+  brandHighlightId String?
+  frameStyleId     String?
+  motionEffectId   String?
   paidAt          DateTime?
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
@@ -189,6 +198,9 @@ model FeaturedBoost {
   stripeSessionId String?  @unique
   paidListingId   String?  @unique
   paidListing     PaidListing? @relation(fields: [paidListingId], references: [id], onDelete: SetNull)
+  brandHighlightId String?
+  frameStyleId     String?
+  motionEffectId   String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 

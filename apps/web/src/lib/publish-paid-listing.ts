@@ -13,6 +13,7 @@ import {
   workplaceFromInput,
   type FeaturedListingInput,
 } from '@/lib/featured-listing';
+import { mergePresentationForFulfillment } from '@/lib/featured-extras';
 
 function uniqueSlug(base: string, existing: Set<string>): string {
   if (!existing.has(base)) return base;
@@ -39,6 +40,28 @@ export type PublishResult = {
   tier: 'featured';
   waitlisted: boolean;
 };
+
+function paidListingPresentation(
+  listing: {
+    brandHighlightId: string | null;
+    frameStyleId: string | null;
+    motionEffectId?: string | null;
+  },
+  existing?: {
+    brandHighlightId?: string | null;
+    frameStyleId?: string | null;
+    motionEffectId?: string | null;
+  } | null,
+) {
+  return mergePresentationForFulfillment(
+    {
+      brandHighlightId: listing.brandHighlightId,
+      frameStyleId: listing.frameStyleId,
+      motionEffectId: listing.motionEffectId ?? null,
+    },
+    existing,
+  );
+}
 
 function logPaidListingFulfilled(result: PublishResult & { paidListingId: string }) {
   console.log(
@@ -115,8 +138,15 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
     const now = new Date();
     const neonJob = await tx.job.findUnique({
       where: { id: listing.targetJobId },
-      select: { featuredUntil: true, featuredAt: true },
+      select: {
+        featuredUntil: true,
+        featuredAt: true,
+        brandHighlightId: true,
+        frameStyleId: true,
+        motionEffectId: true,
+      },
     });
+    const presentation = paidListingPresentation(listing, existingBoost ?? neonJob);
 
     const currentEnd =
       existingBoost?.featuredUntil && existingBoost.featuredUntil > now
@@ -138,6 +168,12 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
         jobId: listing.targetJobId,
         durationDays,
       });
+      await tx.job
+        .updateMany({
+          where: { id: listing.targetJobId },
+          data: presentation,
+        })
+        .catch(() => undefined);
       await tx.paidListing.update({
         where: { id: listing.id },
         data: { status: 'paid', paidAt: listing.paidAt ?? now },
@@ -175,6 +211,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           paidListingId: listing.id,
           title: listing.title,
           companyName: listing.companyName,
+          ...presentation,
         },
       });
       if (claimed.count === 0) {
@@ -211,6 +248,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           featuredUntil,
           stripeSessionId: listing.stripeSessionId,
           paidListingId: listing.id,
+          ...presentation,
         },
         update: {
           jobSlug,
@@ -220,6 +258,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           paidListingId: listing.id,
           title: listing.title,
           companyName: listing.companyName,
+          ...presentation,
         },
       });
     }
@@ -233,6 +272,7 @@ async function publishExistingJobBoost(paidListingId: string): Promise<PublishRe
           lastSeenAt: now,
           expiresAt: featuredUntil,
           isActive: true,
+          ...presentation,
         },
       })
       .catch(() => undefined);
@@ -414,6 +454,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
         isHidden: false,
         featuredAt: null,
         featuredUntil: null,
+        ...paidListingPresentation(listing),
       },
     });
   } catch {
@@ -445,6 +486,7 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
             featuredUntil,
             stripeSessionId: listing.stripeSessionId,
             paidListingId: listing.id,
+            ...paidListingPresentation(listing),
           },
           update: {
             jobSlug: job.slug,
@@ -454,11 +496,17 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
             paidListingId: listing.id,
             title: job.title,
             companyName: listing.companyName,
+            ...paidListingPresentation(listing),
           },
         });
         await tx.job.update({
           where: { id: job.id },
-          data: { featuredAt: now, featuredUntil, expiresAt: featuredUntil },
+          data: {
+            featuredAt: now,
+            featuredUntil,
+            expiresAt: featuredUntil,
+            ...paidListingPresentation(listing),
+          },
         });
       } else {
         await enqueueFeaturedWaitlist(tx, {
@@ -468,7 +516,12 @@ export async function publishPaidListing(paidListingId: string): Promise<Publish
         });
         await tx.job.update({
           where: { id: job.id },
-          data: { expiresAt: null, featuredAt: null, featuredUntil: null },
+          data: {
+            expiresAt: null,
+            featuredAt: null,
+            featuredUntil: null,
+            ...paidListingPresentation(listing),
+          },
         });
       }
 

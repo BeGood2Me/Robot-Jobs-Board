@@ -106,6 +106,9 @@ export async function promoteNextWaitlisted(): Promise<number> {
             featuredUntil,
             paidListingId: listing.id,
             stripeSessionId: listing.stripeSessionId,
+            brandHighlightId: listing.brandHighlightId,
+            frameStyleId: listing.frameStyleId,
+            motionEffectId: listing.motionEffectId,
           },
           update: {
             jobSlug,
@@ -115,6 +118,9 @@ export async function promoteNextWaitlisted(): Promise<number> {
             companyName,
             buyerEmail: listing.buyerEmail,
             paidListingId: listing.id,
+            brandHighlightId: listing.brandHighlightId,
+            frameStyleId: listing.frameStyleId,
+            motionEffectId: listing.motionEffectId,
           },
         });
 
@@ -128,6 +134,9 @@ export async function promoteNextWaitlisted(): Promise<number> {
                 expiresAt: featuredUntil,
                 lastSeenAt: now,
                 isActive: true,
+                brandHighlightId: listing.brandHighlightId,
+                frameStyleId: listing.frameStyleId,
+                motionEffectId: listing.motionEffectId,
               },
             })
             .catch(() => undefined);

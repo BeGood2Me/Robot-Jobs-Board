@@ -81,6 +81,9 @@ export type SnapshotJob = {
   featuredAt?: string | null;
   /** Paid Stripe/Neon Featured (default) vs snapshot-only partner/referral slots. */
   featuredSource?: 'paid' | 'partner' | null;
+  brandHighlightId?: string | null;
+  frameStyleId?: string | null;
+  motionEffectId?: string | null;
 };
 
 export type SnapshotGoneJob = {

@@ -15,7 +15,7 @@ export function FeaturedPlanPicker({ value, onChange, name = 'featuredPlan', ext
       <legend className="text-sm font-semibold">Featured duration</legend>
       <p className="text-xs text-muted">
         {extending
-          ? 'Adds time from today, or stacks onto your current Featured end date if still active.'
+          ? 'Pick 30, 60, or 90 days—added from today, or stacked onto your current Featured end date if still active. Presentation extras are billed separately below.'
           : 'Near the top of the board with daily rotation among concurrent Featured jobs.'}
       </p>
       <div className="grid gap-2 sm:grid-cols-3">

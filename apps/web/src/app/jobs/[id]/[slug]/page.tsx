@@ -172,6 +172,8 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]/[s
             jobId={job.id}
             jobTitle={job.title}
             companyName={job.company.name}
+            locationLine={facts[0] ?? job.locationRaw}
+            compensationLine={compensationLabel}
             alreadyFeatured={isPaidFeatured(job)}
           />
         </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Clock, MapPin } from '@phosphor-icons/react/ssr';
+import { FeaturedJobCardFrame } from '@/components/featured-job-card-frame';
 import { isJobFeatured, isPaidFeatured } from '@/lib/is-featured';
 import type { JobCardData } from '@/lib/jobs';
 import { formatCompensationDisplay } from '@/lib/compensation';
@@ -29,12 +30,13 @@ export function JobCard({ job }: { job: JobCardData }) {
     .filter(Boolean)
     .join(' \u00b7 ');
 
-  return (
-    <article
-      className={`rounded-2xl border bg-card p-6 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] md:hover:-translate-y-0.5 md:hover:border-accent/40 md:hover:shadow-[0_0_24px_rgba(94,234,212,0.08)] ${
-        paidFeatured ? 'border-accent/50' : 'border-line'
-      }`}
-    >
+  const hoverChrome =
+    'md:hover:-translate-y-0.5 md:hover:border-accent/40 md:hover:shadow-[0_0_24px_rgba(94,234,212,0.08)]';
+  /** Paid rows use frame chrome — skip outer hover shadow so we don't bleed into the next listing. */
+  const paidFeaturedHover = 'md:hover:-translate-y-0.5';
+
+  const inner = (
+    <>
       {featured ? <JobListingBadge job={job} /> : null}
 
       <div className={`flex flex-col gap-6 md:flex-row md:items-start md:gap-6 ${featured ? 'mt-3' : ''}`}>
@@ -77,6 +79,22 @@ export function JobCard({ job }: { job: JobCardData }) {
           <p className="font-mono text-xs text-muted md:text-right">{formatJobListedAt(job)}</p>
         </div>
       </div>
+    </>
+  );
+
+  if (paidFeatured) {
+    return (
+      <FeaturedJobCardFrame job={job} className={paidFeaturedHover}>
+        <article className="p-6">{inner}</article>
+      </FeaturedJobCardFrame>
+    );
+  }
+
+  return (
+    <article
+      className={`rounded-2xl border border-line bg-card p-6 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${hoverChrome}`}
+    >
+      {inner}
     </article>
   );
 }
