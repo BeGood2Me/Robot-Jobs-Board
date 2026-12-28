@@ -1,0 +1,43 @@
+name: ingest-watchdog
+
+on:
+  schedule:
+    # Escalate if the daily ingest missed — independent of ingest-jobs schedules.
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ingest-watchdog
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dispatch ingest when snapshot is stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STALE_HOURS: "22"
+        run: |
+          set -euo pipefail
+          if bash .github/scripts/ingest-stale-check.sh; then
+            echo "Snapshot is older than ${STALE_HOURS}h"
+          else
+            echo "Snapshot is fresh — watchdog idle"
+            exit 0
+          fi
+
+          if ! bash .github/scripts/ingest-active-runs.sh; then
+            echo "Ingest already running — watchdog idle"
+            exit 0
+          fi
+
+          echo "Dispatching ingest-jobs workflow"
+          gh workflow run ingest.yml --ref main -f force=true

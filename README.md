@@ -54,9 +54,9 @@ Run once locally:
 pnpm ingest:run
 ```
 
-Ingest for the **public site** does not use Neon. GitHub Actions runs `pnpm snapshot:export:feeds` (~1–2 min): it pulls employer ATS feeds (Greenhouse, Lever, Ashby, Workday, Workable) and commits `apps/web/public/snapshot/`.
+Ingest for the **public site** does not use Neon. GitHub Actions runs `pnpm snapshot:export:feeds` (often ~20–35 min with Workday pacing): it pulls employer ATS feeds (Greenhouse, Lever, Ashby, Workday, Workable) and force-pushes the `snapshot-data` branch.
 
-Vercel Cron (Hobby, once daily ~08:17 UTC) hits `GET /api/cron/ingest` with `CRON_SECRET` and dispatches that workflow for a **full** board rebuild (every company feed in one run). GitHub also schedules morning (~07:23 UTC) and evening (~19:53 UTC) backups; scheduled runs only skip if a snapshot was rebuilt in the last 2 hours (to avoid near-duplicate collisions).
+**Automation (daily):** Vercel Cron at **07:00 UTC** hits `GET /api/cron/ingest` with `CRON_SECRET` and dispatches the `ingest-jobs` workflow. GitHub **schedule** backups at **10:00** and **19:53 UTC** skip when the CDN snapshot is younger than 6h or another export is already running. **`ingest-watchdog`** (every 4h) dispatches ingest if the snapshot is older than ~22h. **`ingest-retry`** re-dispatches after a failed export while the board is still stale (rate-limited). Overlapping triggers **queue**; they do not cancel in-flight exports (60-minute job budget).
 
 Optional Neon ingest (`pnpm ingest:run`) is for admin/DB tooling when the database is available — it is not required for the live board.
 

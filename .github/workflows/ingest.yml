@@ -2,13 +2,16 @@ name: ingest-jobs
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Skip schedule freshness / concurrency gate (manual full rebuild)
+        type: boolean
+        default: false
   schedule:
     # Full board refresh (every seeded company in one export).
-    # Reliability: Vercel Cron (vercel.json, Hobby = 1/day) is the primary morning
-    # trigger; GitHub `schedule` is best-effort and can skip days.
-    # Times are UTC. 07:00 = 08:00 Ireland (IST). After clocks go back, bump to 08:00 UTC.
-    # 10:00 UTC catch-up runs only if the snapshot is stale (see freshness step).
-    - cron: "0 7 * * *"
+    # Primary trigger: Vercel Cron → GET /api/cron/ingest → workflow_dispatch (~07:00 UTC).
+    # GitHub schedules are backups only (no 07:00 cron — avoids doubling the morning run).
+    # 10:00 UTC catch-up after a missed morning; 19:53 UTC evening safety net.
     - cron: "0 10 * * *"
     - cron: "53 19 * * *"
   repository_dispatch:
@@ -16,55 +19,57 @@ on:
 
 concurrency:
   group: ingest-jobs
-  # Queue overlapping triggers (Vercel dispatch + delayed schedule cron) instead of killing a long export.
+  # Queue overlapping triggers instead of cancelling a long ATS export.
   cancel-in-progress: false
 
 permissions:
   contents: write
-  actions: write
+  actions: read
 
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    # Feed export often finishes in ~18m; slow ATS responses have hit the old 20m limit.
-    timeout-minutes: 40
+    # Workday retries + cold-start pauses can push exports past ~25m; keep headroom.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Skip schedule if snapshot was just rebuilt
-        id: freshness
-        if: github.event_name == 'schedule'
+      - name: Gate scheduled ingest (fresh snapshot / already running)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          CDN="https://raw.githubusercontent.com/BeGood2Me/Robot-Jobs-Board/snapshot-data/snapshot/manifest.json"
-          if curl -fsSL "$CDN" -o /tmp/manifest.json; then
-            AGE_HOURS=$(node -e "const m=require('/tmp/manifest.json'); console.log(((Date.now()-Date.parse(m.generatedAt))/36e5).toFixed(2))")
-            echo "Snapshot age: ${AGE_HOURS}h"
-            if node -e "const m=require('/tmp/manifest.json'); process.exit((Date.now()-Date.parse(m.generatedAt))/36e5 < 6 ? 0 : 1)"; then
-              echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "Snapshot just rebuilt (<6h) — skipping duplicate schedule"
-              exit 0
-            fi
-          else
-            echo "CDN manifest unavailable — running ingest"
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          echo "skip=false" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          bash .github/scripts/ingest-schedule-gate.sh
+
+      - name: Scheduled ingest skipped
+        if: steps.gate.outputs.skip == 'true'
+        run: echo "No work needed — ${{ steps.gate.outputs.reason }}"
 
       - uses: pnpm/action-setup@v4
-        if: steps.freshness.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true'
       - uses: actions/setup-node@v4
-        if: steps.freshness.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true'
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-        if: steps.freshness.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true'
       - run: pnpm db:generate
-        if: steps.freshness.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true'
 
       - name: Export snapshot from ATS feeds
         id: export
-        if: steps.freshness.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true'
+        timeout-minutes: 52
         env:
           NEXT_PUBLIC_SITE_URL: https://www.robotjobsboard.com
           NODE_ENV: production
@@ -88,7 +93,7 @@ jobs:
 
       - name: Publish snapshot to GitHub snapshot-data branch
         id: cdn
-        if: steps.freshness.outputs.skip != 'true' && steps.export.outputs.exported == 'true'
+        if: steps.gate.outputs.skip != 'true' && steps.export.outputs.exported == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -100,6 +105,7 @@ jobs:
           test -d "$SRC/bodies/shards"
           test -f "$SRC/bodies/shards/0.json.gz"
           GENERATED=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$SRC/manifest.json','utf8')).generatedAt)")
+          echo "generated_at=$GENERATED" >> "$GITHUB_OUTPUT"
 
           WORK=$(mktemp -d)
           cd "$WORK"
@@ -115,8 +121,28 @@ jobs:
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:snapshot-data
           echo "published=true" >> "$GITHUB_OUTPUT"
 
+      - name: Verify CDN manifest published
+        if: steps.gate.outputs.skip != 'true' && steps.cdn.outputs.published == 'true'
+        env:
+          EXPECTED: ${{ steps.cdn.outputs.generated_at }}
+        run: |
+          set -euo pipefail
+          CDN="https://raw.githubusercontent.com/BeGood2Me/Robot-Jobs-Board/snapshot-data/snapshot/manifest.json"
+          for attempt in 1 2 3 4 5 6 8 10; do
+            curl -fsSL "$CDN" -o /tmp/verify-manifest.json
+            ACTUAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/verify-manifest.json','utf8')).generatedAt)")
+            if [ "$ACTUAL" = "$EXPECTED" ]; then
+              echo "CDN manifest verified at ${ACTUAL}"
+              exit 0
+            fi
+            echo "CDN not yet updated (got ${ACTUAL}, want ${EXPECTED}); retry in ${attempt}s…"
+            sleep "$attempt"
+          done
+          echo "CDN manifest did not update — failing ingest so watchdog/retry can recover"
+          exit 1
+
       - name: Revalidate Next.js board cache
-        if: steps.freshness.outputs.skip != 'true' && steps.cdn.outputs.published == 'true'
+        if: steps.gate.outputs.skip != 'true' && steps.cdn.outputs.published == 'true'
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           # Optional: Vercel → Project → Settings → Deployment Protection → Protection Bypass for Automation

@@ -1,0 +1,76 @@
+name: ingest-retry
+
+on:
+  workflow_run:
+    workflows: [ingest-jobs]
+    types: [completed]
+
+concurrency:
+  group: ingest-retry
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip benign failures (schedule gate skip only)
+        id: need_retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          EXPORT=$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs" \
+            --jq '[.jobs[0].steps[] | select(.name=="Export snapshot from ATS feeds") | .conclusion][0] // ""')
+          GATE=$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs" \
+            --jq '[.jobs[0].steps[] | select(.name=="Gate scheduled ingest (fresh snapshot / already running)") | .conclusion][0] // ""')
+
+          if [ "$EXPORT" = "skipped" ] && [ "$GATE" = "success" ]; then
+            echo "Prior run was a deliberate schedule skip"
+            echo "retry=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "retry=true" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch recovery ingest (stale snapshot, rate-limited)
+        if: steps.need_retry.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STALE_HOURS: "8"
+        run: |
+          set -euo pipefail
+          if ! bash .github/scripts/ingest-stale-check.sh; then
+            echo "Snapshot already fresh — no retry"
+            exit 0
+          fi
+
+          FAILS=$(node -e "
+            const { execSync } = require('child_process');
+            const repo = process.env.GITHUB_REPOSITORY;
+            const raw = execSync(\`gh api /repos/\${repo}/actions/workflows/ingest.yml/runs?per_page=20\`, { encoding: 'utf8' });
+            const cutoff = Date.now() - 8 * 3600 * 1000;
+            const bad = JSON.parse(raw).workflow_runs.filter(
+              (r) => r.conclusion !== 'success' && Date.parse(r.created_at) > cutoff,
+            ).length;
+            console.log(bad);
+          ")
+          if [ "$FAILS" -ge 3 ]; then
+            echo "Ingest failures in the last 8h: ${FAILS} — check Actions; not auto-retrying"
+            exit 1
+          fi
+
+          if ! bash .github/scripts/ingest-active-runs.sh; then
+            echo "Ingest already running"
+            exit 0
+          fi
+
+          echo "Dispatching recovery ingest-jobs"
+          gh workflow run ingest.yml --ref main -f force=true
