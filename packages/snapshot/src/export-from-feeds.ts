@@ -17,6 +17,7 @@ import { isRobotRole, RuleBasedClassifier, capJobsPerCompany } from '@robot-jobs
 import { defaultSnapshotOutDir } from './export';
 import { buildCountryFacets } from './filter';
 import { loadPreviousBoard } from './load-previous-board';
+import { canonicalPublicSiteUrl } from './canonical-site-url';
 import { stableEntityId } from './stable-id';
 import type { PublicBoardSnapshot, SnapshotGoneJob, SnapshotJob, SnapshotJobBody } from './types';
 import { SNAPSHOT_BODIES_FILE, SNAPSHOT_JOBS_DIR } from './types';
@@ -492,7 +493,7 @@ export async function exportPublicSnapshotFromFeeds(options: {
   outDir: string;
   siteUrl: string;
 }): Promise<{ jobCount: number; generatedAt: string }> {
-  const site = options.siteUrl.replace(/\/$/, '');
+  const site = canonicalPublicSiteUrl(options.siteUrl);
   const previous = await loadPreviousBoard(options.outDir);
   const previousSlugById = new Map(
     (previous?.jobs ?? []).map((job) => [job.id, job.slug] as const),
@@ -760,12 +761,26 @@ export async function exportPublicSnapshotFromFeeds(options: {
   ];
   const companiesListed = stripBlockedCompanyRows(companies);
 
+  const slugRedirects: Record<string, { id: string; slug: string }> = {};
+  for (const job of jobs) {
+    const prevSlug = previousSlugById.get(job.id);
+    if (prevSlug && prevSlug !== job.slug) {
+      slugRedirects[prevSlug] = { id: job.id, slug: job.slug };
+    }
+  }
+  for (const [from, target] of Object.entries(previous?.slugRedirects ?? {})) {
+    if (slugRedirects[from]) continue;
+    const stillActive = jobs.some((job) => job.id === target.id && job.slug === target.slug);
+    if (stillActive) slugRedirects[from] = target;
+  }
+
   const snapshot: PublicBoardSnapshot = {
     version: 1,
     generatedAt: new Date().toISOString(),
     siteUrl: site,
     jobs,
     goneJobs: buildGoneJobs(previous, jobs, retainedCompanySlugs),
+    slugRedirects: Object.keys(slugRedirects).length ? slugRedirects : undefined,
     companies: companiesListed,
     domains: taxonomy.domains.map((domain) => ({
       ...domain,

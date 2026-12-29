@@ -93,12 +93,19 @@ export type SnapshotGoneJob = {
   company: { name: string; slug: string };
 };
 
+export type SnapshotSlugRedirect = {
+  id: string;
+  slug: string;
+};
+
 export type PublicBoardSnapshot = {
   version: 1;
   generatedAt: string;
   siteUrl: string;
   jobs: SnapshotJob[];
   goneJobs: SnapshotGoneJob[];
+  /** Previous slugs for the same job id — keeps /jobs/{old-slug} URLs on 301. */
+  slugRedirects?: Record<string, SnapshotSlugRedirect>;
   companies: SnapshotCompany[];
   domains: SnapshotDomain[];
   tags: SnapshotTag[];

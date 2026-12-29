@@ -174,11 +174,11 @@ Public JSON used by the server: `/api/jobs`, `/api/jobs/[id]`, `/api/companies`,
 
 ### Google Search Console
 
-1. Deploy with a real `NEXT_PUBLIC_SITE_URL`.
-2. Add the domain in Search Console.
-3. Submit `https://YOUR_DOMAIN/sitemap.xml`.
-4. Confirm `robots.txt` allow rules and the sitemap index.
-5. Request indexing on a few job and category URLs after the first ingest.
+1. Deploy with `NEXT_PUBLIC_SITE_URL=https://www.robotjobsboard.com` (www canonical; apex redirects in `next.config.ts`).
+2. Add the domain property in Search Console and submit `https://www.robotjobsboard.com/sitemap.xml`.
+3. Job pages emit `JobPosting` JSON-LD (`apps/web/src/lib/jsonld.ts`) with salary/postcode parsing in `job-posting-schema.ts`.
+4. Closed ATS roles leave the board via daily ingest; `goneJobs` + company-page 301s avoid 404s; slug changes are tracked in snapshot `slugRedirects`.
+5. After deploy, use **Enhancements → Job postings** for site-wide warnings; URL Inspection samples individual roles.
 
 Removed jobs are deleted from the database and return 404. Category pages with fewer than 5 active jobs also send `noindex`.
 

@@ -31,7 +31,7 @@ function sitemapHasUrls(xml: string): boolean {
 async function urlsFromBoardSnapshot(): Promise<string[]> {
   const board = await loadPublicSnapshot();
   if (!board?.jobs?.length) return [];
-  const site = (board.siteUrl || getSiteUrl()).replace(/\/$/, '');
+  const site = getSiteUrl();
   return board.jobs
     .filter((job) => job.isActive && !job.isHidden)
     .map((job) => `${site}/jobs/${job.id}/${job.slug}`);

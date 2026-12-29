@@ -6,8 +6,24 @@ export const PAGE_SIZE = 10;
  *  Ingest also calls /api/revalidate to bust the Data Cache immediately. */
 export const PUBLIC_REVALIDATE_SECONDS = 86400;
 
+/** Canonical origin for sitemaps, JobPosting JSON-LD, and Open Graph (always www in production). */
 export function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+  try {
+    const url = new URL(raw);
+    if (url.hostname === 'robotjobsboard.com') {
+      url.hostname = 'www.robotjobsboard.com';
+      url.protocol = 'https:';
+      return url.origin;
+    }
+    return url.origin;
+  } catch {
+    return raw;
+  }
+}
+
+export function slugsEqual(a: string, b: string): boolean {
+  return a.toLowerCase() === b.toLowerCase();
 }
 
 export function slugify(input: string, maxLength = 80): string {

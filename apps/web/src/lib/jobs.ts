@@ -5,6 +5,8 @@ import {
   relatedJobsFromSnapshot,
   searchJobsFromSnapshot,
   sortJobsNewest,
+  type PublicBoardSnapshot,
+  type SnapshotSlugRedirect,
 } from '@robot-jobs-board/snapshot';
 import { unstable_cache, unstable_noStore as noStore } from 'next/cache';
 import { cache } from 'react';
@@ -17,7 +19,7 @@ import {
 } from './featured-overlay';
 import { type JobFilters } from './job-filter-utils';
 import { loadJobBody, loadPublicSnapshot } from './snapshot/load';
-import { PAGE_SIZE, PUBLIC_REVALIDATE_SECONDS } from './site';
+import { PAGE_SIZE, PUBLIC_REVALIDATE_SECONDS, slugsEqual } from './site';
 
 export type { JobFilters } from './job-filter-utils';
 export { countActiveFilters, filtersFromSearchParams, jobBoardHref } from './job-filter-utils';
@@ -494,6 +496,14 @@ function jobRecency(job: { postedAt?: string | Date | null; createdAt?: string |
 }
 
 /** Prefer newest when multiple jobs share a slug (common across employers). */
+function lookupSlugRedirect(snapshot: PublicBoardSnapshot, slug: string): SnapshotSlugRedirect | null {
+  const map = snapshot.slugRedirects;
+  if (!map) return null;
+  if (map[slug]) return map[slug];
+  const key = Object.keys(map).find((candidate) => slugsEqual(candidate, slug));
+  return key ? (map[key] ?? null) : null;
+}
+
 function pickNewestJob<T extends { postedAt?: string | Date | null; createdAt?: string | Date | null }>(
   jobs: T[],
 ): T | null {
@@ -541,13 +551,19 @@ export const getJobById = cache(async (id: string, slug?: string) => {
   if (snapshot) {
     let job = snapshot.jobs.find((item) => item.id === id) ?? null;
     if (!job && slug) {
-      job = pickNewestJob(snapshot.jobs.filter((item) => item.slug === slug));
+      job = pickNewestJob(snapshot.jobs.filter((item) => slugsEqual(item.slug, slug)));
+      if (!job) {
+        const redirected = lookupSlugRedirect(snapshot, slug);
+        if (redirected) {
+          job = snapshot.jobs.find((item) => item.id === redirected.id) ?? null;
+        }
+      }
     }
     const overlay = await loadFeaturedOverlay();
     if (!job) {
       const featured =
         overlay.jobs.find((item) => item.id === id) ??
-        (slug ? pickNewestJob(overlay.jobs.filter((item) => item.slug === slug)) : null);
+        (slug ? pickNewestJob(overlay.jobs.filter((item) => slugsEqual(item.slug, slug))) : null);
       if (featured) return hydrateSnapshotJob(featured);
       return null;
     }
@@ -564,10 +580,17 @@ export const getJobById = cache(async (id: string, slug?: string) => {
 export const getJobBySlug = cache(async (slug: string): Promise<{ id: string; slug: string } | null> => {
   const snapshot = await loadPublicSnapshot();
   if (snapshot) {
-    const job = pickNewestJob(snapshot.jobs.filter((item) => item.slug === slug));
+    const redirected = lookupSlugRedirect(snapshot, slug);
+    if (redirected) {
+      const target =
+        snapshot.jobs.find((item) => item.id === redirected.id && slugsEqual(item.slug, redirected.slug)) ??
+        redirected;
+      return { id: target.id, slug: target.slug };
+    }
+    const job = pickNewestJob(snapshot.jobs.filter((item) => slugsEqual(item.slug, slug)));
     if (job) return { id: job.id, slug: job.slug };
     const overlay = await loadFeaturedOverlay();
-    const fromFeatured = pickNewestJob(overlay.jobs.filter((item) => item.slug === slug));
+    const fromFeatured = pickNewestJob(overlay.jobs.filter((item) => slugsEqual(item.slug, slug)));
     if (fromFeatured) return { id: fromFeatured.id, slug: fromFeatured.slug };
     return null;
   }
@@ -599,7 +622,7 @@ export const getGoneJobById = cache(async (id: string): Promise<GoneJob | null> 
 export const getGoneJobBySlug = cache(async (slug: string): Promise<GoneJob | null> => {
   const snapshot = await loadPublicSnapshot();
   if (snapshot?.goneJobs?.length) {
-    const matches = snapshot.goneJobs.filter((item) => item.slug === slug);
+    const matches = snapshot.goneJobs.filter((item) => slugsEqual(item.slug, slug));
     if (matches.length) return matches[0]!;
   }
 

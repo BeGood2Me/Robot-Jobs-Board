@@ -1,4 +1,5 @@
 import type { JobWithRelations } from './jobs';
+import { extractPostalCode, parseCompensationBaseSalary } from './job-posting-schema';
 import { companyPageTitle } from './seo';
 import { PAGE_SIZE, getSiteUrl } from './site';
 
@@ -17,90 +18,6 @@ function asDate(value: Date | string | null | undefined): Date | null {
 
 function asDateRequired(value: Date | string | null | undefined, fallback = new Date()): Date {
   return asDate(value) ?? fallback;
-}
-
-function normalizeMoneyNumber(raw: string): number | null {
-  // Supports:
-  // - 120000
-  // - 120,000
-  // - 120k / 120 K
-  // - 120.5k
-  const trimmed = raw.trim().toLowerCase();
-  const isK = trimmed.endsWith('k');
-  const num = trimmed.replace(/,/g, '').replace(/k$/, '').trim();
-  const parsed = Number(num);
-  if (!Number.isFinite(parsed)) return null;
-  return isK ? parsed * 1000 : parsed;
-}
-
-function parseCompensationBaseSalary(text?: string | null): {
-  currency: string;
-  value: number;
-  unitText?: string;
-} | null {
-  if (!text) return null;
-
-  const lower = text.toLowerCase();
-
-  const currency =
-    lower.includes('usd') || text.includes('$')
-      ? 'USD'
-      : lower.includes('gbp') || text.includes('£')
-        ? 'GBP'
-        : lower.includes('eur') || text.includes('€')
-          ? 'EUR'
-          : 'USD';
-
-  // Infer whether it's annual/monthly/hourly-ish.
-  let unitText: string | undefined;
-  if (/(hour|hr)\b/.test(lower)) unitText = 'HOUR';
-  else if (/(month|mo)\b/.test(lower)) unitText = 'MONTH';
-  else if (/\bweek\b/.test(lower)) unitText = 'WEEK';
-  else unitText = 'YEAR';
-
-  // Range first: "100k - 130k", "100000–130000", "100000 to 130000"
-  const rangeMatch = lower.match(
-    /([$£€]?\s*\d+(?:[.,]\d+)?\s*k?)\s*(?:-|–|to)\s*([$£€]?\s*\d+(?:[.,]\d+)?\s*k?)/i,
-  );
-
-  const singleMatch = !rangeMatch ? lower.match(/([$£€]?\s*\d+(?:[.,]\d+)?\s*k?)/i) : null;
-
-  const numberMatch = rangeMatch ? rangeMatch[1] : singleMatch?.[1];
-  if (!numberMatch) return null;
-
-  // Strip any currency symbols from the captured value.
-  const cleaned = numberMatch.replace(/[$£€]/g, '').trim();
-  const value = normalizeMoneyNumber(cleaned);
-  if (value == null) return null;
-
-  return { currency, value, unitText };
-}
-
-function extractPostalCode(locationRaw?: string | null): string | undefined {
-  if (!locationRaw) return undefined;
-  // US ZIP / ZIP+4
-  const usMatch = locationRaw.match(/\b(\d{5})(?:-\d{4})?\b/);
-  if (usMatch?.[1]) return usMatch[1];
-
-  // UK postcode (very common pattern)
-  // Examples: SW1A 1AA, M1 1AE, W1A 0AX
-  const ukMatch = locationRaw.match(/\b([A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})\b/i);
-  if (ukMatch?.[1]) return ukMatch[1].replace(/\s+/g, '').toUpperCase();
-
-  // Canada postal code
-  // Examples: K1A0B1, K1A 0B1
-  const caMatch = locationRaw.match(/\b([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTVXY]\s?\d[ABCEGHJ-NPRSTVXY]\d?)\b/i);
-  if (caMatch?.[1]) return caMatch[1].replace(/\s+/g, '').toUpperCase();
-
-  // Best-effort: last token with at least one digit
-  const tokens = locationRaw
-    .split(/[,|]/g)
-    .map((t) => t.trim())
-    .filter(Boolean);
-  const last = tokens[tokens.length - 1];
-  if (last && /\d/.test(last) && last.length <= 12) return last;
-
-  return undefined;
 }
 
 function extractStreetAddress(locationRaw?: string | null): string | undefined {
@@ -391,16 +308,29 @@ export function jobPostingJsonLd(job: JobWithRelations) {
   const validThrough = expiresAt ?? addDays(postedAt ?? createdAt, 30);
   data.validThrough = validThrough.toISOString();
 
-  const baseSalary = parseCompensationBaseSalary(job.compensationText);
-  if (baseSalary && baseSalary.value > 0) {
+  const baseSalary = parseCompensationBaseSalary(job.compensationText, {
+    country: job.country,
+    descriptionPlain: job.descriptionPlain,
+    descriptionHtml: job.descriptionHtml,
+  });
+  if (baseSalary) {
+    const value =
+      'minValue' in baseSalary && baseSalary.minValue != null
+        ? {
+            '@type': 'QuantitativeValue',
+            minValue: baseSalary.minValue,
+            maxValue: baseSalary.maxValue,
+            unitText: baseSalary.unitText,
+          }
+        : {
+            '@type': 'QuantitativeValue',
+            value: baseSalary.value,
+            unitText: baseSalary.unitText,
+          };
     data.baseSalary = {
       '@type': 'MonetaryAmount',
       currency: baseSalary.currency,
-      value: {
-        '@type': 'QuantitativeValue',
-        value: baseSalary.value,
-        unitText: baseSalary.unitText,
-      },
+      value,
     };
   }
 
@@ -417,7 +347,12 @@ export function jobPostingJsonLd(job: JobWithRelations) {
     // Prefer a real street; otherwise use locality/region so GSC does not flag missing streetAddress.
     const streetAddress =
       extractStreetAddress(job.locationRaw) ?? addressLocality ?? region;
-    const postalCode = extractPostalCode(job.locationRaw);
+    const postalCode = extractPostalCode(job.locationRaw, {
+      country: job.country,
+      city: job.city,
+      descriptionPlain: job.descriptionPlain,
+      descriptionHtml: job.descriptionHtml,
+    });
     data.jobLocation = {
       '@type': 'Place',
       address: {
