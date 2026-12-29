@@ -1,60 +1,53 @@
 ---
 title: "Robotics hiring in Q1 2027: what job posts show now"
 slug: "robotics-hiring-q1-2027-what-job-posts-show"
-description: "A December 2026 read of live robotics job posts ahead of Q1 2027: posting volume, 2027-dated roles, geography, remote share, and domains hiring — from ATS data, not surveys."
+description: "What live robotics job posts show ahead of Q1 2027 — posting volume, 2027-dated roles, geography, remote share, and domains hiring — from ATS data, updated as the board refreshes."
 publishedAt: "2026-12-29"
 updatedAt: "2026-12-29"
-tags: ["market", "hiring", "2027"]
+tags: ["market", "hiring", "2027", "hiring-quarterly"]
 audience: "market"
-faqs:
-  - question: "Is robotics hiring slowing or growing in early 2027?"
-    answer: "Job posts are a lagging, incomplete signal. On Robot Jobs Board’s 29 December 2026 snapshot, about half of active listings had a posted date within the prior 90 days, which suggests steady employer refresh into winter — but it is not a macro economic forecast."
-  - question: "What robotics roles are employers hiring for in Q1 2027?"
-    answer: "Warehouse AMR, field and drone autonomy, industrial applications, and humanoid R&D all appear in live posts. Q1 calendars often emphasize co-ops, field deployment, and production engineering rather than only research titles."
-  - question: "Which countries post the most robotics jobs?"
-    answer: "On the late-December 2026 snapshot, the United States dominated listed country tags, followed by Germany, Switzerland, and the United Kingdom. Many feeds omit country metadata, so treat counts as directional."
-  - question: "Are robotics internships part of Q1 hiring?"
-    answer: "Yes. On the same snapshot, 146 active titles matched intern, co-op, apprenticeship, or placement language, and 134 titles mentioned 2027 program dates. See the companion piece on what those posts disclose about pay."
 ---
 
-**For journalists:** Robot Jobs Board tracks live robotics-classified roles from employer ATS feeds (daily snapshot). This piece summarizes the board as of **29 December 2026** ahead of **Q1 2027** recruiting. For updated tables or company shortlists, email **hello@robotjobsboard.com**.
+**For journalists:** Robot Jobs Board tracks live robotics-classified roles from employer ATS feeds (daily snapshot). This piece summarizes the board ahead of **Q1 2027** recruiting. For updated tables or company shortlists, email **hello@robotjobsboard.com**.
 
-*By Sean Dempsey, [Robot Jobs Board](https://www.robotjobsboard.com/) · Snapshot date: 29 December 2026*
+*By Sean Dempsey, [Robot Jobs Board](https://www.robotjobsboard.com/)*
 
 Q1 is when career pages reboot after holiday slowdowns: co-op requisitions, field deployment hiring, and “Summer 2027” programs appear while headlines still argue about humanoids. This guide is a factual read of **what employers are publishing** on public careers feeds — original analysis tied to verifiable listings, not a macro forecast.
 
-## Snapshot at a glance (29 Dec 2026)
+<HiringQuarterSeries />
 
-- **2,304** active robotics-classified listings on the board  
-- **~1,099** with a posted date in the prior **90 days** (when the ATS supplied `postedAt`)  
-- **134** titles mentioning **2027** program dates (summer intern, co-op, start year, and similar)  
-- **144** roles flagged **remote** (hardware-heavy boards still skew on-site)  
-- **146** titles matching **intern, co-op, apprenticeship, or placement** (same definition as the [intern pay disclosure](/guides/robotics-intern-pay-what-job-posts-show-2027) piece)
+## Snapshot at a glance
+
+- **<Stat field="activeRoleCount" />** active robotics-classified listings on the board  
+- **<Stat field="postedLast90Days" />** with a posted date in the prior **90 days** (when the ATS supplied `postedAt`)  
+- **<Stat field="titlesMentioning2027" />** titles mentioning **2027** program dates (summer intern, co-op, start year, and similar)  
+- **<Stat field="remoteCount" />** roles flagged **remote** (hardware-heavy boards still skew on-site)  
+- **<Stat field="internSampleCount" />** titles matching **intern, co-op, apprenticeship, or placement** (same definition as the [intern pay disclosure](/guides/robotics-intern-pay-what-job-posts-show-2027) piece)
 
 **Geography (country tag on listing):**
 
-- **United States** — 1,647  
-- **Germany** — 183  
+- **United States** — <Stat field="usCountryCount" />  
+- **Germany** — <Stat field="germanyCountryCount" />  
 - **Switzerland**, **United Kingdom**, **Canada** — smaller but steady  
-- **Unknown / missing tag** — 379 (feeds omit location metadata)
+- **Unknown / missing tag** — <Stat field="unknownCountryCount" /> (feeds omit location metadata)
 
 Browse live hubs: [United States robotics jobs](/locations/united-states-robotics-jobs), [Germany](/locations/germany-robotics-jobs), and [remote robotics jobs](/locations/remote-robotics-jobs).
 
 ## What Q1 hiring looks like in robotics (without hype)
 
-**1. Calendar hiring beats “stealth” hiring.** Defense-adjacent and autonomy employers often publish **dated programs** (Summer 2027, January 2027 co-op) in **Q4–Q1**, not in June. On the December snapshot, more than a hundred roles already reference **2027** start dates.
+**1. Calendar hiring beats “stealth” hiring.** Defense-adjacent and autonomy employers often publish **dated programs** (Summer 2027, January 2027 co-op) in **Q4–Q1**, not in June. On the latest snapshot, more than a hundred roles already reference **2027** start dates.
 
 **2. Warehouse AMR vs. humanoid is not a single market.** AMR and industrial postings still hire volume roles: deployment, applications engineering, reliability. Humanoid labs hire smaller teams with heavier software bars. Compare [AMR jobs](/robots/amr-jobs) and [humanoid jobs](/robots/humanoid-jobs) side by side instead of blending them in one “robotics up” narrative.
 
-**3. Remote is real but narrow.** Remote-tagged roles are a small share of the snapshot, often for **fleet software, tools, or ML platforms**. Commissioning, data collection, and lab work remain on-site. [Remote robotics jobs](/locations/remote-robotics-jobs) is the filter that matches how we tag listings.
+**3. Remote is real but narrow.** Remote-tagged roles are a small share of the board, often for **fleet software, tools, or ML platforms**. Commissioning, data collection, and lab work remain on-site. [Remote robotics jobs](/locations/remote-robotics-jobs) is the filter that matches how we tag listings.
 
-**4. Skills in text still center C++, Python, Linux.** The taxonomy read in [skills from live posts](/guides/robotics-skills-trending-from-job-posts) held into late December: middleware varies by company, but those three remain the default spine.
+**4. Skills in text still center C++, Python, Linux.** The taxonomy read in [skills from live posts](/guides/robotics-skills-trending-from-job-posts) held into recent refreshes: middleware varies by company, but those three remain the default spine.
 
 ## For employers, clubs, and readers sharing listings
 
 Companies can [post or feature a role](/post-a-job). Robotics clubs and blogs can use the [RSS feeds](/rss) or the [embeddable jobs widget](/embed) — same snapshot data as the main board.
 
-## More on this snapshot
+## More on this board
 
 - [What intern posts disclose about pay](/guides/robotics-intern-pay-what-job-posts-show-2027)  
 - [Robotics skills in live job posts](/guides/robotics-skills-trending-from-job-posts)  
