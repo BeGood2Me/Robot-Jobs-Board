@@ -16,11 +16,14 @@ Run weekly after the board ingest deploys. Prefer hub URLs (homepage, /companies
    - University robotics club career pages: embed widget (https://www.robotjobsboard.com/embed).
    - Niche job/tool directories that accept aggregators (only reputable ones).
 
-2b) Journalist platforms (Qwoted, Featured.com, HARO-style)
-   - Pitch data-led guides (not sales copy): intern pay disclosure, Q1 hiring calendar.
+2b) Journalist platforms (Qwoted, Featured.com, HARO-style) — pitch notes (not on-site copy)
+   - Guides to link: intern disclosure + Q1 hiring (URLs below).
+   - Angles: ~10% intern posts show pay; 2027 programs live pre-New Year; US/DE concentration;
+     remote narrow vs humanoid/AMR; AI title vs robot/sim work in JD text.
+   - Future guide ideas: new-grad pay disclosure; Q4 refresh leaders; EU vs US volume; field tech hiring.
    - https://www.robotjobsboard.com/guides/robotics-intern-pay-what-job-posts-show-2027
    - https://www.robotjobsboard.com/guides/robotics-hiring-q1-2027-what-job-posts-show
-   - Offer refreshed counts + hello@robotjobsboard.com for follow-up quotes.
+   - hello@robotjobsboard.com for refreshed counts.
 
 3) After posting
    - Note the URL and date here or in your notes.
