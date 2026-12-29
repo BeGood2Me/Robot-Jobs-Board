@@ -274,7 +274,28 @@ function jobDescriptionForSchema(job: {
   return fallback.slice(0, 5000);
 }
 
-export function jobPostingJsonLd(job: JobWithRelations) {
+function resolveAddressCountry(job: {
+  country?: string | null;
+  locationRaw?: string | null;
+  region?: string | null;
+}): string {
+  const stored = job.country?.trim();
+  if (stored) return stored;
+  const hay = `${job.locationRaw ?? ''} ${job.region ?? ''}`.toLowerCase();
+  if (/\b(uk|united kingdom|great britain|england)\b/.test(hay)) return 'United Kingdom';
+  if (/\b(canada)\b/.test(hay)) return 'Canada';
+  if (/\b(australia)\b/.test(hay)) return 'Australia';
+  if (/\b(germany|deutschland)\b/.test(hay)) return 'Germany';
+  if (/\b(france)\b/.test(hay)) return 'France';
+  return 'United States';
+}
+
+export function jobPostingJsonLd(
+  job: JobWithRelations,
+  options?: {
+    postalCode?: string | null;
+  },
+) {
   const site = getSiteUrl();
   const jobUrl = `${site}/jobs/${job.id}/${job.slug}`;
   const companyUrl = `${site}/companies/${job.company.slug}`;
@@ -349,13 +370,15 @@ export function jobPostingJsonLd(job: JobWithRelations) {
     // Prefer a real street; otherwise use locality/region so GSC does not flag missing streetAddress.
     const streetAddress =
       extractStreetAddress(job.locationRaw) ?? addressLocality ?? region;
-    const postalCode = extractPostalCode(job.locationRaw, {
-      country: job.country,
-      city: job.city,
-      region: job.region,
-      descriptionPlain: job.descriptionPlain,
-      descriptionHtml: job.descriptionHtml,
-    });
+    const postalCode =
+      options?.postalCode?.trim() ||
+      extractPostalCode(job.locationRaw, {
+        country: job.country ?? resolveAddressCountry(job),
+        city: job.city,
+        region: job.region,
+        descriptionPlain: job.descriptionPlain,
+        descriptionHtml: job.descriptionHtml,
+      });
     data.jobLocation = {
       '@type': 'Place',
       address: {
@@ -364,7 +387,7 @@ export function jobPostingJsonLd(job: JobWithRelations) {
         ...(postalCode ? { postalCode } : {}),
         addressLocality,
         addressRegion: region,
-        addressCountry: job.country?.trim() || 'US',
+        addressCountry: resolveAddressCountry(job),
       },
     };
   }

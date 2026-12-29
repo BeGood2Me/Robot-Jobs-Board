@@ -6,6 +6,7 @@ import { ApplyNowLink } from '@/components/apply-now-link';
 import { FeatureJobButton } from '@/components/feature-job-button';
 import { JobCard } from '@/components/job-card';
 import { jobPostingJsonLd } from '@/lib/jsonld';
+import { resolveJobPostingPostalCode } from '@/lib/job-posting-postal';
 import { getJobById, getGoneJobById, getGoneJobBySlug, relatedJobs } from '@/lib/jobs';
 import { sanitizeJobHtml } from '@/lib/sanitize';
 import { formatCompensationDisplay } from '@/lib/compensation';
@@ -95,10 +96,14 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]/[s
     employmentLabel(job.employmentType),
     job.department,
   ].filter(Boolean);
+  const postalCode = await resolveJobPostingPostalCode(job);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd(job)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd(job, { postalCode })) }}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap gap-2">
           <li>
