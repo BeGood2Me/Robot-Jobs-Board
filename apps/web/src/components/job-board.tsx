@@ -13,7 +13,7 @@ import {
   jobBoardHref,
   searchJobs,
 } from '@/lib/jobs';
-import { homePageJsonLd } from '@/lib/jsonld';
+import { homeJobListJsonLd, homePageJsonLd } from '@/lib/jsonld';
 import { getHomeEmployerPromo } from '@/lib/home-employer-promo';
 import { HomeEmployerPromoAd } from '@/components/home-employer-promo-ad';
 import { PAGE_SIZE } from '@/lib/site';
@@ -47,6 +47,12 @@ export async function JobBoard({
   return (
     <div className="mx-auto max-w-6xl px-6 pt-8 pb-32 md:pt-16 md:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageJsonLd()) }} />
+      {jobs.length ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJobListJsonLd(jobs)) }}
+        />
+      ) : null}
       <div className="lg:flex lg:items-start lg:justify-between lg:gap-8">
         <div className="min-w-0">
           <h1 className="max-w-[680px] bg-gradient-to-r from-black to-[#666666] bg-clip-text text-3xl font-semibold text-balance text-transparent md:text-5xl dark:from-white dark:to-[#9B9B9B]">

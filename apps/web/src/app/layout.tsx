@@ -7,6 +7,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { JobPathViewTracker } from '@/components/job-path-view-tracker';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteNav } from '@/components/site-nav';
+import { getSiteUrl } from '@/lib/site';
 import './globals.css';
 
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? 'G-6H8HLRSJ6J';
@@ -44,12 +45,22 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const hdrs = await headers();
   const embedChrome = hdrs.get('x-embed-chrome') === '1';
 
+  const siteUrl = getSiteUrl();
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${embedChrome ? '' : 'dark'} h-full`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href={`${siteUrl.replace(/\/$/, '')}/llms.txt`}
+          title="Robot Jobs Board — summary for AI and LLM crawlers"
+        />
+      </head>
       <body
         className={
           embedChrome

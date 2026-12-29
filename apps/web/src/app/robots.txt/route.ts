@@ -65,6 +65,7 @@ Disallow: /
 
 Sitemap: ${site}/sitemap.xml
 
+# LLM / AI crawler summary: ${site}/llms.txt
 # RSS index: ${site}/rss
 `;
   return new Response(body, {

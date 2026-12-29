@@ -441,6 +441,24 @@ export function blogArticleJsonLd(post: {
   };
 }
 
+export function homeJobListJsonLd(
+  jobs: Array<{ id: string; slug: string; title: string; company: { name: string } }>,
+) {
+  const site = getSiteUrl();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    url: site,
+    numberOfItems: jobs.length,
+    itemListElement: jobs.map((job, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${site}/jobs/${job.id}/${job.slug}`,
+      name: `${job.title} — ${job.company.name}`,
+    })),
+  };
+}
+
 export function homePageJsonLd() {
   const site = getSiteUrl();
   return {
