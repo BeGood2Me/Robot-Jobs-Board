@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
@@ -39,25 +40,40 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const hdrs = await headers();
+  const embedChrome = hdrs.get('x-embed-chrome') === '1';
+
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} dark h-full`}>
-      <body className="flex min-h-full flex-col overflow-x-clip bg-background font-sans text-foreground antialiased">
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
-        >
-          Skip to content
-        </a>
-        <SiteNav />
-        <main id="content" className="relative z-0 flex-1">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${embedChrome ? '' : 'dark'} h-full`}
+    >
+      <body
+        className={
+          embedChrome
+            ? 'bg-transparent font-sans text-foreground antialiased'
+            : 'flex min-h-full flex-col overflow-x-clip bg-background font-sans text-foreground antialiased'
+        }
+      >
+        {!embedChrome ? (
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
+          >
+            Skip to content
+          </a>
+        ) : null}
+        {!embedChrome ? <SiteNav /> : null}
+        <main id="content" className={embedChrome ? 'min-h-0' : 'relative z-0 flex-1'}>
           {children}
         </main>
-        <SiteFooter />
-        <JobPathViewTracker />
-        <Analytics />
-        <SpeedInsights />
-        <GoogleAnalytics gaId={gaId} />
+        {!embedChrome ? <SiteFooter /> : null}
+        {!embedChrome ? <JobPathViewTracker /> : null}
+        {!embedChrome ? <Analytics /> : null}
+        {!embedChrome ? <SpeedInsights /> : null}
+        {!embedChrome ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

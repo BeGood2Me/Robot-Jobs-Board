@@ -13,8 +13,14 @@ Run weekly after the board ingest deploys. Prefer hub URLs (homepage, /companies
 
 2) Niche links (1–2 solid placements beat mass directories)
    - Robotics Discord / Slack career channels: pin or post the US + remote hubs.
-   - University robotics club career pages: offer a "live robotics jobs" link.
+   - University robotics club career pages: embed widget (https://www.robotjobsboard.com/embed).
    - Niche job/tool directories that accept aggregators (only reputable ones).
+
+2b) Journalist platforms (Qwoted, Featured.com, HARO-style)
+   - Pitch data-led guides (not sales copy): intern pay disclosure, Q1 hiring calendar.
+   - https://www.robotjobsboard.com/guides/robotics-intern-pay-what-job-posts-show-2027
+   - https://www.robotjobsboard.com/guides/robotics-hiring-q1-2027-what-job-posts-show
+   - Offer refreshed counts + hello@robotjobsboard.com for follow-up quotes.
 
 3) After posting
    - Note the URL and date here or in your notes.
