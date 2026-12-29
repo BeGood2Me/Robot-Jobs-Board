@@ -17,24 +17,25 @@ export function featuredAvailabilityBannerText(
   featuredDurationDays: number,
 ): { title: string; body?: string } {
   if (!slots.full) {
+    const spotWord = slots.available === 1 ? 'spot' : 'spots';
     return {
-      title: `${slots.available} of ${slots.cap} homepage Featured pins available now.`,
+      title: `Only ${slots.available} Featured ${spotWord} left`,
     };
   }
 
   const queue =
     slots.waitlistCount > 0
-      ? `${slots.waitlistCount} compan${slots.waitlistCount === 1 ? 'y is' : 'ies are'} ahead in line (paid first, served first).`
-      : 'You’ll be first in line for the next pin.';
+      ? `${slots.waitlistCount} ${slots.waitlistCount === 1 ? 'company' : 'companies'} ahead of you in line (paid first, served first).`
+      : 'You’ll be first in line for the next spot.';
 
   const timing =
     slots.nextSlotOpensInDays != null
-      ? `The next pin may open in about ${slots.nextSlotOpensInDays} day${slots.nextSlotOpensInDays === 1 ? '' : 's'} (when an active Featured posting ends).`
-      : 'Pins open as current Featured postings end.';
+      ? `Next spot may open in about ${slots.nextSlotOpensInDays} day${slots.nextSlotOpensInDays === 1 ? '' : 's'} when a Featured posting ends.`
+      : 'Spots open when current Featured postings end.';
 
   return {
-    title: `All ${slots.cap} homepage pins are in use.`,
-    body: `Pay Featured — your job goes live on the board immediately in the main feed. ${queue} ${timing} Your ${featuredDurationDays}-day pin starts when you’re promoted, not when you pay.`,
+    title: 'No Featured spots left',
+    body: `Your listing goes live in the main feed right after payment. ${queue} ${timing} Your ${featuredDurationDays}-day Featured spot starts when you’re promoted—not at checkout.`,
   };
 }
 

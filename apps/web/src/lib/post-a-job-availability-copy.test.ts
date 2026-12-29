@@ -28,7 +28,7 @@ describe('post-a-job availability copy', () => {
     const slots = { ...base(), used: 2, available: 3 };
     expect(shouldShowFeaturedAvailabilityBanner(slots)).toBe(true);
     const text = featuredAvailabilityBannerText(slots, 30);
-    expect(text.title).toContain('3 of 5');
+    expect(text.title).toBe('Only 3 Featured spots left');
     expect(text.body).toBeUndefined();
   });
 
@@ -45,9 +45,9 @@ describe('post-a-job availability copy', () => {
       },
       30,
     );
-    expect(text.title).toContain('All 5');
+    expect(text.title).toBe('No Featured spots left');
     expect(text.body).toMatch(/paid first/i);
-    expect(text.body).toMatch(/30-day pin starts when you’re promoted/);
+    expect(text.body).toMatch(/30-day Featured spot starts when you’re promoted/);
   });
 
   it('checkout button uses waitlist wording only when full', () => {
