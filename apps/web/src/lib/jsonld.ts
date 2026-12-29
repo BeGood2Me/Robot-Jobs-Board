@@ -185,7 +185,9 @@ function resolveAddressLocality(job: {
   locationRaw?: string | null;
 }): string {
   const city = job.city?.trim();
-  if (city && !/^remote$/i.test(city) && !COUNTRY_NAME_RE.test(city)) return city;
+  if (city && !/^remote$/i.test(city) && !COUNTRY_NAME_RE.test(city)) {
+    return city.replace(/\s+Office\b.*$/i, '').trim() || city;
+  }
 
   const parts = (job.locationRaw ?? '')
     .split(/[,|;/]/g)
@@ -350,6 +352,7 @@ export function jobPostingJsonLd(job: JobWithRelations) {
     const postalCode = extractPostalCode(job.locationRaw, {
       country: job.country,
       city: job.city,
+      region: job.region,
       descriptionPlain: job.descriptionPlain,
       descriptionHtml: job.descriptionHtml,
     });

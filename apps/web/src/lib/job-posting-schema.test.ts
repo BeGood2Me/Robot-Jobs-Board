@@ -24,6 +24,15 @@ describe('parseCompensationBaseSalary', () => {
     });
     expect(parsed).toMatchObject({ currency: 'USD', minValue: 140_000, maxValue: 165_000 });
   });
+
+  it('parses hourly intern bands from Boston Dynamics style descriptions', () => {
+    const parsed = parseCompensationBaseSalary(null, {
+      country: 'United States',
+      descriptionPlain:
+        'Location: Waltham, MA (Public transportation accessible from Boston/Alewife)\nSalary $32-$37 hourly',
+    });
+    expect(parsed).toMatchObject({ currency: 'USD', minValue: 32, maxValue: 37, unitText: 'HOUR' });
+  });
 });
 
 describe('extractPostalCode', () => {
@@ -50,5 +59,15 @@ describe('extractPostalCode', () => {
         descriptionPlain: 'On-site at our office (80802 München).',
       }),
     ).toBe('80802');
+  });
+
+  it('looks up US ZIP from Location line in description', () => {
+    expect(
+      extractPostalCode('Waltham Office (POST), United States of America', {
+        country: 'United States',
+        city: 'Waltham Office',
+        descriptionPlain: 'Location: Waltham, MA (near Boston)',
+      }),
+    ).toBe('02451');
   });
 });

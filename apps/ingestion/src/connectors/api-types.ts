@@ -27,6 +27,8 @@ export type AshbyJob = {
   compensationTierSummary?: string | null;
   address?: {
     postalAddress?: {
+      postalCode?: string | null;
+      streetAddress?: string | null;
       addressRegion?: string | null;
       addressCountry?: string | null;
       addressLocality?: string | null;

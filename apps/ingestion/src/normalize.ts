@@ -386,10 +386,25 @@ export function parseLocation(raw: string | null | undefined): ParsedLocation {
     region = parsed.region;
     country = parsed.country;
   } else if (parts.length === 2) {
-    const parsed = assignPlaceFromParts(parts[0], parts[1] ?? '');
-    city = parsed.city;
-    region = parsed.region;
-    country = parsed.country;
+    const first = parts[0] ?? '';
+    const second = parts[1] ?? '';
+    const firstCountry = expandCountry(first);
+    if (
+      firstCountry &&
+      !expandCountry(second) &&
+      !isUsStateToken(second) &&
+      !isCaProvinceToken(second) &&
+      !isAuStateToken(second)
+    ) {
+      city = cleanPlace(second);
+      region = /^london$/i.test(second) ? 'London' : expandRegion(second);
+      country = firstCountry;
+    } else {
+      const parsed = assignPlaceFromParts(first, second);
+      city = parsed.city;
+      region = parsed.region;
+      country = parsed.country;
+    }
   } else if (parts.length === 1) {
     const single = parts[0] ?? '';
     if (isRemote && /^remote/i.test(single)) {

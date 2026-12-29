@@ -1,3 +1,4 @@
+import zipcodes from 'zipcodes';
 import { defaultCurrencyForCountry, type CompensationCurrencyCode } from './compensation';
 
 export type SchemaBaseSalary =
@@ -57,6 +58,24 @@ function parseSalaryFromText(
   const lower = raw.toLowerCase();
   const currency = detectCurrency(lower, raw, country);
   const unitText = detectUnitText(lower);
+
+  const salaryLabelRange = raw.match(
+    new RegExp(`salary\\s+(${MONEY_TOKEN})\\s*(?:-|–|—|to)\\s*(${MONEY_TOKEN})\\s*(?:/\\s*)?(hour|hr|hourly|year|annual|annually)?`, 'i'),
+  );
+  if (salaryLabelRange) {
+    const low = normalizeMoneyNumber(salaryLabelRange[1].replace(/[$£€]/g, ''));
+    const high = normalizeMoneyNumber(salaryLabelRange[2].replace(/[$£€]/g, ''));
+    const unitHint = salaryLabelRange[3]?.toLowerCase() ?? lower;
+    const unitText = /hour|hr/.test(unitHint) ? 'HOUR' : detectUnitText(unitHint);
+    if (low != null && high != null && low > 0 && high > 0) {
+      return {
+        currency,
+        unitText,
+        minValue: Math.min(low, high),
+        maxValue: Math.max(low, high),
+      };
+    }
+  }
 
   const rangeMatch = raw.match(
     new RegExp(`(${MONEY_TOKEN})\\s*(?:-|–|—|to)\\s*(${MONEY_TOKEN})`, 'i'),
@@ -167,11 +186,35 @@ function scanPostalCandidates(text: string, country?: string | null): string | u
   return undefined;
 }
 
+function usStateCode(input: string | null | undefined): string | undefined {
+  const token = (input ?? '').trim();
+  if (/^[A-Z]{2}$/i.test(token)) return token.toUpperCase();
+  return undefined;
+}
+
+function lookupUsZipFromCityState(city: string, state: string): string | undefined {
+  const cleanCity = city.replace(/\s+Office\b.*$/i, '').trim();
+  const stateCode = usStateCode(state);
+  if (!cleanCity || !stateCode) return undefined;
+  const hits = zipcodes.lookupByName(cleanCity, stateCode);
+  return hits[0]?.zip;
+}
+
+function cityStateFromDescription(plain: string): { city: string; state: string } | null {
+  const match = plain.match(/\bLocation:\s*([^(\n,]+?),\s*([A-Za-z]{2,})\b/i);
+  if (!match) return null;
+  const city = match[1].trim();
+  const state = match[2].trim();
+  if (!city || !state) return null;
+  return { city, state };
+}
+
 export function extractPostalCode(
   locationRaw?: string | null,
   options?: {
     country?: string | null;
     city?: string | null;
+    region?: string | null;
     descriptionPlain?: string | null;
     descriptionHtml?: string | null;
   },
@@ -194,5 +237,34 @@ export function extractPostalCode(
   if (fromPlain) return fromPlain;
 
   const html = (options?.descriptionHtml ?? '').replace(/<[^>]+>/g, ' ');
-  return scanPostalCandidates(html.slice(0, 3000), options?.country);
+  const fromHtml = scanPostalCandidates(html.slice(0, 3000), options?.country);
+  if (fromHtml) return fromHtml;
+
+  const cityState = cityStateFromDescription(plain) ?? cityStateFromDescription(html);
+  if (cityState) {
+    const fromDescription = lookupUsZipFromCityState(cityState.city, cityState.state);
+    if (fromDescription) return fromDescription;
+  }
+
+  const countryKey = (options?.country ?? '').toLowerCase();
+  const regionToken = options?.region ?? '';
+  const cityToken = (options?.city ?? '').replace(/\s+Office\b.*$/i, '').trim();
+  if (
+    (countryKey === 'united states' || countryKey === 'usa' || countryKey === 'us') &&
+    cityToken &&
+    regionToken
+  ) {
+    const fromFields = lookupUsZipFromCityState(cityToken, regionToken);
+    if (fromFields) return fromFields;
+  }
+  if (
+    (countryKey === 'united states' || countryKey === 'usa' || countryKey === 'us') &&
+    cityToken &&
+    /^[A-Z]{2}$/.test(regionToken)
+  ) {
+    const fromFields = lookupUsZipFromCityState(cityToken, regionToken);
+    if (fromFields) return fromFields;
+  }
+
+  return undefined;
 }

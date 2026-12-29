@@ -5,14 +5,21 @@ import type { NormalizedJob } from '../types';
 export function mapAshbyJob(job: AshbyJob): NormalizedJob {
   const html = decodeJobHtml(job.descriptionHtml ?? job.descriptionPlain ?? job.descriptionText ?? '');
   const plain = job.descriptionPlain ?? job.descriptionText ?? htmlToPlain(html);
-  const fromAddress = [
-    job.address?.postalAddress?.addressLocality,
-    job.address?.postalAddress?.addressRegion,
-    job.address?.postalAddress?.addressCountry,
+  const pa = job.address?.postalAddress;
+  const structuredAddress = [
+    pa?.streetAddress,
+    pa?.addressLocality,
+    pa?.postalCode,
+    pa?.addressCountry,
   ]
-    .filter(Boolean)
+    .filter((part): part is string => Boolean(part?.trim()))
     .join(', ');
-  const locationRaw = job.locationName || (typeof job.location === 'string' ? job.location : '') || fromAddress;
+  const fromAddress = [pa?.addressLocality, pa?.addressRegion, pa?.addressCountry].filter(Boolean).join(', ');
+  const locationRaw =
+    structuredAddress ||
+    job.locationName ||
+    (typeof job.location === 'string' ? job.location : '') ||
+    fromAddress;
   const parsed = parseLocation(locationRaw || fromAddress);
   const remote = Boolean(job.locationIsRemote ?? job.isRemote) || parsed.isRemote;
   const compensation =
