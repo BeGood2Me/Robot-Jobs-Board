@@ -70,6 +70,8 @@ export default async function DomainJobsPage({ params }: PageProps<'/robots/[slu
       path={path}
       description={copy.description}
       facets={facets}
+      intelHref={`/intelligence/pay/${domainSlug}`}
+      intelLabel={`Listed pay and skills for ${domain.name} roles`}
     />
   );
 }

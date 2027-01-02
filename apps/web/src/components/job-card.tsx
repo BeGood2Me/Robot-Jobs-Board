@@ -5,10 +5,18 @@ import { isJobFeatured, isPaidFeatured } from '@/lib/is-featured';
 import type { JobCardData } from '@/lib/jobs';
 import { formatCompensationDisplay } from '@/lib/compensation';
 import { employmentLabel, formatJobListedAt } from '@/lib/site';
+import { SponsorshipPostBadge } from '@/components/tools/sponsorship-post-badge';
+import type { SponsorshipMention } from '@robot-jobs-board/board-tools';
 import { JobListingBadge } from './job-listing-badge';
 import { SaveJobButton } from './save-job-button';
 
-export function JobCard({ job }: { job: JobCardData }) {
+export function JobCard({
+  job,
+  sponsorshipMention,
+}: {
+  job: JobCardData;
+  sponsorshipMention?: SponsorshipMention;
+}) {
   const href = `/jobs/${job.id}/${job.slug}`;
   const featured = isJobFeatured(job);
   const paidFeatured = isPaidFeatured(job);
@@ -51,6 +59,11 @@ export function JobCard({ job }: { job: JobCardData }) {
               {job.company.name}
             </Link>
           </p>
+          {sponsorshipMention != null ? (
+            <div className="mt-2">
+              <SponsorshipPostBadge mention={sponsorshipMention} />
+            </div>
+          ) : null}
           <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted">
             <span className="inline-flex items-center gap-2">
               <MapPin size={16} className="text-accent" />

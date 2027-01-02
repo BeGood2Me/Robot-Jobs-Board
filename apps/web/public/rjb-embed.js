@@ -19,7 +19,7 @@
   });
 
   var iframe = document.createElement('iframe');
-  iframe.src = host.replace(/\/$/, '') + '/embed/jobs?' + params.toString();
+  iframe.src = host.replace(/\/$/, '') + '/tools/embed/jobs?' + params.toString();
   iframe.title = 'Robotics jobs from Robot Jobs Board';
   iframe.width = '100%';
   iframe.height = height;

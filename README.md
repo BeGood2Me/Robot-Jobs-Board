@@ -56,7 +56,9 @@ pnpm ingest:run
 
 Ingest for the **public site** does not use Neon. GitHub Actions runs `pnpm snapshot:export:feeds` (often ~20–35 min with Workday pacing): it pulls employer ATS feeds (Greenhouse, Lever, Ashby, Workday, Workable) and force-pushes the `snapshot-data` branch.
 
-**Automation (daily):** Vercel Cron at **07:00 UTC** hits `GET /api/cron/ingest` with `CRON_SECRET` and dispatches the `ingest-jobs` workflow. GitHub **schedule** backups at **10:00** and **19:53 UTC** skip when the CDN snapshot is younger than 6h or another export is already running. **`ingest-watchdog`** (every 4h) dispatches ingest if the snapshot is older than ~22h. **`ingest-retry`** re-dispatches after a failed export while the board is still stale (rate-limited). Overlapping triggers **queue**; they do not cancel in-flight exports (60-minute job budget).
+**Automation (daily):** Vercel Cron at **07:00 UTC** hits `GET /api/cron/ingest` with `CRON_SECRET` and dispatches the `ingest-jobs` workflow. Vercel Cron also hits **`/api/cron/revalidate-snapshot`** shortly after scheduled ingests (07:12, 10:35, 20:05 UTC) because GitHub Actions often gets **HTTP 429** on `POST /api/revalidate` from Vercel’s edge challenge. GitHub **schedule** backups at **10:00** and **19:53 UTC** skip when the CDN snapshot is younger than 6h or another export is already running. **`ingest-watchdog`** (every 4h) dispatches ingest if the snapshot is older than ~22h. **`ingest-retry`** re-dispatches after a failed export while the board is still stale (rate-limited). Overlapping triggers **queue**; they do not cancel in-flight exports (60-minute job budget).
+
+Local dev with a stale `apps/web/public/snapshot/`: run **`pnpm snapshot:pull`** to mirror the live CDN manifest + board.
 
 Optional Neon ingest (`pnpm ingest:run`) is for admin/DB tooling when the database is available — it is not required for the live board.
 
@@ -191,5 +193,14 @@ packages/db       Prisma schema, client, seed
 packages/taxonomy Keyword classifier
 packages/config   Typed env
 packages/snapshot Public board export
+packages/intel    Intelligence analytics computed from the public snapshot (pay, skills, locations, employers)
 packages/mcp      MCP server for agent job search
 ```
+
+## Intelligence (`/intelligence`)
+
+Public SEO hubs under **Intel** in the nav aggregate the same daily `board.json.gz` snapshot as the job board (see `packages/intel`). They show listed pay, skill demand, geography, and employer counts — not duplicate listing pages. CTAs link to `/locations`, `/robots`, `/companies`, and tag filters on the main board.
+
+## `Robotics Career Platform/` (reference only)
+
+The untracked `Robotics Career Platform/` folder at the repo root is a legacy Astro prototype (worldwide ingest, separate `data/` pipeline). It is **not** part of the pnpm workspace or CI. Source of truth for intelligence UI and math is `packages/intel` plus `apps/web/src/app/intelligence`. Do not wire RCP ingest into deploy.

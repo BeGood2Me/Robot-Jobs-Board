@@ -46,6 +46,9 @@ Important notes for citations:
 - [Robotics jobs](${site}/): Filterable board — location, robot type, skills, experience, remote
 - [Companies hiring](${site}/companies): Employer index with open robotics roles
 - [Job categories](${site}/categories): Robot types and location hubs with counts
+- [Hiring intelligence](${site}/intelligence): Snapshot analytics — pay, skills, locations, and employers (aggregates only; listings stay on job hubs)
+- [Free tools](${site}/tools): Visa sponsor checker, sponsors hiring, embed widget
+- [Robotics H-1B visa sponsors](${site}/tools/visa-sponsors): DOL H-1B/PERM filings matched to board employers
 - [RSS feeds](${site}/rss): Snapshot-backed job feeds (board, hubs, companies)
 - [RSS — all jobs](${site}/robotics-jobs.rss): Latest robotics roles feed
 - [Post a Featured job](${site}/post-a-job): Paid Featured placement near the top of the board
@@ -57,7 +60,7 @@ ${guideSections}
 ## For AI agents and developers
 
 - [MCP server](${site}/mcp): Public Model Context Protocol endpoint (search_jobs, get_job, companies, facets) at ${site}/api/mcp
-- [Embeddable jobs widget](${site}/embed): iframe/script embed using the same snapshot as the main board
+- [Embeddable jobs widget](${site}/tools/embed): iframe/script embed using the same snapshot as the main board
 
 ## Optional
 

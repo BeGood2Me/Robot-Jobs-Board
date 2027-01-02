@@ -19,6 +19,8 @@ import {
 import { employmentLabel, formatJobListedAt, seniorityLabel, workplaceLabel } from '@/lib/site';
 import { JobListingBadge } from '@/components/job-listing-badge';
 import { PartnerSponsoredDisclosure } from '@/components/partner-sponsored-disclosure';
+import { SponsorshipPostBadge } from '@/components/tools/sponsorship-post-badge';
+import { classifySponsorshipMention } from '@/lib/tools/load-visa';
 
 export const revalidate = 86400;
 
@@ -97,6 +99,9 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]/[s
     job.department,
   ].filter(Boolean);
   const postalCode = await resolveJobPostingPostalCode(job);
+  const sponsorshipMention = classifySponsorshipMention(
+    [job.title, job.descriptionPlain ?? '', job.compensationText ?? ''].join('\n'),
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
@@ -122,6 +127,11 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]/[s
         </ol>
       </nav>
       <JobListingBadge job={job} className="mt-3" />
+      {sponsorshipMention != null ? (
+        <div className="mt-2">
+          <SponsorshipPostBadge mention={sponsorshipMention} />
+        </div>
+      ) : null}
       {partnerListing ? <PartnerSponsoredDisclosure className="mt-2" /> : null}
       <h1 className="mt-4 max-w-[680px] text-4xl font-semibold">{job.title}</h1>
       <p className="mt-4 text-muted">{facts.join(' · ')}</p>

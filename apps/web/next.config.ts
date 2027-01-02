@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
     '@robot-jobs-board/taxonomy',
     '@robot-jobs-board/snapshot',
     '@robot-jobs-board/mcp',
+    '@robot-jobs-board/intel',
+    '@robot-jobs-board/board-tools',
   ],
   // Keep ~2.5k per-job gzip bodies out of serverless traces (served as static CDN files).
   outputFileTracingExcludes: {
@@ -45,6 +47,19 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/embed/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: 'frame-ancestors *',
+          },
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/tools/embed/:path*',
         headers: [
           {
             key: 'Content-Security-Policy',
@@ -80,6 +95,10 @@ const nextConfig: NextConfig = {
       { source: '/blog', destination: '/guides', permanent: true },
       { source: '/blog/:slug', destination: '/guides/:slug', permanent: true },
       { source: '/skills/:slug-jobs', destination: '/?tag=:slug', permanent: true },
+      { source: '/embed', destination: '/tools/embed', permanent: true },
+      { source: '/embed/jobs', destination: '/tools/embed/jobs', permanent: true },
+      { source: '/tools/glossary', destination: '/tools', permanent: true },
+      { source: '/tools/glossary/:termSlug', destination: '/tools', permanent: true },
     ];
   },
   async rewrites() {

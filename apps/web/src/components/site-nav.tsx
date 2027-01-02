@@ -9,6 +9,8 @@ import { SiteLogo } from './site-logo';
 const links = [
   { href: '/', label: 'Jobs' },
   { href: '/companies', label: 'Companies' },
+  { href: '/intelligence', label: 'Intel' },
+  { href: '/tools', label: 'Tools' },
   { href: '/guides', label: 'Guides' },
   { href: '/post-a-job', label: 'Post a job' },
 ];

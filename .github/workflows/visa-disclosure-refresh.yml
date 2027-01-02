@@ -1,0 +1,88 @@
+name: visa-disclosure-refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_download:
+        description: 'Re-download DOL workbooks even if a recent copy exists'
+        type: boolean
+        default: false
+  schedule:
+    # Quarterly-ish: Jan, Apr, Jul, Oct on the 15th at 14:00 UTC
+    - cron: '0 14 15 1,4,7,10 *'
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install openpyxl
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm db:generate
+
+      - name: Install Playwright (Chromium)
+        run: pnpm --filter @robot-jobs-board/board-tools exec playwright install chromium --with-deps
+
+      - name: Download DOL LCA / PERM workbooks
+        run: |
+          set -euo pipefail
+          FLAGS="--browser"
+          if [ "${{ github.event.inputs.force_download }}" = "true" ]; then
+            FLAGS="$FLAGS --force"
+          fi
+          if ! pnpm visa:dol-fetch $FLAGS; then
+            echo "DOL download failed — will refresh from committed CSV/xlsx if present"
+          fi
+
+      - name: Refresh visa-sponsors.json
+        run: |
+          set -euo pipefail
+          if ls data/dol/lca-fy*.csv 1>/dev/null 2>&1 || ls data/dol/*[Dd]iscl*.xlsx 1>/dev/null 2>&1; then
+            pnpm visa:refresh
+          else
+            echo "No LCA data in repo — add data/dol/lca-fy*.csv or download a workbook"
+            exit 1
+          fi
+
+      - name: Commit artifact if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/visa/visa-sponsors.json data/dol/lca-fy*.csv data/dol/perm-fy*.csv data/dol/match-review.json data/dol/aliases.json
+          if git diff --staged --quiet; then
+            echo "No visa data changes"
+            exit 0
+          fi
+          git commit -m "chore(visa): refresh DOL H-1B disclosure bundle"
+          git push
+
+      - name: Revalidate production cache
+        if: success()
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://www.robotjobsboard.com' }}
+        run: |
+          if [ -z "${CRON_SECRET:-}" ]; then
+            echo "CRON_SECRET not set — skip revalidate"
+            exit 0
+          fi
+          curl -fsS -X POST "${SITE_URL}/api/revalidate" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json"

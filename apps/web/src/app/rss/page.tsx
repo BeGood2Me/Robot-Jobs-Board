@@ -74,7 +74,7 @@ export default async function RssIndexPage() {
       </p>
       <p className="mt-4 text-sm text-muted">
         Building a club or blog page? Use the free{' '}
-        <Link href="/embed" className="underline">
+        <Link href="/tools/embed" className="underline">
           embeddable jobs widget
         </Link>{' '}
         (iframe or script) — same snapshot data as these RSS feeds.

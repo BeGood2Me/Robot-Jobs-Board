@@ -1,5 +1,5 @@
 import type { EmbedJobRow } from '@/lib/embed/widget-jobs';
-import { getSiteUrl } from '@/lib/site';
+import { CANONICAL_SITE_ORIGIN, getSiteUrl } from '@/lib/site';
 
 type Props = {
   jobs: EmbedJobRow[];
@@ -7,8 +7,17 @@ type Props = {
   utmCampaign?: string;
 };
 
-function withUtm(href: string, campaign: string): string {
+/** Job links from the embed iframe should land on the public board, not localhost. */
+function embedOutboundOrigin(): string {
   const site = getSiteUrl();
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(site)) {
+    return site;
+  }
+  return site.includes('robotjobsboard.com') ? site : CANONICAL_SITE_ORIGIN;
+}
+
+function withUtm(href: string, campaign: string): string {
+  const site = embedOutboundOrigin();
   const url = new URL(href.startsWith('http') ? href : `${site}${href}`);
   url.searchParams.set('utm_source', 'embed');
   url.searchParams.set('utm_medium', 'widget');

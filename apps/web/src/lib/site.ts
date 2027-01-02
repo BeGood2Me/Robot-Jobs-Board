@@ -6,6 +6,14 @@ export const PAGE_SIZE = 10;
  *  Ingest also calls /api/revalidate to bust the Data Cache immediately. */
 export const PUBLIC_REVALIDATE_SECONDS = 86400;
 
+/** Production www origin — use in third-party embed copy/paste snippets (never localhost). */
+export const CANONICAL_SITE_ORIGIN = 'https://www.robotjobsboard.com';
+
+/** Origin shown in embed iframe/script examples for external sites. */
+export function getEmbedSnippetOrigin(): string {
+  return CANONICAL_SITE_ORIGIN;
+}
+
 /** Canonical origin for sitemaps, JobPosting JSON-LD, and Open Graph (always www in production). */
 export function getSiteUrl(): string {
   const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');

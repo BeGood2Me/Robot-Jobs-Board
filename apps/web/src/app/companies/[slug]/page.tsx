@@ -136,6 +136,15 @@ export default async function CompanyPage({
       <p className="mt-6 max-w-[680px] text-pretty text-muted">
         {companyPageIntro(company.name, total, company.description, company.seoIntro)}
       </p>
+      {total > 0 ? (
+        <p className="mt-4 max-w-[680px] text-sm">
+          <Link href={`/intelligence/companies/${slug}`} className="font-semibold text-accent underline">
+            {company.name} hiring intelligence
+          </Link>
+          {' — '}
+          skills, locations, and listed-pay summary from the same daily snapshot.
+        </p>
+      ) : null}
       <h2 className="mt-10 text-2xl font-semibold">
         {total < 1 ? `Open ${company.name} jobs` : `Open ${company.name} jobs (${total})`}
       </h2>

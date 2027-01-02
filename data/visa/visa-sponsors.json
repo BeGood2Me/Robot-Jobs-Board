@@ -1,0 +1,2906 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-02T14:22:09.451Z",
+  "sourceUrls": [
+    "https://www.dol.gov/agencies/eta/foreign-labor/performance"
+  ],
+  "latestFiscalYear": "2026",
+  "priorFiscalYear": "2025",
+  "ingestLog": {
+    "lcaSourceFile": "LCA_Disclosure_Data_FY2026_Q4.xlsx",
+    "lcaCsvRows": 119207,
+    "certifiedH1bRows": 104390,
+    "permCsvRows": 0
+  },
+  "companies": [
+    {
+      "companySlug": "figure",
+      "companyName": "Figure",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Figure",
+        "FIGURE AI INC",
+        "FIGURE AI, INC.",
+        "FIGURE AI INC."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 9,
+          "topTitles": [
+            {
+              "title": "SENIOR INDUSTRIAL ENGINEER, BATTERY SUPPLY CHAIN",
+              "count": 2,
+              "medianWage": 250000
+            },
+            {
+              "title": "MECHANICAL ENGINEER - ARMS",
+              "count": 2,
+              "medianWage": 250000
+            },
+            {
+              "title": "SENIOR WIRE HARNESS ENGINEER",
+              "count": 1,
+              "medianWage": 225000
+            },
+            {
+              "title": "SENIOR MECHANICAL ENGINEER - HANDS",
+              "count": 1,
+              "medianWage": 350000
+            },
+            {
+              "title": "SENIOR HELIX AI ENGINEER, TRAINING INFRASTRUCTURE",
+              "count": 1,
+              "medianWage": 400000
+            }
+          ],
+          "wageMedian": 250000,
+          "wageMin": 200000,
+          "wageMax": 400000,
+          "topCities": [
+            {
+              "city": "SAN JOSE",
+              "state": "CA",
+              "count": 9
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 9,
+        "topTitles": [
+          {
+            "title": "SENIOR INDUSTRIAL ENGINEER, BATTERY SUPPLY CHAIN",
+            "count": 2,
+            "medianWage": 250000
+          },
+          {
+            "title": "MECHANICAL ENGINEER - ARMS",
+            "count": 2,
+            "medianWage": 250000
+          },
+          {
+            "title": "SENIOR WIRE HARNESS ENGINEER",
+            "count": 1,
+            "medianWage": 225000
+          },
+          {
+            "title": "SENIOR MECHANICAL ENGINEER - HANDS",
+            "count": 1,
+            "medianWage": 350000
+          },
+          {
+            "title": "SENIOR HELIX AI ENGINEER, TRAINING INFRASTRUCTURE",
+            "count": 1,
+            "medianWage": 400000
+          }
+        ],
+        "wageMedian": 250000,
+        "wageMin": 200000,
+        "wageMax": 400000,
+        "topCities": [
+          {
+            "city": "SAN JOSE",
+            "state": "CA",
+            "count": 9
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "apptronik",
+      "companyName": "Apptronik",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Apptronik",
+        "APPTRONIK INC",
+        "APPTRONIK, INC."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 8,
+          "topTitles": [
+            {
+              "title": "Senior Engineer - Product Validation",
+              "count": 1,
+              "medianWage": 147000
+            },
+            {
+              "title": "Senior Technical Program Manager",
+              "count": 1,
+              "medianWage": 165000
+            },
+            {
+              "title": "Sr. Staff Mechanical Engineer, Thermal Simulation & Analysis",
+              "count": 1,
+              "medianWage": 139006
+            },
+            {
+              "title": "Robotics Software Engineer, Navigation & Controls",
+              "count": 1,
+              "medianWage": 101608
+            },
+            {
+              "title": "Sr. Electrical Engineer II, Dexterity",
+              "count": 1,
+              "medianWage": 190000
+            }
+          ],
+          "wageMedian": 147000,
+          "wageMin": 99611,
+          "wageMax": 226304,
+          "topCities": [
+            {
+              "city": "Austin",
+              "state": "TX",
+              "count": 8
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 8,
+        "topTitles": [
+          {
+            "title": "Senior Engineer - Product Validation",
+            "count": 1,
+            "medianWage": 147000
+          },
+          {
+            "title": "Senior Technical Program Manager",
+            "count": 1,
+            "medianWage": 165000
+          },
+          {
+            "title": "Sr. Staff Mechanical Engineer, Thermal Simulation & Analysis",
+            "count": 1,
+            "medianWage": 139006
+          },
+          {
+            "title": "Robotics Software Engineer, Navigation & Controls",
+            "count": 1,
+            "medianWage": 101608
+          },
+          {
+            "title": "Sr. Electrical Engineer II, Dexterity",
+            "count": 1,
+            "medianWage": 190000
+          }
+        ],
+        "wageMedian": 147000,
+        "wageMin": 99611,
+        "wageMax": 226304,
+        "topCities": [
+          {
+            "city": "Austin",
+            "state": "TX",
+            "count": 8
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "anduril",
+      "companyName": "Anduril Industries",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "locus-robotics",
+      "companyName": "Locus Robotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "agility-robotics",
+      "companyName": "Agility Robotics",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Agility Robotics",
+        "AGILITY ROBOTICS INC",
+        "Agility Robotics Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 8,
+          "topTitles": [
+            {
+              "title": "Software Engineer II",
+              "count": 2,
+              "medianWage": 151789.04
+            },
+            {
+              "title": "Senior Hardware Test Engineer",
+              "count": 1,
+              "medianWage": 169000
+            },
+            {
+              "title": "Senior Systems Integration Engineer",
+              "count": 1,
+              "medianWage": 170000
+            },
+            {
+              "title": "Senior Software Engineer",
+              "count": 1,
+              "medianWage": 225000
+            },
+            {
+              "title": "Staff Supplier Quality Engineer",
+              "count": 1,
+              "medianWage": 144000
+            }
+          ],
+          "wageMedian": 151789.04,
+          "wageMin": 131000,
+          "wageMax": 225000,
+          "topCities": [
+            {
+              "city": "Fremont",
+              "state": "CA",
+              "count": 4
+            },
+            {
+              "city": "Salem",
+              "state": "OR",
+              "count": 2
+            },
+            {
+              "city": "Redmond",
+              "state": "WA",
+              "count": 1
+            },
+            {
+              "city": "Sunnyvale",
+              "state": "CA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 8,
+        "topTitles": [
+          {
+            "title": "Software Engineer II",
+            "count": 2,
+            "medianWage": 151789.04
+          },
+          {
+            "title": "Senior Hardware Test Engineer",
+            "count": 1,
+            "medianWage": 169000
+          },
+          {
+            "title": "Senior Systems Integration Engineer",
+            "count": 1,
+            "medianWage": 170000
+          },
+          {
+            "title": "Senior Software Engineer",
+            "count": 1,
+            "medianWage": 225000
+          },
+          {
+            "title": "Staff Supplier Quality Engineer",
+            "count": 1,
+            "medianWage": 144000
+          }
+        ],
+        "wageMedian": 151789.04,
+        "wageMin": 131000,
+        "wageMax": 225000,
+        "topCities": [
+          {
+            "city": "Fremont",
+            "state": "CA",
+            "count": 4
+          },
+          {
+            "city": "Salem",
+            "state": "OR",
+            "count": 2
+          },
+          {
+            "city": "Redmond",
+            "state": "WA",
+            "count": 1
+          },
+          {
+            "city": "Sunnyvale",
+            "state": "CA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "ocado-group",
+      "companyName": "Ocado Group",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "path-robotics",
+      "companyName": "Path Robotics",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Path Robotics",
+        "PATH ROBOTICS INC",
+        "PATH ROBOTICS INC."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 3,
+          "topTitles": [
+            {
+              "title": "SENIOR MACHINE LEARNING ENGINEER",
+              "count": 1,
+              "medianWage": 282000
+            },
+            {
+              "title": "SOFTWARE ENGINEER",
+              "count": 1,
+              "medianWage": 163000
+            },
+            {
+              "title": "ROBOTICS ENGINEERING MANAGER",
+              "count": 1,
+              "medianWage": 118123
+            }
+          ],
+          "wageMedian": 163000,
+          "wageMin": 118123,
+          "wageMax": 282000,
+          "topCities": [
+            {
+              "city": "Bothell",
+              "state": "WA",
+              "count": 1
+            },
+            {
+              "city": "Columbus",
+              "state": "OH",
+              "count": 1
+            },
+            {
+              "city": "COLUMBUS",
+              "state": "OH",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 3,
+        "topTitles": [
+          {
+            "title": "SENIOR MACHINE LEARNING ENGINEER",
+            "count": 1,
+            "medianWage": 282000
+          },
+          {
+            "title": "SOFTWARE ENGINEER",
+            "count": 1,
+            "medianWage": 163000
+          },
+          {
+            "title": "ROBOTICS ENGINEERING MANAGER",
+            "count": 1,
+            "medianWage": 118123
+          }
+        ],
+        "wageMedian": 163000,
+        "wageMin": 118123,
+        "wageMax": 282000,
+        "topCities": [
+          {
+            "city": "Bothell",
+            "state": "WA",
+            "count": 1
+          },
+          {
+            "city": "Columbus",
+            "state": "OH",
+            "count": 1
+          },
+          {
+            "city": "COLUMBUS",
+            "state": "OH",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "blue-river-technology",
+      "companyName": "Blue River Technology",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Blue River Technology",
+        "BLUE RIVER TECHNOLOGY INC",
+        "Blue River Technology LLC"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 3,
+          "topTitles": [
+            {
+              "title": "Machine Learning Engineer",
+              "count": 1,
+              "medianWage": 180000
+            },
+            {
+              "title": "Field Application Engineer",
+              "count": 1,
+              "medianWage": 90000
+            },
+            {
+              "title": "Senior Robotics Software Engineer",
+              "count": 1,
+              "medianWage": 171000
+            }
+          ],
+          "wageMedian": 171000,
+          "wageMin": 90000,
+          "wageMax": 180000,
+          "topCities": [
+            {
+              "city": "Santa Clara",
+              "state": "CA",
+              "count": 1
+            },
+            {
+              "city": "Gainesville",
+              "state": "FL",
+              "count": 1
+            },
+            {
+              "city": "Sunnyvale",
+              "state": "CA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 3,
+        "topTitles": [
+          {
+            "title": "Machine Learning Engineer",
+            "count": 1,
+            "medianWage": 180000
+          },
+          {
+            "title": "Field Application Engineer",
+            "count": 1,
+            "medianWage": 90000
+          },
+          {
+            "title": "Senior Robotics Software Engineer",
+            "count": 1,
+            "medianWage": 171000
+          }
+        ],
+        "wageMedian": 171000,
+        "wageMin": 90000,
+        "wageMax": 180000,
+        "topCities": [
+          {
+            "city": "Santa Clara",
+            "state": "CA",
+            "count": 1
+          },
+          {
+            "city": "Gainesville",
+            "state": "FL",
+            "count": 1
+          },
+          {
+            "city": "Sunnyvale",
+            "state": "CA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "carbon-robotics",
+      "companyName": "Carbon Robotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "zipline",
+      "companyName": "Zipline",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Zipline",
+        "ZIPLINE INTERNATIONAL INC",
+        "ZIPLINE, INC.",
+        "Zipline International Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 8,
+          "topTitles": [
+            {
+              "title": "Senior Global Supply Manager",
+              "count": 3,
+              "medianWage": 156229
+            },
+            {
+              "title": "NPI Program Manager",
+              "count": 1,
+              "medianWage": 166421
+            },
+            {
+              "title": "Senior RF Engineer - Avionics",
+              "count": 1,
+              "medianWage": 197870
+            },
+            {
+              "title": "Production Planner",
+              "count": 1,
+              "medianWage": 140000
+            },
+            {
+              "title": "SIE Lead - Mechanical",
+              "count": 1,
+              "medianWage": 185000
+            }
+          ],
+          "wageMedian": 166421,
+          "wageMin": 140000,
+          "wageMax": 197870,
+          "topCities": [
+            {
+              "city": "South San Francisco",
+              "state": "CA",
+              "count": 7
+            },
+            {
+              "city": "Farmington",
+              "state": "MI",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 8,
+        "topTitles": [
+          {
+            "title": "Senior Global Supply Manager",
+            "count": 3,
+            "medianWage": 156229
+          },
+          {
+            "title": "NPI Program Manager",
+            "count": 1,
+            "medianWage": 166421
+          },
+          {
+            "title": "Senior RF Engineer - Avionics",
+            "count": 1,
+            "medianWage": 197870
+          },
+          {
+            "title": "Production Planner",
+            "count": 1,
+            "medianWage": 140000
+          },
+          {
+            "title": "SIE Lead - Mechanical",
+            "count": 1,
+            "medianWage": 185000
+          }
+        ],
+        "wageMedian": 166421,
+        "wageMin": 140000,
+        "wageMax": 197870,
+        "topCities": [
+          {
+            "city": "South San Francisco",
+            "state": "CA",
+            "count": 7
+          },
+          {
+            "city": "Farmington",
+            "state": "MI",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "outrider",
+      "companyName": "Outrider",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "formic",
+      "companyName": "Formic",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "gather-ai",
+      "companyName": "Gather AI",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Gather AI",
+        "GATHER AI INC",
+        "Gather AI, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 2,
+          "topTitles": [
+            {
+              "title": "Director of Quality Assurance",
+              "count": 1,
+              "medianWage": 254155
+            },
+            {
+              "title": "Principal Machine Learning Engineer",
+              "count": 1,
+              "medianWage": 250000
+            }
+          ],
+          "wageMedian": 250000,
+          "wageMin": 250000,
+          "wageMax": 254155,
+          "topCities": [
+            {
+              "city": "Pittsburgh",
+              "state": "PA",
+              "count": 2
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 2,
+        "topTitles": [
+          {
+            "title": "Director of Quality Assurance",
+            "count": 1,
+            "medianWage": 254155
+          },
+          {
+            "title": "Principal Machine Learning Engineer",
+            "count": 1,
+            "medianWage": 250000
+          }
+        ],
+        "wageMedian": 250000,
+        "wageMin": 250000,
+        "wageMax": 254155,
+        "topCities": [
+          {
+            "city": "Pittsburgh",
+            "state": "PA",
+            "count": 2
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "wayve",
+      "companyName": "Wayve",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Wayve",
+        "WAYVE TECHNOLOGIES LTD",
+        "WAYVE TECHNOLOGIES LIMITED",
+        "Wayve Technologies, Inc"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 4,
+          "topTitles": [
+            {
+              "title": "Vehicle Validation Engineer",
+              "count": 1,
+              "medianWage": 196100
+            },
+            {
+              "title": "HIL Platform Scalability Engineer",
+              "count": 1,
+              "medianWage": 266800
+            },
+            {
+              "title": "Systems Engineer",
+              "count": 1,
+              "medianWage": 280000
+            },
+            {
+              "title": "Technical Program Manager",
+              "count": 1,
+              "medianWage": 250000
+            }
+          ],
+          "wageMedian": 250000,
+          "wageMin": 196100,
+          "wageMax": 280000,
+          "topCities": [
+            {
+              "city": "Sunnyvale",
+              "state": "CA",
+              "count": 4
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 4,
+        "topTitles": [
+          {
+            "title": "Vehicle Validation Engineer",
+            "count": 1,
+            "medianWage": 196100
+          },
+          {
+            "title": "HIL Platform Scalability Engineer",
+            "count": 1,
+            "medianWage": 266800
+          },
+          {
+            "title": "Systems Engineer",
+            "count": 1,
+            "medianWage": 280000
+          },
+          {
+            "title": "Technical Program Manager",
+            "count": 1,
+            "medianWage": 250000
+          }
+        ],
+        "wageMedian": 250000,
+        "wageMin": 196100,
+        "wageMax": 280000,
+        "topCities": [
+          {
+            "city": "Sunnyvale",
+            "state": "CA",
+            "count": 4
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "nuro",
+      "companyName": "Nuro",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Nuro",
+        "NURO INC",
+        "NURO, INC.",
+        "Nuro, Inc"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 10,
+          "topTitles": [
+            {
+              "title": "Senior Software Engineer",
+              "count": 2,
+              "medianWage": 251790
+            },
+            {
+              "title": "Staff Program Manager, Mapping Operations",
+              "count": 1,
+              "medianWage": 223300
+            },
+            {
+              "title": "Systems Engineer",
+              "count": 1,
+              "medianWage": 255000
+            },
+            {
+              "title": "Senior Data Scientist",
+              "count": 1,
+              "medianWage": 210000
+            },
+            {
+              "title": "Vehicle Validation Engineer",
+              "count": 1,
+              "medianWage": 165000
+            }
+          ],
+          "wageMedian": 235000,
+          "wageMin": 165000,
+          "wageMax": 268000,
+          "topCities": [
+            {
+              "city": "Mountain View",
+              "state": "CA",
+              "count": 10
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 10,
+        "topTitles": [
+          {
+            "title": "Senior Software Engineer",
+            "count": 2,
+            "medianWage": 251790
+          },
+          {
+            "title": "Staff Program Manager, Mapping Operations",
+            "count": 1,
+            "medianWage": 223300
+          },
+          {
+            "title": "Systems Engineer",
+            "count": 1,
+            "medianWage": 255000
+          },
+          {
+            "title": "Senior Data Scientist",
+            "count": 1,
+            "medianWage": 210000
+          },
+          {
+            "title": "Vehicle Validation Engineer",
+            "count": 1,
+            "medianWage": 165000
+          }
+        ],
+        "wageMedian": 235000,
+        "wageMin": 165000,
+        "wageMax": 268000,
+        "topCities": [
+          {
+            "city": "Mountain View",
+            "state": "CA",
+            "count": 10
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "wing",
+      "companyName": "Wing",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Wing",
+        "WING AVIATION LLC",
+        "WING AVIATION LTD",
+        "Wing Aviation LLC"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 3,
+          "topTitles": [
+            {
+              "title": "Software Engineer",
+              "count": 1,
+              "medianWage": 164000
+            },
+            {
+              "title": "Technical Program Manager",
+              "count": 1,
+              "medianWage": 300000
+            },
+            {
+              "title": "Senior Hardware Product Manager",
+              "count": 1,
+              "medianWage": 224000
+            }
+          ],
+          "wageMedian": 224000,
+          "wageMin": 164000,
+          "wageMax": 300000,
+          "topCities": [
+            {
+              "city": "Palo Alto",
+              "state": "CA",
+              "count": 3
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 3,
+        "topTitles": [
+          {
+            "title": "Software Engineer",
+            "count": 1,
+            "medianWage": 164000
+          },
+          {
+            "title": "Technical Program Manager",
+            "count": 1,
+            "medianWage": 300000
+          },
+          {
+            "title": "Senior Hardware Product Manager",
+            "count": 1,
+            "medianWage": 224000
+          }
+        ],
+        "wageMedian": 224000,
+        "wageMin": 164000,
+        "wageMax": 300000,
+        "topCities": [
+          {
+            "city": "Palo Alto",
+            "state": "CA",
+            "count": 3
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "gitai",
+      "companyName": "GITAI",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "diligent-robotics",
+      "companyName": "Diligent Robotics",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Diligent Robotics",
+        "DILIGENT ROBOTICS INC",
+        "Diligent Robotics, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 3,
+          "topTitles": [
+            {
+              "title": "Staff Robotics Software Engineer",
+              "count": 2,
+              "medianWage": 215000
+            },
+            {
+              "title": "Senior Machine Learning Engineer",
+              "count": 1,
+              "medianWage": 200000
+            }
+          ],
+          "wageMedian": 215000,
+          "wageMin": 200000,
+          "wageMax": 215000,
+          "topCities": [
+            {
+              "city": "Austin",
+              "state": "TX",
+              "count": 2
+            },
+            {
+              "city": "West New York",
+              "state": "NJ",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 3,
+        "topTitles": [
+          {
+            "title": "Staff Robotics Software Engineer",
+            "count": 2,
+            "medianWage": 215000
+          },
+          {
+            "title": "Senior Machine Learning Engineer",
+            "count": 1,
+            "medianWage": 200000
+          }
+        ],
+        "wageMedian": 215000,
+        "wageMin": 200000,
+        "wageMax": 215000,
+        "topCities": [
+          {
+            "city": "Austin",
+            "state": "TX",
+            "count": 2
+          },
+          {
+            "city": "West New York",
+            "state": "NJ",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "nimble-robotics",
+      "companyName": "Nimble Robotics",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Nimble Robotics",
+        "NIMBLE ROBOTICS INC",
+        "FAME STARS INC",
+        "Nimble Robotics, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 4,
+          "topTitles": [
+            {
+              "title": "Robotics Software Engineer III",
+              "count": 1,
+              "medianWage": 190000
+            },
+            {
+              "title": "Senior Infrastructure Software Engineer",
+              "count": 1,
+              "medianWage": 185000
+            },
+            {
+              "title": "Data Engineer III",
+              "count": 1,
+              "medianWage": 168418
+            },
+            {
+              "title": "Lead Robotics Engineer",
+              "count": 1,
+              "medianWage": 240000
+            }
+          ],
+          "wageMedian": 185000,
+          "wageMin": 168418,
+          "wageMax": 240000,
+          "topCities": [
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 4
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 4,
+        "topTitles": [
+          {
+            "title": "Robotics Software Engineer III",
+            "count": 1,
+            "medianWage": 190000
+          },
+          {
+            "title": "Senior Infrastructure Software Engineer",
+            "count": 1,
+            "medianWage": 185000
+          },
+          {
+            "title": "Data Engineer III",
+            "count": 1,
+            "medianWage": 168418
+          },
+          {
+            "title": "Lead Robotics Engineer",
+            "count": 1,
+            "medianWage": 240000
+          }
+        ],
+        "wageMedian": 185000,
+        "wageMin": 168418,
+        "wageMax": 240000,
+        "topCities": [
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 4
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "kodiak-robotics",
+      "companyName": "Kodiak Robotics",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Kodiak Robotics",
+        "KODIAK ROBOTICS INC",
+        "Kodiak Robotics, Inc.",
+        "Kodiak Robotics, Inc"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 7,
+          "topTitles": [
+            {
+              "title": "Senior DevOps Engineer",
+              "count": 1,
+              "medianWage": 210000
+            },
+            {
+              "title": "Staff Systems Engineer, Fault Management",
+              "count": 1,
+              "medianWage": 250000
+            },
+            {
+              "title": "Staff Software  Engineer",
+              "count": 1,
+              "medianWage": 255000
+            },
+            {
+              "title": "Sr. Software Engineer",
+              "count": 1,
+              "medianWage": 190000
+            },
+            {
+              "title": "Software Engineer",
+              "count": 1,
+              "medianWage": 205000
+            }
+          ],
+          "wageMedian": 205000,
+          "wageMin": 175000,
+          "wageMax": 255000,
+          "topCities": [
+            {
+              "city": "Mountain View",
+              "state": "CA",
+              "count": 4
+            },
+            {
+              "city": "Ithaca",
+              "state": "NY",
+              "count": 1
+            },
+            {
+              "city": "South Lyon",
+              "state": "MI",
+              "count": 1
+            },
+            {
+              "city": "Mars",
+              "state": "PA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 7,
+        "topTitles": [
+          {
+            "title": "Senior DevOps Engineer",
+            "count": 1,
+            "medianWage": 210000
+          },
+          {
+            "title": "Staff Systems Engineer, Fault Management",
+            "count": 1,
+            "medianWage": 250000
+          },
+          {
+            "title": "Staff Software  Engineer",
+            "count": 1,
+            "medianWage": 255000
+          },
+          {
+            "title": "Sr. Software Engineer",
+            "count": 1,
+            "medianWage": 190000
+          },
+          {
+            "title": "Software Engineer",
+            "count": 1,
+            "medianWage": 205000
+          }
+        ],
+        "wageMedian": 205000,
+        "wageMin": 175000,
+        "wageMax": 255000,
+        "topCities": [
+          {
+            "city": "Mountain View",
+            "state": "CA",
+            "count": 4
+          },
+          {
+            "city": "Ithaca",
+            "state": "NY",
+            "count": 1
+          },
+          {
+            "city": "South Lyon",
+            "state": "MI",
+            "count": 1
+          },
+          {
+            "city": "Mars",
+            "state": "PA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "motional",
+      "companyName": "Motional",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Motional",
+        "MOTIONAL AD LLC",
+        "APTIV SERVICES US, LLC",
+        "Motional AD Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 13,
+          "topTitles": [
+            {
+              "title": "Senior Engineer",
+              "count": 5,
+              "medianWage": 190000
+            },
+            {
+              "title": "Senior Data Scientist, Systems Performance - Analysis",
+              "count": 1,
+              "medianWage": 198000
+            },
+            {
+              "title": "Software Engineer",
+              "count": 1,
+              "medianWage": 150000
+            },
+            {
+              "title": "Senior Machine Learning Engineer",
+              "count": 1,
+              "medianWage": 229000
+            },
+            {
+              "title": "Associate Engineer (AV Test Engineering)",
+              "count": 1,
+              "medianWage": 93785.74
+            }
+          ],
+          "wageMedian": 190000,
+          "wageMin": 93785.74,
+          "wageMax": 295000,
+          "topCities": [
+            {
+              "city": "Las Vegas",
+              "state": "NV",
+              "count": 8
+            },
+            {
+              "city": "Pittsburgh",
+              "state": "PA",
+              "count": 3
+            },
+            {
+              "city": "Boston",
+              "state": "MA",
+              "count": 2
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 13,
+        "topTitles": [
+          {
+            "title": "Senior Engineer",
+            "count": 5,
+            "medianWage": 190000
+          },
+          {
+            "title": "Senior Data Scientist, Systems Performance - Analysis",
+            "count": 1,
+            "medianWage": 198000
+          },
+          {
+            "title": "Software Engineer",
+            "count": 1,
+            "medianWage": 150000
+          },
+          {
+            "title": "Senior Machine Learning Engineer",
+            "count": 1,
+            "medianWage": 229000
+          },
+          {
+            "title": "Associate Engineer (AV Test Engineering)",
+            "count": 1,
+            "medianWage": 93785.74
+          }
+        ],
+        "wageMedian": 190000,
+        "wageMin": 93785.74,
+        "wageMax": 295000,
+        "topCities": [
+          {
+            "city": "Las Vegas",
+            "state": "NV",
+            "count": 8
+          },
+          {
+            "city": "Pittsburgh",
+            "state": "PA",
+            "count": 3
+          },
+          {
+            "city": "Boston",
+            "state": "MA",
+            "count": 2
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "may-mobility",
+      "companyName": "May Mobility",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "May Mobility",
+        "MAY MOBILITY INC",
+        "May Mobility, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 7,
+          "topTitles": [
+            {
+              "title": "Senior Autonomy Engineer",
+              "count": 2,
+              "medianWage": 185000
+            },
+            {
+              "title": "Senior Machine Learning Engineer",
+              "count": 1,
+              "medianWage": 215250
+            },
+            {
+              "title": "Senior Product Safety Engineer II",
+              "count": 1,
+              "medianWage": 145000
+            },
+            {
+              "title": "Senior Systems Engineer",
+              "count": 1,
+              "medianWage": 130000
+            },
+            {
+              "title": "Staff Autonomy Engineer",
+              "count": 1,
+              "medianWage": 251500.08
+            }
+          ],
+          "wageMedian": 185000,
+          "wageMin": 130000,
+          "wageMax": 251500.08,
+          "topCities": [
+            {
+              "city": "Ann Arbor",
+              "state": "MI",
+              "count": 4
+            },
+            {
+              "city": "Mooresville",
+              "state": "NC",
+              "count": 1
+            },
+            {
+              "city": "Oakland",
+              "state": "CA",
+              "count": 1
+            },
+            {
+              "city": "Fairfax",
+              "state": "VA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 7,
+        "topTitles": [
+          {
+            "title": "Senior Autonomy Engineer",
+            "count": 2,
+            "medianWage": 185000
+          },
+          {
+            "title": "Senior Machine Learning Engineer",
+            "count": 1,
+            "medianWage": 215250
+          },
+          {
+            "title": "Senior Product Safety Engineer II",
+            "count": 1,
+            "medianWage": 145000
+          },
+          {
+            "title": "Senior Systems Engineer",
+            "count": 1,
+            "medianWage": 130000
+          },
+          {
+            "title": "Staff Autonomy Engineer",
+            "count": 1,
+            "medianWage": 251500.08
+          }
+        ],
+        "wageMedian": 185000,
+        "wageMin": 130000,
+        "wageMax": 251500.08,
+        "topCities": [
+          {
+            "city": "Ann Arbor",
+            "state": "MI",
+            "count": 4
+          },
+          {
+            "city": "Mooresville",
+            "state": "NC",
+            "count": 1
+          },
+          {
+            "city": "Oakland",
+            "state": "CA",
+            "count": 1
+          },
+          {
+            "city": "Fairfax",
+            "state": "VA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "stack-av",
+      "companyName": "Stack AV",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Stack AV",
+        "STACK AV INC",
+        "STACK OPERATIONS INC",
+        "Stack AV Co"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 7,
+          "topTitles": [
+            {
+              "title": "Senior Software Engineer",
+              "count": 4,
+              "medianWage": 189592
+            },
+            {
+              "title": "Senior Hardware Engineer",
+              "count": 2,
+              "medianWage": 182437
+            },
+            {
+              "title": "Senior Staff Software Engineer",
+              "count": 1,
+              "medianWage": 221187
+            }
+          ],
+          "wageMedian": 206086,
+          "wageMin": 148450,
+          "wageMax": 221187,
+          "topCities": [
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 2
+            },
+            {
+              "city": "Pittsburgh",
+              "state": "PA",
+              "count": 1
+            },
+            {
+              "city": "Bothell",
+              "state": "WA",
+              "count": 1
+            },
+            {
+              "city": "Fremont",
+              "state": "CA",
+              "count": 1
+            },
+            {
+              "city": "Shoreline",
+              "state": "WA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 7,
+        "topTitles": [
+          {
+            "title": "Senior Software Engineer",
+            "count": 4,
+            "medianWage": 189592
+          },
+          {
+            "title": "Senior Hardware Engineer",
+            "count": 2,
+            "medianWage": 182437
+          },
+          {
+            "title": "Senior Staff Software Engineer",
+            "count": 1,
+            "medianWage": 221187
+          }
+        ],
+        "wageMedian": 206086,
+        "wageMin": 148450,
+        "wageMax": 221187,
+        "topCities": [
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 2
+          },
+          {
+            "city": "Pittsburgh",
+            "state": "PA",
+            "count": 1
+          },
+          {
+            "city": "Bothell",
+            "state": "WA",
+            "count": 1
+          },
+          {
+            "city": "Fremont",
+            "state": "CA",
+            "count": 1
+          },
+          {
+            "city": "Shoreline",
+            "state": "WA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "waymo",
+      "companyName": "Waymo",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Waymo",
+        "WAYMO LLC",
+        "Waymo LLC"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 84,
+          "topTitles": [
+            {
+              "title": "Software Engineer",
+              "count": 27,
+              "medianWage": 205000
+            },
+            {
+              "title": "Machine Learning Engineer",
+              "count": 6,
+              "medianWage": 225000
+            },
+            {
+              "title": "Senior Machine Learning Engineer",
+              "count": 5,
+              "medianWage": 250000
+            },
+            {
+              "title": "Senior Software Engineer",
+              "count": 3,
+              "medianWage": 250000
+            },
+            {
+              "title": "Staff Software Engineer",
+              "count": 3,
+              "medianWage": 295000
+            }
+          ],
+          "wageMedian": 235000,
+          "wageMin": 152000,
+          "wageMax": 393000,
+          "topCities": [
+            {
+              "city": "Mountain View",
+              "state": "CA",
+              "count": 61
+            },
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 13
+            },
+            {
+              "city": "Kirkland",
+              "state": "WA",
+              "count": 4
+            },
+            {
+              "city": "New York",
+              "state": "NY",
+              "count": 4
+            },
+            {
+              "city": "Seattle",
+              "state": "WA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 84,
+        "topTitles": [
+          {
+            "title": "Software Engineer",
+            "count": 27,
+            "medianWage": 205000
+          },
+          {
+            "title": "Machine Learning Engineer",
+            "count": 6,
+            "medianWage": 225000
+          },
+          {
+            "title": "Senior Machine Learning Engineer",
+            "count": 5,
+            "medianWage": 250000
+          },
+          {
+            "title": "Senior Software Engineer",
+            "count": 3,
+            "medianWage": 250000
+          },
+          {
+            "title": "Staff Software Engineer",
+            "count": 3,
+            "medianWage": 295000
+          }
+        ],
+        "wageMedian": 235000,
+        "wageMin": 152000,
+        "wageMax": 393000,
+        "topCities": [
+          {
+            "city": "Mountain View",
+            "state": "CA",
+            "count": 61
+          },
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 13
+          },
+          {
+            "city": "Kirkland",
+            "state": "WA",
+            "count": 4
+          },
+          {
+            "city": "New York",
+            "state": "NY",
+            "count": 4
+          },
+          {
+            "city": "Seattle",
+            "state": "WA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "1x",
+      "companyName": "1X",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "1X",
+        "1X TECHNOLOGIES INC",
+        "HALODI ROBOTICS INC",
+        "1X Technologies, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 12,
+          "topTitles": [
+            {
+              "title": "AI Researcher",
+              "count": 6,
+              "medianWage": 250000
+            },
+            {
+              "title": "Software Engineer - Robotic Controls",
+              "count": 2,
+              "medianWage": 200000
+            },
+            {
+              "title": "Senior Staff – Cloud Security Architect-Security Engineering",
+              "count": 2,
+              "medianWage": 201282
+            },
+            {
+              "title": "Supplier Development Engineer",
+              "count": 1,
+              "medianWage": 160659
+            },
+            {
+              "title": "Senior FEA Simulation Engineer, Thermal",
+              "count": 1,
+              "medianWage": 134493
+            }
+          ],
+          "wageMedian": 201282,
+          "wageMin": 134493,
+          "wageMax": 350000,
+          "topCities": [
+            {
+              "city": "San Carlos",
+              "state": "CA",
+              "count": 12
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 12,
+        "topTitles": [
+          {
+            "title": "AI Researcher",
+            "count": 6,
+            "medianWage": 250000
+          },
+          {
+            "title": "Software Engineer - Robotic Controls",
+            "count": 2,
+            "medianWage": 200000
+          },
+          {
+            "title": "Senior Staff – Cloud Security Architect-Security Engineering",
+            "count": 2,
+            "medianWage": 201282
+          },
+          {
+            "title": "Supplier Development Engineer",
+            "count": 1,
+            "medianWage": 160659
+          },
+          {
+            "title": "Senior FEA Simulation Engineer, Thermal",
+            "count": 1,
+            "medianWage": 134493
+          }
+        ],
+        "wageMedian": 201282,
+        "wageMin": 134493,
+        "wageMax": 350000,
+        "topCities": [
+          {
+            "city": "San Carlos",
+            "state": "CA",
+            "count": 12
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "skydio",
+      "companyName": "Skydio",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Skydio",
+        "SKYDIO INC",
+        "Skydio, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 11,
+          "topTitles": [
+            {
+              "title": "Senior Materials Program Manager",
+              "count": 3,
+              "medianWage": 185000
+            },
+            {
+              "title": "Senior Procurement Logistics Engineer",
+              "count": 1,
+              "medianWage": 147750
+            },
+            {
+              "title": "Manufacturing Quality Engineer",
+              "count": 1,
+              "medianWage": 160000
+            },
+            {
+              "title": "Senior Hardware Test and Reliability Engineer",
+              "count": 1,
+              "medianWage": 230000
+            },
+            {
+              "title": "Senior Material Flow Engineer",
+              "count": 1,
+              "medianWage": 193000
+            }
+          ],
+          "wageMedian": 193000,
+          "wageMin": 147750,
+          "wageMax": 250000,
+          "topCities": [
+            {
+              "city": "Hayward",
+              "state": "CA",
+              "count": 6
+            },
+            {
+              "city": "San Mateo",
+              "state": "CA",
+              "count": 5
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 11,
+        "topTitles": [
+          {
+            "title": "Senior Materials Program Manager",
+            "count": 3,
+            "medianWage": 185000
+          },
+          {
+            "title": "Senior Procurement Logistics Engineer",
+            "count": 1,
+            "medianWage": 147750
+          },
+          {
+            "title": "Manufacturing Quality Engineer",
+            "count": 1,
+            "medianWage": 160000
+          },
+          {
+            "title": "Senior Hardware Test and Reliability Engineer",
+            "count": 1,
+            "medianWage": 230000
+          },
+          {
+            "title": "Senior Material Flow Engineer",
+            "count": 1,
+            "medianWage": 193000
+          }
+        ],
+        "wageMedian": 193000,
+        "wageMin": 147750,
+        "wageMax": 250000,
+        "topCities": [
+          {
+            "city": "Hayward",
+            "state": "CA",
+            "count": 6
+          },
+          {
+            "city": "San Mateo",
+            "state": "CA",
+            "count": 5
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "physical-intelligence",
+      "companyName": "Physical Intelligence",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Physical Intelligence",
+        "PHYSICAL INTELLIGENCE INC",
+        "Physical Intelligence PI, Inc"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 1,
+          "topTitles": [
+            {
+              "title": "Robot Test Engineer",
+              "count": 1,
+              "medianWage": 210000
+            }
+          ],
+          "wageMedian": 210000,
+          "wageMin": 210000,
+          "wageMax": 210000,
+          "topCities": [
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 1,
+        "topTitles": [
+          {
+            "title": "Robot Test Engineer",
+            "count": 1,
+            "medianWage": 210000
+          }
+        ],
+        "wageMedian": 210000,
+        "wageMin": 210000,
+        "wageMax": 210000,
+        "topCities": [
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "sereact",
+      "companyName": "Sereact",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "standard-bots",
+      "companyName": "Standard Bots",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Standard Bots",
+        "STANDARD BOTS INC",
+        "Standard Bots Company"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 1,
+          "topTitles": [
+            {
+              "title": "Software Machine Learning Engineer",
+              "count": 1,
+              "medianWage": 190000
+            }
+          ],
+          "wageMedian": 190000,
+          "wageMin": 190000,
+          "wageMax": 190000,
+          "topCities": [
+            {
+              "city": "New York",
+              "state": "NY",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 1,
+        "topTitles": [
+          {
+            "title": "Software Machine Learning Engineer",
+            "count": 1,
+            "medianWage": 190000
+          }
+        ],
+        "wageMedian": 190000,
+        "wageMin": 190000,
+        "wageMax": 190000,
+        "topCities": [
+          {
+            "city": "New York",
+            "state": "NY",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "generalist",
+      "companyName": "Generalist",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "reflex-robotics",
+      "companyName": "Reflex Robotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "foxglove",
+      "companyName": "Foxglove",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "sanctuary-ai",
+      "companyName": "Sanctuary AI",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "applied-intuition",
+      "companyName": "Applied Intuition",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Applied Intuition",
+        "APPLIED INTUITION INC",
+        "Applied Intuition, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 35,
+          "topTitles": [
+            {
+              "title": "Software Engineer",
+              "count": 5,
+              "medianWage": 235400
+            },
+            {
+              "title": "Validation Engineer",
+              "count": 3,
+              "medianWage": 215000
+            },
+            {
+              "title": "System Safety Engineer, Vehicle OS",
+              "count": 2,
+              "medianWage": 230000
+            },
+            {
+              "title": "System Safety Engineer",
+              "count": 2,
+              "medianWage": 240000
+            },
+            {
+              "title": "Technical Program Manager",
+              "count": 2,
+              "medianWage": 200000
+            }
+          ],
+          "wageMedian": 215000,
+          "wageMin": 115000,
+          "wageMax": 320000,
+          "topCities": [
+            {
+              "city": "Sunnyvale",
+              "state": "CA",
+              "count": 35
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 35,
+        "topTitles": [
+          {
+            "title": "Software Engineer",
+            "count": 5,
+            "medianWage": 235400
+          },
+          {
+            "title": "Validation Engineer",
+            "count": 3,
+            "medianWage": 215000
+          },
+          {
+            "title": "System Safety Engineer, Vehicle OS",
+            "count": 2,
+            "medianWage": 230000
+          },
+          {
+            "title": "System Safety Engineer",
+            "count": 2,
+            "medianWage": 240000
+          },
+          {
+            "title": "Technical Program Manager",
+            "count": 2,
+            "medianWage": 200000
+          }
+        ],
+        "wageMedian": 215000,
+        "wageMin": 115000,
+        "wageMax": 320000,
+        "topCities": [
+          {
+            "city": "Sunnyvale",
+            "state": "CA",
+            "count": 35
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "serve-robotics",
+      "companyName": "Serve Robotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "collaborative-robotics",
+      "companyName": "Collaborative Robotics",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Collaborative Robotics",
+        "COLLABORATIVE ROBOTICS INC",
+        "Collaborative Robotics, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 1,
+          "topTitles": [
+            {
+              "title": "Senior Software Engineer, Robotics Integration",
+              "count": 1,
+              "medianWage": 188000
+            }
+          ],
+          "wageMedian": 188000,
+          "wageMin": 188000,
+          "wageMax": 188000,
+          "topCities": [
+            {
+              "city": "Santa Clara",
+              "state": "CA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 1,
+        "topTitles": [
+          {
+            "title": "Senior Software Engineer, Robotics Integration",
+            "count": 1,
+            "medianWage": 188000
+          }
+        ],
+        "wageMedian": 188000,
+        "wageMin": 188000,
+        "wageMax": 188000,
+        "topCities": [
+          {
+            "city": "Santa Clara",
+            "state": "CA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "shield-ai",
+      "companyName": "Shield AI",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Shield AI",
+        "SHIELD AI INC",
+        "Shield AI, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 1,
+          "topTitles": [
+            {
+              "title": "Senior Autonomy Engineer",
+              "count": 1,
+              "medianWage": 219475.2
+            }
+          ],
+          "wageMedian": 219475.2,
+          "wageMin": 219475.2,
+          "wageMax": 219475.2,
+          "topCities": [
+            {
+              "city": "San Diego",
+              "state": "CA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 1,
+        "topTitles": [
+          {
+            "title": "Senior Autonomy Engineer",
+            "count": 1,
+            "medianWage": 219475.2
+          }
+        ],
+        "wageMedian": 219475.2,
+        "wageMin": 219475.2,
+        "wageMax": 219475.2,
+        "topCities": [
+          {
+            "city": "San Diego",
+            "state": "CA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "anybotics",
+      "companyName": "ANYbotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "dexterity",
+      "companyName": "Dexterity",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "osaro",
+      "companyName": "OSARO",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "zoox",
+      "companyName": "Zoox",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Zoox",
+        "ZOOX INC",
+        "ZOOX, INC.",
+        "Zoox Inc.",
+        "Zoox, Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 58,
+          "topTitles": [
+            {
+              "title": "Software Engineer",
+              "count": 7,
+              "medianWage": 195000
+            },
+            {
+              "title": "Senior Software Engineer",
+              "count": 6,
+              "medianWage": 222000
+            },
+            {
+              "title": "Senior Technical Program Manager",
+              "count": 4,
+              "medianWage": 179000
+            },
+            {
+              "title": "Senior Electrical Engineer",
+              "count": 2,
+              "medianWage": 190000
+            },
+            {
+              "title": "Senior Lidar Engineer",
+              "count": 2,
+              "medianWage": 190000
+            }
+          ],
+          "wageMedian": 189821,
+          "wageMin": 131560,
+          "wageMax": 264000,
+          "topCities": [
+            {
+              "city": "Foster City",
+              "state": "CA",
+              "count": 48
+            },
+            {
+              "city": "Hayward",
+              "state": "CA",
+              "count": 6
+            },
+            {
+              "city": "Seattle",
+              "state": "WA",
+              "count": 2
+            },
+            {
+              "city": "San Diego",
+              "state": "CA",
+              "count": 1
+            },
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 58,
+        "topTitles": [
+          {
+            "title": "Software Engineer",
+            "count": 7,
+            "medianWage": 195000
+          },
+          {
+            "title": "Senior Software Engineer",
+            "count": 6,
+            "medianWage": 222000
+          },
+          {
+            "title": "Senior Technical Program Manager",
+            "count": 4,
+            "medianWage": 179000
+          },
+          {
+            "title": "Senior Electrical Engineer",
+            "count": 2,
+            "medianWage": 190000
+          },
+          {
+            "title": "Senior Lidar Engineer",
+            "count": 2,
+            "medianWage": 190000
+          }
+        ],
+        "wageMedian": 189821,
+        "wageMin": 131560,
+        "wageMax": 264000,
+        "topCities": [
+          {
+            "city": "Foster City",
+            "state": "CA",
+            "count": 48
+          },
+          {
+            "city": "Hayward",
+            "state": "CA",
+            "count": 6
+          },
+          {
+            "city": "Seattle",
+            "state": "WA",
+            "count": 2
+          },
+          {
+            "city": "San Diego",
+            "state": "CA",
+            "count": 1
+          },
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "waabi",
+      "companyName": "Waabi",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "Waabi",
+        "WAABI INNOVATION INC",
+        "WAABI INC",
+        "Waabi US Inc."
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 6,
+          "topTitles": [
+            {
+              "title": "Software Developer II",
+              "count": 3,
+              "medianWage": 171600
+            },
+            {
+              "title": "Principal Researcher",
+              "count": 1,
+              "medianWage": 326996.8
+            },
+            {
+              "title": "Sr. Software Developer",
+              "count": 1,
+              "medianWage": 198198
+            },
+            {
+              "title": "Sr. Manager, Strategic Finance",
+              "count": 1,
+              "medianWage": 268840
+            }
+          ],
+          "wageMedian": 193053,
+          "wageMin": 148378,
+          "wageMax": 326996.8,
+          "topCities": [
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 2
+            },
+            {
+              "city": "Champaign",
+              "state": "IL",
+              "count": 1
+            },
+            {
+              "city": "Santa Clara",
+              "state": "CA",
+              "count": 1
+            },
+            {
+              "city": "Weehawken",
+              "state": "NJ",
+              "count": 1
+            },
+            {
+              "city": "Weehawken Township",
+              "state": "NJ",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 6,
+        "topTitles": [
+          {
+            "title": "Software Developer II",
+            "count": 3,
+            "medianWage": 171600
+          },
+          {
+            "title": "Principal Researcher",
+            "count": 1,
+            "medianWage": 326996.8
+          },
+          {
+            "title": "Sr. Software Developer",
+            "count": 1,
+            "medianWage": 198198
+          },
+          {
+            "title": "Sr. Manager, Strategic Finance",
+            "count": 1,
+            "medianWage": 268840
+          }
+        ],
+        "wageMedian": 193053,
+        "wageMin": 148378,
+        "wageMax": 326996.8,
+        "topCities": [
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 2
+          },
+          {
+            "city": "Champaign",
+            "state": "IL",
+            "count": 1
+          },
+          {
+            "city": "Santa Clara",
+            "state": "CA",
+            "count": 1
+          },
+          {
+            "city": "Weehawken",
+            "state": "NJ",
+            "count": 1
+          },
+          {
+            "city": "Weehawken Township",
+            "state": "NJ",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "pickle-robot",
+      "companyName": "Pickle Robot",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "ambi-robotics",
+      "companyName": "Ambi Robotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "agile-robots",
+      "companyName": "Agile Robots",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "humanoid",
+      "companyName": "Humanoid",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "openai",
+      "companyName": "OpenAI",
+      "dolMatched": true,
+      "matchedEmployerNames": [
+        "OpenAI",
+        "OPENAI LLC",
+        "OPENAI, INC.",
+        "OPENAI OPCO LLC",
+        "OpenAI OpCo, LLC"
+      ],
+      "fiscalYears": [
+        {
+          "fiscalYear": "2026",
+          "h1bCertified": 69,
+          "topTitles": [
+            {
+              "title": "Member of Technical Staff",
+              "count": 24,
+              "medianWage": 250000
+            },
+            {
+              "title": "Member of Support and Community Staff",
+              "count": 5,
+              "medianWage": 250000
+            },
+            {
+              "title": "Member of Forward Deployed Staff",
+              "count": 4,
+              "medianWage": 250000
+            },
+            {
+              "title": "Member of Go to Market Staff",
+              "count": 4,
+              "medianWage": 250000
+            },
+            {
+              "title": "Member of Technical Staff (Software Engineer)",
+              "count": 4,
+              "medianWage": 170000
+            }
+          ],
+          "wageMedian": 250000,
+          "wageMin": 168000,
+          "wageMax": 640000,
+          "topCities": [
+            {
+              "city": "San Francisco",
+              "state": "CA",
+              "count": 67
+            },
+            {
+              "city": "New York",
+              "state": "NY",
+              "count": 1
+            },
+            {
+              "city": "Somerville",
+              "state": "MA",
+              "count": 1
+            }
+          ],
+          "permFilings": 0
+        }
+      ],
+      "latestFy": {
+        "fiscalYear": "2026",
+        "h1bCertified": 69,
+        "topTitles": [
+          {
+            "title": "Member of Technical Staff",
+            "count": 24,
+            "medianWage": 250000
+          },
+          {
+            "title": "Member of Support and Community Staff",
+            "count": 5,
+            "medianWage": 250000
+          },
+          {
+            "title": "Member of Forward Deployed Staff",
+            "count": 4,
+            "medianWage": 250000
+          },
+          {
+            "title": "Member of Go to Market Staff",
+            "count": 4,
+            "medianWage": 250000
+          },
+          {
+            "title": "Member of Technical Staff (Software Engineer)",
+            "count": 4,
+            "medianWage": 170000
+          }
+        ],
+        "wageMedian": 250000,
+        "wageMin": 168000,
+        "wageMax": 640000,
+        "topCities": [
+          {
+            "city": "San Francisco",
+            "state": "CA",
+            "count": 67
+          },
+          {
+            "city": "New York",
+            "state": "NY",
+            "count": 1
+          },
+          {
+            "city": "Somerville",
+            "state": "MA",
+            "count": 1
+          }
+        ],
+        "permFilings": 0
+      },
+      "priorFy": null
+    },
+    {
+      "companySlug": "neura-robotics",
+      "companyName": "NEURA Robotics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "autostore",
+      "companyName": "AutoStore",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "boston-dynamics",
+      "companyName": "Boston Dynamics",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "exotec",
+      "companyName": "Exotec",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    },
+    {
+      "companySlug": "flyability",
+      "companyName": "Flyability",
+      "dolMatched": false,
+      "matchedEmployerNames": [],
+      "fiscalYears": [],
+      "latestFy": null,
+      "priorFy": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "aliases": [
+    {
+      "companySlug": "anduril",
+      "dolEmployerNames": ["ANDURIL INDUSTRIES INC", "ANDURIL INDUSTRIES, INC."]
+    },
+    {
+      "companySlug": "waymo",
+      "dolEmployerNames": ["WAYMO LLC"]
+    },
+    {
+      "companySlug": "zipline",
+      "dolEmployerNames": ["ZIPLINE INTERNATIONAL INC", "ZIPLINE"]
+    },
+    {
+      "companySlug": "agility-robotics",
+      "dolEmployerNames": ["AGILITY ROBOTICS INC"]
+    },
+    {
+      "companySlug": "figure",
+      "dolEmployerNames": ["FIGURE AI INC", "FIGURE AI, INC."]
+    }
+  ]
+}

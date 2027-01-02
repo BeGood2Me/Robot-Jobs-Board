@@ -57,6 +57,8 @@ export default async function LocationJobsPage({ params }: PageProps<'/locations
     place && FACET_PLACE_SLUGS.has(place)
       ? await loadHubFacets(resolved.filter, { showCities: true })
       : undefined;
+  const intelHref =
+    resolved.filter.kind === 'country' ? `/intelligence/locations/${place}` : undefined;
   return (
     <SeoJobList
       h1={copy.h1}
@@ -68,6 +70,8 @@ export default async function LocationJobsPage({ params }: PageProps<'/locations
       path={path}
       description={copy.description}
       facets={facets}
+      intelHref={intelHref}
+      intelLabel={`Hiring intelligence for ${resolved.label}`}
     />
   );
 }

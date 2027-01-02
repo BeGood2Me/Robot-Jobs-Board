@@ -27,6 +27,9 @@ tsconfig.tsbuildinfo
 apps/web/public/snapshot/**
 !apps/web/public/snapshot/.gitkeep
 
+# DOL source workbooks (large); commit slim lca-fy*.csv + visa-sponsors.json after refresh.
+data/dol/*.xlsx
+
 # Private local notes, plans, and outreach — never commit.
 docs/
 .env*

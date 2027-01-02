@@ -62,9 +62,8 @@ function snapshotDataBaseUrl(): string {
   return resolveSnapshotBaseUrl();
 }
 
-/** Manifest polls often so a new ingest is visible even when /api/revalidate is blocked (Attack Challenge). */
-/** Manifest is small; ingest revalidate busts the board tag. Avoid 60s polls burning Fluid CPU. */
-const MANIFEST_REVALIDATE_SECONDS = 3600;
+/** Manifest is tiny — poll often so tools/pages pick up a new CDN snapshot without waiting on revalidate. */
+const MANIFEST_REVALIDATE_SECONDS = 300;
 
 /**
  * Fetch snapshot bytes.
@@ -135,6 +134,12 @@ const readManifest = cache(async (): Promise<SnapshotManifest | null> => {
   } catch {
     return null;
   }
+});
+
+/** Snapshot ingest timestamp — used to bust tools caches when the CDN board updates. */
+export const getPublicSnapshotGeneratedAt = cache(async (): Promise<string | null> => {
+  const manifest = await readManifest();
+  return manifest?.generatedAt?.trim() ?? null;
 });
 
 async function bodiesShardsEnabled(): Promise<boolean> {

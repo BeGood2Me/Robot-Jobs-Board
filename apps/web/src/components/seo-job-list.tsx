@@ -29,6 +29,8 @@ export function SeoJobList({
   description,
   facets,
   showFeaturedCta = true,
+  intelHref,
+  intelLabel = 'Hiring intelligence for this hub',
 }: {
   h1: string;
   intro: string;
@@ -40,6 +42,8 @@ export function SeoJobList({
   description: string;
   facets?: { companies?: HubFacetLink[]; cities?: HubFacetLink[] };
   showFeaturedCta?: boolean;
+  intelHref?: string;
+  intelLabel?: string;
 }) {
   const related = HUB_LINKS.filter((link) => link.href !== path);
 
@@ -76,6 +80,15 @@ export function SeoJobList({
         {indexable ? ' · Updated from public company ATS boards' : null}
       </p>
       <p className="mt-6 max-w-[680px] text-muted">{intro}</p>
+      {intelHref ? (
+        <p className="mt-4 max-w-[680px] text-sm">
+          <Link href={intelHref} className="font-semibold text-accent underline">
+            {intelLabel}
+          </Link>
+          {' — '}
+          listed pay, skills, and employer counts from the same daily snapshot (not individual listings).
+        </p>
+      ) : null}
       {showFeaturedCta ? <HubFeaturedCta /> : null}
       {facets ? <HubFacetChips companies={facets.companies} cities={facets.cities} /> : null}
       {!indexable ? (

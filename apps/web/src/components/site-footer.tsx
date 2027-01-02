@@ -30,6 +30,12 @@ export function SiteFooter() {
           <Link href="/guides" className="hover:text-foreground">
             Guides
           </Link>
+          <Link href="/tools" className="hover:text-foreground">
+            Tools
+          </Link>
+          <Link href="/tools/visa-sponsors" className="hover:text-foreground">
+            Visa sponsors
+          </Link>
           <Link href="/llms.txt" className="hover:text-foreground">
             llms.txt
           </Link>

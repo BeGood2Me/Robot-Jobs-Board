@@ -73,7 +73,11 @@ export default function BlogIndexPage() {
         <Link href="/" className="underline">
           open robotics jobs
         </Link>{' '}
-        and filter by entry level or robot type.
+        and filter by entry level or robot type. Snapshot-wide{' '}
+        <Link href="/intelligence" className="underline">
+          hiring intelligence
+        </Link>{' '}
+        covers pay and skills across the board.
       </p>
       <div className="mt-10 space-y-12">
         {grouped.map((group) => (

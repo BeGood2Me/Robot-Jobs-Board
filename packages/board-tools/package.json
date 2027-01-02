@@ -1,0 +1,29 @@
+{
+  "name": "@robot-jobs-board/board-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./visa": "./src/visa/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "lint": "echo \"no lint\"",
+    "visa:dol-fetch": "tsx src/visa/dol-fetch-cli.ts",
+    "visa:refresh": "tsx src/visa/refresh-cli.ts"
+  },
+  "dependencies": {
+    "@robot-jobs-board/db": "workspace:*",
+    "@robot-jobs-board/intel": "workspace:*",
+    "@robot-jobs-board/snapshot": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "playwright": "^1.49.1",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "xlsx": "^0.18.5"
+  }
+}

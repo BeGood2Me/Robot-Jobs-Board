@@ -17,6 +17,8 @@
     "@robot-jobs-board/db": "workspace:*",
     "@robot-jobs-board/ingestion": "workspace:*",
     "@robot-jobs-board/mcp": "workspace:*",
+    "@robot-jobs-board/intel": "workspace:*",
+    "@robot-jobs-board/board-tools": "workspace:*",
     "@robot-jobs-board/snapshot": "workspace:*",
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.10.5",

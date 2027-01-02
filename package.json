@@ -23,8 +23,11 @@
     "snapshot:export": "pnpm --filter @robot-jobs-board/snapshot export",
     "snapshot:export:feeds": "pnpm --filter @robot-jobs-board/snapshot export:feeds",
     "snapshot:upload": "pnpm --filter @robot-jobs-board/snapshot upload",
+    "snapshot:pull": "node scripts/pull-snapshot-cdn.mjs",
     "snapshot:export:feeds:upload": "pnpm --filter @robot-jobs-board/snapshot export:feeds:upload",
     "mcp": "pnpm --filter @robot-jobs-board/mcp start",
+    "visa:dol-fetch": "pnpm --filter @robot-jobs-board/board-tools visa:dol-fetch",
+    "visa:refresh": "pnpm --filter @robot-jobs-board/board-tools visa:refresh",
     "job-stats": "node scripts/job-listing-stats.mjs",
     "postinstall": "pnpm db:generate"
   },

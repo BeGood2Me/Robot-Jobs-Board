@@ -9,5 +9,6 @@ export function domainStaticParams(): Array<{ slug: string }> {
 }
 
 export function placeStaticParams(): Array<{ place: string }> {
-  return staticParams.places.length ? staticParams.places : [{ place: 'remote-robotics-jobs' }];
+  const places = staticParams.places.filter((row) => Boolean(row.place?.trim()));
+  return places.length ? places : [{ place: 'remote-robotics-jobs' }];
 }

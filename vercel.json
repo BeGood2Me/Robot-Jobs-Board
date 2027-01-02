@@ -13,6 +13,18 @@
       "schedule": "0 7 * * *"
     },
     {
+      "path": "/api/cron/revalidate-snapshot",
+      "schedule": "12 7 * * *"
+    },
+    {
+      "path": "/api/cron/revalidate-snapshot",
+      "schedule": "35 10 * * *"
+    },
+    {
+      "path": "/api/cron/revalidate-snapshot",
+      "schedule": "5 20 * * *"
+    },
+    {
       "path": "/api/cron/promote-featured-waitlist",
       "schedule": "15 * * * *"
     }
