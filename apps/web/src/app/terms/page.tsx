@@ -4,17 +4,17 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Terms of use',
   description:
-    'Terms for using Robot Jobs Board, including access rights, listing disclaimers, liability limits, and Irish governing law.',
+    'Terms for using Robot Jobs Board, including Featured checkout, tools and intelligence disclaimers, listing rules, and Irish governing law.',
   alternates: { canonical: '/terms' },
 };
 
-const UPDATED = 'October 31, 2026';
+const UPDATED = 'January 2, 2027';
 
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="max-w-[680px] text-4xl font-semibold text-balance">Terms of use</h1>
-      <p className="mt-3 font-mono text-sm text-muted">Version 1.2 · Last revised {UPDATED}</p>
+      <p className="mt-3 font-mono text-sm text-muted">Version 1.3 · Last revised {UPDATED}</p>
       <p className="mt-2 text-sm text-muted">
         Based on the{' '}
         <a
@@ -58,7 +58,8 @@ export default function TermsPage() {
           <p className="mt-3">
             Subject to these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to
             access and use the Site for your own personal, non-commercial purposes (including job search and reading
-            career guides).
+            career guides). Employers may use the Site to purchase and manage{' '}
+            <strong className="font-semibold text-foreground">Featured</strong> listings through our checkout flow.
           </p>
           <h3 className="mt-4 text-lg font-semibold text-foreground">2.2 Restrictions</h3>
           <p className="mt-3">You may not:</p>
@@ -68,7 +69,12 @@ export default function TermsPage() {
             <li>access the Site in order to build a similar or competing product or service;</li>
             <li>
               scrape, harvest, or bulk-download listings in a way that harms the Service or violates an employer&apos;s
-              terms (ordinary search-engine crawling is permitted);
+              terms (ordinary search-engine crawling is permitted; documented use of our RSS feeds,{' '}
+              <Link href="/tools/embed" className="underline">
+                embed widgets
+              </Link>
+              , public MCP endpoint, and <Link href="/llms.txt" className="underline">llms.txt</Link> within reasonable
+              rate and attribution norms is permitted);
             </li>
             <li>
               copy, reproduce, distribute, republish, download, display, post, or transmit any part of the Site except
@@ -106,13 +112,15 @@ export default function TermsPage() {
           </p>
           <h3 className="mt-4 text-lg font-semibold text-foreground">2.8 Employers</h3>
           <p className="mt-3">
-            Direct posting is not a paid product yet. If you send a public board URL through{' '}
+            We index public robotics listings from employer career pages and ATS feeds without charge. Through{' '}
             <Link href="/post-a-job" className="underline">
               Post a job
-            </Link>
-            , we may ingest listings from that board. Candidates still apply on your ATS. You are responsible for the
-            accuracy and legality of your own postings and confirm you have the right to make those public postings
-            available for indexing.
+            </Link>{' '}
+            employers may purchase <strong className="font-semibold text-foreground">Featured</strong> placement (paid
+            via Stripe) for a job URL you provide. You may also contact us with a public board URL for inclusion in our
+            ingest. Candidates always apply on your ATS. You are responsible for the accuracy and legality of your
+            postings and confirm you have the right to make them available for indexing and, if applicable, for paid
+            promotion on the Site.
           </p>
           <h3 className="mt-4 text-lg font-semibold text-foreground">2.9 Sponsored and Featured listings</h3>
           <p className="mt-3">
@@ -126,6 +134,14 @@ export default function TermsPage() {
             fee if you apply through our link to a third-party job page. Sponsored listings are labeled on the board and
             on the job page near apply links. That compensation does not change how we index ordinary employer career
             feeds.
+          </p>
+          <h3 className="mt-4 text-lg font-semibold text-foreground">2.10 Tools and intelligence</h3>
+          <p className="mt-3">
+            The Site includes free tools and aggregate hiring intelligence derived from public job listings (for example
+            visa sponsor matching using U.S. DOL disclosure data, pay and skills summaries, and guides). These are
+            informational only — not immigration, legal, tax, or employment advice. Do not rely on them as the sole basis
+            for hiring, sponsorship, or compensation decisions. Always verify on the employer ATS and with qualified
+            advisors.
           </p>
         </section>
 
@@ -168,7 +184,8 @@ export default function TermsPage() {
           <p className="mt-3">
             The Site is provided &quot;as is&quot; and &quot;as available,&quot; to the fullest extent permitted by law.
             We do not warrant that every robotics job is listed, that a listing is still open, that pay or location is
-            correct, or that the Site will be uninterrupted, error-free, or secure. Nothing in these Terms excludes or
+            correct, that tools or intelligence outputs are complete or error-free, or that the Site will be
+            uninterrupted, error-free, or secure. Nothing in these Terms excludes or
             limits liability for death or personal injury caused by negligence, fraud, or any other liability that
             cannot be excluded or limited under Irish or EU law. If you are a consumer in the EEA or UK, your mandatory
             statutory rights are not affected.
@@ -191,7 +208,7 @@ export default function TermsPage() {
           <p className="mt-3">
             These Terms remain in effect while you use the Site. We may suspend or terminate your access at any time and
             for any reason, including if we believe you have violated these Terms. Upon termination, Sections 2.2
-            through 2.8 and Sections 3 through 11 survive.
+            through 2.10 and Sections 3 through 11 survive.
           </p>
         </section>
 

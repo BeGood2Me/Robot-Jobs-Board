@@ -32,6 +32,13 @@ async function main() {
   await call(tools, 'get_job', { id: search.jobs[0].id });
   await call(tools, 'list_companies', { q: 'figure', limit: 5 });
   await call(tools, 'get_company', { slug: 'figure' });
+  try {
+    await call(tools, 'list_visa_sponsors', { limit: 3 });
+    await call(tools, 'get_hiring_intelligence', { section: 'overview' });
+    await call(tools, 'get_embed_widget_info', { feed: 'all', limit: 5 });
+  } catch (e) {
+    console.warn('visa/intel smoke skipped (needs data/visa + network):', e);
+  }
   console.log('smoke ok');
 }
 

@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { ApiError, apiGet, getSiteUrl } from './api';
 import { errorResult, jsonResult, summarizeJob } from './format';
+import { registerVisaIntelTools } from './register-visa-intel';
 import { loadBoardSnapshot, loadJobWithDescription } from './snapshot';
 
 const listSchema = z.union([z.string(), z.array(z.string())]).optional();
@@ -94,7 +95,7 @@ type FacetsResponse = {
 export function createServer() {
   const server = new McpServer({
     name: 'robot-jobs-board',
-    version: '0.1.0',
+    version: '0.2.0',
   });
   registerRobotJobsBoard(server);
   return server;
@@ -421,4 +422,5 @@ export function registerRobotJobsBoard(server: McpServer) {
     },
   );
 
+  registerVisaIntelTools(server);
 }

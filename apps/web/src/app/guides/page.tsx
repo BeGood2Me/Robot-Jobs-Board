@@ -6,7 +6,7 @@ import { blogIndexJsonLd } from '@/lib/jsonld';
 export const metadata: Metadata = {
   title: 'Robotics career guides',
   description:
-    'Learn how to become a robotics engineer, choose AMR or humanoid work, and match your skills to live robotics job posts. Guides for candidates and hiring teams.',
+    'Robotics career guides for 2027 — become a robotics engineer, compare AMR and humanoid paths, Q1 hiring and intern pay from live job posts, and write better job descriptions.',
   alternates: { canonical: '/guides' },
   openGraph: {
     title: 'Robotics career guides',
@@ -64,6 +64,14 @@ export default function BlogIndexPage() {
         , and see which{' '}
         <Link href="/guides/robotics-skills-trending-from-job-posts" className="underline">
           skills robotics jobs ask for
+        </Link>
+        . Market updates for **2027** include{' '}
+        <Link href="/guides/robotics-hiring-q1-2027-what-job-posts-show" className="underline">
+          Q1 hiring from live posts
+        </Link>{' '}
+        and{' '}
+        <Link href="/guides/robotics-intern-pay-what-job-posts-show-2027" className="underline">
+          intern pay disclosure
         </Link>
         . Hiring teams can read{' '}
         <Link href="/guides/how-to-write-robotics-job-descriptions" className="underline">

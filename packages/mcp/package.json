@@ -1,6 +1,6 @@
 {
   "name": "@robot-jobs-board/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "bin": {
@@ -19,6 +19,9 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.0",
+    "@robot-jobs-board/board-tools": "workspace:*",
+    "@robot-jobs-board/intel": "workspace:*",
+    "@robot-jobs-board/snapshot": "workspace:*",
     "zod": "^3.25.76"
   },
   "devDependencies": {

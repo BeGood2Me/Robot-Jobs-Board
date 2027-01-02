@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     '*': ['./public/snapshot/jobs/**/*'],
   },
+  outputFileTracingIncludes: {
+    '/api/mcp': ['../../data/visa/**/*'],
+    '/api/mcp/route': ['../../data/visa/**/*'],
+  },
   serverExternalPackages: ['@prisma/client', 'prisma', 'stripe'],
   images: {
     remotePatterns: [

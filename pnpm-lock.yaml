@@ -230,6 +230,15 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.25.0
         version: 1.30.0(zod@3.25.76)
+      '@robot-jobs-board/board-tools':
+        specifier: workspace:*
+        version: link:../board-tools
+      '@robot-jobs-board/intel':
+        specifier: workspace:*
+        version: link:../intel
+      '@robot-jobs-board/snapshot':
+        specifier: workspace:*
+        version: link:../snapshot
       zod:
         specifier: ^3.25.76
         version: 3.25.76

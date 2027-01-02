@@ -4,11 +4,11 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy policy',
   description:
-    'How Robot Jobs Board collects, uses, and shares personal information when you browse robotics jobs, subscribe for hiring updates, or contact us.',
+    'How Robot Jobs Board collects, uses, and shares personal information when you browse robotics jobs, subscribe for updates, purchase Featured placement, or contact us.',
   alternates: { canonical: '/privacy' },
 };
 
-const UPDATED = 'September 25, 2026';
+const UPDATED = 'January 2, 2027';
 
 export default function PrivacyPage() {
   return (
@@ -43,8 +43,9 @@ export default function PrivacyPage() {
         <p>
           Robot Jobs Board (&quot;Robot Jobs Board,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) is operated
           from Ireland and runs a public robotics job board that indexes open roles from company career pages and
-          applicant tracking systems. This Privacy Policy describes how we process personal information collected
-          through our website at{' '}
+          applicant tracking systems, plus career guides, hiring intelligence, tools (such as visa sponsor matching and
+          embeddable job widgets), and a public MCP endpoint for agents. This Privacy Policy describes how we process
+          personal information collected through our website at{' '}
           <Link href="https://www.robotjobsboard.com" className="underline">
             robotjobsboard.com
           </Link>{' '}
@@ -135,11 +136,20 @@ export default function PrivacyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <span className="font-semibold text-foreground">Contact data</span>, such as your name, work email, and
-              message content when you use{' '}
+              message content when you email hello@robotjobsboard.com or use non-checkout flows on{' '}
               <Link href="/post-a-job" className="underline">
                 Post a job
-              </Link>{' '}
-              or email hello@robotjobsboard.com.
+              </Link>
+              .
+            </li>
+            <li>
+              <span className="font-semibold text-foreground">Featured listing and checkout data</span> when an employer
+              purchases <strong className="font-semibold text-foreground">Featured</strong> placement, such as a receipt
+              email address, public job or ATS URLs, company and job titles we display, and optional add-ons you select
+              (highlight, frame, motion). Payment card numbers and billing addresses are collected by{' '}
+              <span className="font-semibold text-foreground">Stripe</span> on its hosted checkout pages; we receive
+              transaction metadata needed to fulfill placement (for example Stripe customer or session identifiers and
+              payment status).
             </li>
             <li>
               <span className="font-semibold text-foreground">Newsletter data</span>, such as your email address when
@@ -157,9 +167,10 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className="mt-3">
-            Ordinary browsing does not require an account. We do not ask visitors for payment card numbers, government
-            IDs, résumés, or similar sensitive application materials. Applications are handled on employer ATS sites,
-            not by us.
+            Ordinary job search does not require an account. We do not collect government IDs, résumés, or similar
+            sensitive application materials through the Service. Applications are handled on employer ATS sites, not by
+            us. Only employers (or their agents) completing a Featured purchase enter payment details, and only through
+            Stripe.
           </p>
 
           <h3 className="mt-6 text-lg font-semibold text-foreground">Third-party and public sources</h3>
@@ -167,7 +178,9 @@ export default function PrivacyPage() {
             We collect job listing content from public company career pages and applicant tracking systems (for example
             Greenhouse, Lever, Ashby, Workable, Workday). That typically includes job titles, descriptions, locations,
             employment type, and company names. Those listings describe roles, not individual candidates. We may also
-            receive information from service providers that help us operate the Service.
+            receive information from service providers that help us operate the Service. Our visa sponsor tool also uses
+            public U.S. Department of Labor disclosure files matched to board employers; those files describe employers
+            and job classifications, not individual candidates.
           </p>
 
           <h3 className="mt-6 text-lg font-semibold text-foreground">Automatic data collection</h3>
@@ -221,8 +234,9 @@ export default function PrivacyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <span className="font-semibold text-foreground">Service delivery</span> — to show robotics jobs, company
-              pages, filters, search, guides, sitemaps, and structured data; to respond to messages; and, if you ask, to
-              ingest a public company board.
+              pages, filters, search, guides, hiring intelligence, tools, RSS and embed widgets, MCP resources, sitemaps,
+              and structured data; to fulfill Featured listings after payment; to respond to messages; and, if you ask,
+              to ingest a public company board.
             </li>
             <li>
               <span className="font-semibold text-foreground">Communications</span> — if you subscribe to our email
@@ -257,9 +271,10 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-foreground">Retention</h2>
           <p className="mt-3">
             We retain personal information as needed for the purposes described above, including legal, security, and
-            operational needs. Open jobs remain listed while they appear on the source board and pass our filters. When
-            a job disappears from an employer ATS feed, we delete it from our database on the next successful sync and
-            its page returns 404. Emails you send are kept only as long as needed to handle the request. Newsletter
+            operational needs. Open jobs remain listed while they appear on the source board and pass our filters. When a job disappears
+            from an employer ATS feed, it is removed from the public board on the next successful ingest; its page may
+            return 404. Featured placement records and Stripe-linked metadata are kept as needed for billing, fraud
+            prevention, and support. Emails you send are kept only as long as needed to handle the request. Newsletter
             subscription addresses are kept until you unsubscribe or ask us to delete them, subject to Kit&apos;s
             retention for delivery and compliance. Analytics and
             server logs follow each provider&apos;s retention settings. When we no longer need personal information, we
@@ -273,8 +288,8 @@ export default function PrivacyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <span className="font-semibold text-foreground">Service providers</span> that help us operate the Service —
-              including Vercel (hosting, analytics, and performance metrics), Neon (database), Kit (newsletter delivery), and Google
-              (Google Analytics).
+              including Vercel (hosting, analytics, and performance metrics), Neon (database for Featured listings and
+              related records), Stripe (payment processing), Kit (newsletter delivery), and Google (Google Analytics).
             </li>
             <li>
               <span className="font-semibold text-foreground">Employers and ATS providers</span> when you follow an apply
@@ -330,9 +345,10 @@ export default function PrivacyPage() {
         <section id="other-sites" className="scroll-mt-28">
           <h2 className="text-xl font-semibold text-foreground">Other sites and services</h2>
           <p className="mt-3">
-            The Service links to employer career sites, ATS pages, and other third-party services. We do not control
-            those sites and are not responsible for their privacy practices. Read their policies before you apply or
-            share information.
+            The Service links to employer career sites, ATS pages, and other third-party services. Embeddable widgets may
+            load listing data on your site; visitors on that third-party page are also subject to that site&apos;s
+            practices. We do not control other sites and are not responsible for their privacy practices. Read their
+            policies before you apply or share information.
           </p>
         </section>
 
@@ -349,8 +365,9 @@ export default function PrivacyPage() {
         <section id="international" className="scroll-mt-28">
           <h2 className="text-xl font-semibold text-foreground">International data transfer</h2>
           <p className="mt-3">
-            We are established in Ireland. Some of our service providers (including Vercel, Neon, Kit, and Google)
-            process data in the United States or other countries outside Ireland and the EEA. Where we transfer personal
+            We are established in Ireland. Some of our service providers (including Vercel, Neon, Stripe, Kit, and
+            Google) process data in the United States or other countries outside Ireland and the EEA. Where we transfer
+            personal
             data from the EEA or UK to countries without an adequacy decision, we use appropriate safeguards such as the
             European Commission&apos;s Standard Contractual Clauses (and the UK international data transfer addendum
             where required), or another lawful transfer mechanism. See also the{' '}
