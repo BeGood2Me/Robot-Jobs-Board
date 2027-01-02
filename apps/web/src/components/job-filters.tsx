@@ -98,11 +98,17 @@ function CheckList({
 }) {
   if (!options.length) return null;
   return (
-    <fieldset className="mt-6 space-y-3">
+    <fieldset className="mt-6 min-w-0 space-y-3 border-0 p-0">
       <legend className="text-sm font-semibold">{legend}</legend>
-      <div className={scroll ? 'max-h-64 space-y-3 overflow-y-auto pr-1' : 'space-y-3'}>
+      <div
+        className={
+          scroll
+            ? 'max-h-64 space-y-3 overflow-y-auto overscroll-contain py-px pl-1.5 pr-2 [-webkit-overflow-scrolling:touch]'
+            : 'space-y-3 pl-px'
+        }
+      >
         {options.map((option) => (
-          <label key={option.slug} className="flex cursor-pointer items-center gap-2 text-sm">
+          <label key={option.slug} className="flex cursor-pointer items-center gap-2.5 text-sm">
             <input
               type="checkbox"
               name={option.name ?? name}
