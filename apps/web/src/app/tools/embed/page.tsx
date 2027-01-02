@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description:
     'Add a free live robotics jobs widget to your club site, blog, or newsletter page — RSS-backed listings with links back to RobotJobsBoard.com.',
   alternates: { canonical: '/tools/embed' },
+  robots: { index: true, follow: true },
 };
 
 const FEED_EXAMPLES = [

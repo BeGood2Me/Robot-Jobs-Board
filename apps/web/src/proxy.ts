@@ -33,7 +33,12 @@ function needsFilteredBoardRewrite(searchParams: URLSearchParams): boolean {
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
-  if (pathname.startsWith('/embed/') || pathname.startsWith('/tools/embed/')) {
+  const embedWidget =
+    pathname === '/embed/jobs' ||
+    pathname.startsWith('/embed/jobs/') ||
+    pathname === '/tools/embed/jobs' ||
+    pathname.startsWith('/tools/embed/jobs/');
+  if (embedWidget) {
     const response = NextResponse.next();
     response.headers.set('x-embed-chrome', '1');
     return response;

@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/embed/:path*',
+        source: '/embed/jobs',
         headers: [
           {
             key: 'Content-Security-Policy',
@@ -59,7 +59,33 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/tools/embed/:path*',
+        source: '/embed/jobs/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: 'frame-ancestors *',
+          },
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/tools/embed/jobs',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: 'frame-ancestors *',
+          },
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/tools/embed/jobs/:path*',
         headers: [
           {
             key: 'Content-Security-Policy',
